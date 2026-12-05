@@ -119,6 +119,12 @@ All motion primitives live in `src/components/motion/` and share the GSAP + Scro
 - **`<MagneticButton strength={20}>`**: Desktop fine-pointer wrapper that pulls CTA buttons subtly toward the cursor and springs back on leave.
 - **`<TiltCard maxTilt={6}>`**: Desktop fine-pointer 3D perspective tilt wrapper (up to 6 degrees) used on product cards.
 - **`<HeroSection>` & `<ProcessSection>`**: Client wrappers implementing the looping hero subline timeline, scroll cue fade, and scrubbed 5-step process progress bar.
+- **`<FloatingCookies images={...} count={8} dropIn={false} seed={1979} />`** (`src/components/motion/FloatingCookies.tsx`): Renders `N` seeded, deterministic cookie cutouts (`60–180px`) with scroll-scrubbed Y parallax proportional to size and `-180°` to `180°` rotation on desktop (reduced to 4 cookies without rotation scrub on mobile, static under reduced motion, and `overflow-hidden` + `pointer-events-none`). Used behind `"Years in the oven"` (with `dropIn` bounce entrance) and the `Vision` section.
+- **`<YearsInOvenSection>`** (`src/components/motion/YearsInOvenSection.tsx`): Pins for `600px` on desktop (`min-width: 1024px`) while scrubbing `0 → 45` and fading in the label and supporting text; falls back to `<CountUp>` without pinning on mobile.
+- **`<IngredientJourneySection>`** (`src/components/motion/IngredientJourneySection.tsx`): Pins on desktop (`min-width: 1024px`) for ~`400px` per block (`5` blocks total) with rising/scaling images, a side `01–05` progress indicator, and gentle section background tinting toward each flavour colour; renders a stacked `<Reveal>` layout on mobile/tablet.
+- **`<ShelfLifeTimeline>`** (`src/components/motion/ShelfLifeTimeline.tsx`): Draws an SVG path on scroll (`strokeDasharray`/`strokeDashoffset`) horizontally on desktop and vertically on mobile, popping milestone dots (`scale: 0 → 1`) and fading cards in as the line reaches them.
+- **`<MarketsSection>`** (`src/components/motion/MarketsSection.tsx`): Wraps `MarketCard` items in `<TiltCard maxTilt={5}>` on desktop and staggers the grid in from alternating left/right sides.
+- **Replacing Product Images**: Swap any `/public/flavour-*.svg` or `/public/cookie-placeholder.svg` file with a transparent `.png` or `.webp` of the same filename, or update `flavours[].image`, `ingredientStory.blocks[].image`, and `floatingCookies` in `src/data/content.ts`. Because all components use `next/image` and read strictly from `src/data/content.ts`, no motion or layout code changes are required.
 
 ---
 

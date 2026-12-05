@@ -44,6 +44,8 @@ export interface IngredientStoryBlock {
   title: string;
   description: string;
   accentColor: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface ProcessStepItem {
@@ -210,9 +212,9 @@ export const siteContent = {
       detail: "Moisture-locked barrier packs without harsh preservatives.",
     },
     {
-      value: "8",
+      value: "8+",
       label: "Active markets",
-      detail: "Supplying retail and hospitality across 8 thriving territories.",
+      detail: "Supplying retail and hospitality across 8+ thriving territories.",
     },
   ] satisfies StatItem[],
   flavourShowcase: {
@@ -346,6 +348,8 @@ export const siteContent = {
         description:
           "We source mature coconut ribbons and toast them gently in dry trays to lock in natural oils without greasiness.",
         accentColor: "#F3E3C3",
+        image: "/flavour-coconut.svg",
+        imageAlt: "Toasted Coconut cookie ingredient illustration",
       },
       {
         id: "story-peanut",
@@ -354,6 +358,8 @@ export const siteContent = {
         description:
           "Single-origin peanuts are roasted dark-gold each week, then split for both creamy body and crisp texture.",
         accentColor: "#E8C9A0",
+        image: "/flavour-peanut.svg",
+        imageAlt: "Roasted Peanut cookie ingredient illustration",
       },
       {
         id: "story-cardamom",
@@ -362,6 +368,8 @@ export const siteContent = {
         description:
           "Pre-ground spice loses brightness fast. Our bakers crack whole green pods right before the dough mixer starts.",
         accentColor: "#CFE0B8",
+        image: "/flavour-cardamom.svg",
+        imageAlt: "Crushed Cardamom cookie ingredient illustration",
       },
       {
         id: "story-butter",
@@ -370,6 +378,8 @@ export const siteContent = {
         description:
           "High butterfat cultured creamery butter creates the unmistakable lacy crumb and warm caramelized rim.",
         accentColor: "#F6E27A",
+        image: "/flavour-butter.svg",
+        imageAlt: "Cultured Butter cookie ingredient illustration",
       },
       {
         id: "story-tea",
@@ -378,12 +388,25 @@ export const siteContent = {
         description:
           "Restrained sweetness lets roasted espresso, Assam black tea, and herbal infusions shine alongside every cookie.",
         accentColor: "#E9B44C",
+        image: "/cookie-placeholder.svg",
+        imageAlt: "Golden Crumb tea pairing cookie illustration",
       },
     ] satisfies IngredientStoryBlock[],
   },
+  floatingCookies: [
+    "/flavour-coconut.svg",
+    "/flavour-peanut.svg",
+    "/flavour-cardamom.svg",
+    "/flavour-butter.svg",
+    "/cookie-placeholder.svg",
+  ] as const,
   heritageHighlight: {
     eyebrow: "Years in the Oven",
     heading: "45+ years of baking discipline, scaled for modern retail.",
+    pinNumber: 45,
+    pinLabel: "Years in the oven",
+    pinSupport:
+      "Refining four unmistakable cookie recipes from our 1979 hearth in [CITY, COUNTRY] to 8+ thriving markets.",
     paragraphs: [
       "What started in 1979 as a neighborhood oven in [CITY, COUNTRY] has grown into a dedicated commercial bakehouse built around one promise: supermarket cookies should taste like they came off a patisserie cooling rack.",
       "Instead of chasing dozens of seasonal novelties, we spent four decades perfecting four enduring flavours that win repeat basket share week after week.",
