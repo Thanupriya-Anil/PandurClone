@@ -13,6 +13,7 @@ export function FlavourCard({ flavour }: FlavourCardProps) {
   return (
     <article
       id={flavour.slug}
+      data-cursor="View"
       className="flex h-full flex-col overflow-hidden rounded-2xl border border-espresso/12 bg-cream shadow-soft transition-shadow duration-200 hover:shadow-card"
     >
       <div

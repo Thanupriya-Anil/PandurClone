@@ -4,6 +4,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteContent } from "@/data/content";
 import { Container } from "@/components/Container";
+import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Reveal } from "@/components/motion/Reveal";
+import { StaggerReveal } from "@/components/motion/StaggerReveal";
 
 export const metadata: Metadata = {
   title: siteContent.blogPage.metadata.title,
@@ -22,25 +25,30 @@ export default function BlogPage() {
       <section className="bg-cardamom/35 py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-caramel">
+            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-caramel">
               {blogPage.eyebrow}
-            </span>
-            <h1 className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl">
-              {blogPage.heading}
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-espresso/85">
+            </Reveal>
+            <SplitHeading
+              text={blogPage.heading}
+              as="h1"
+              immediate
+              delay={0.08}
+              className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl"
+            />
+            <Reveal as="p" delay={0.18} className="mt-5 text-lg leading-relaxed text-espresso/85">
               {blogPage.subheading}
-            </p>
+            </Reveal>
           </div>
         </Container>
       </section>
 
       <section className="bg-cream py-20 sm:py-24">
         <Container>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerReveal className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {blogPosts.map((post) => (
               <article
                 key={post.slug}
+                data-cursor="View"
                 className="flex h-full flex-col overflow-hidden rounded-2xl border border-espresso/12 bg-white/80 shadow-soft transition-shadow duration-200 hover:shadow-card"
               >
                 <Link
@@ -94,7 +102,7 @@ export default function BlogPage() {
                 </div>
               </article>
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
     </>

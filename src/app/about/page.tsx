@@ -4,6 +4,9 @@ import { siteContent } from "@/data/content";
 import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/Button";
+import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Reveal } from "@/components/motion/Reveal";
+import { StaggerReveal } from "@/components/motion/StaggerReveal";
 
 export const metadata: Metadata = {
   title: siteContent.aboutPage.metadata.title,
@@ -22,15 +25,19 @@ export default function AboutPage() {
       <section className="bg-coconut/50 py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-caramel">
+            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-caramel">
               {aboutPage.eyebrow}
-            </span>
-            <h1 className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl">
-              {aboutPage.heading}
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-espresso/85">
+            </Reveal>
+            <SplitHeading
+              text={aboutPage.heading}
+              as="h1"
+              immediate
+              delay={0.08}
+              className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl"
+            />
+            <Reveal as="p" delay={0.18} className="mt-5 text-lg leading-relaxed text-espresso/85">
               {aboutPage.intro}
-            </p>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -38,7 +45,7 @@ export default function AboutPage() {
       <section className="bg-cream py-20 sm:py-24">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-6">
+            <Reveal className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-espresso/12 bg-espresso shadow-card">
                 <Image
                   src={aboutPage.storyImage}
@@ -48,17 +55,19 @@ export default function AboutPage() {
                   className="h-auto w-full object-cover"
                 />
               </div>
-            </div>
+            </Reveal>
 
             <div className="lg:col-span-6">
-              <h2 className="font-display text-3xl font-semibold text-espresso sm:text-4xl">
-                {aboutPage.storyHeading}
-              </h2>
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-espresso/85">
+              <SplitHeading
+                text={aboutPage.storyHeading}
+                as="h2"
+                className="font-display text-3xl font-semibold text-espresso sm:text-4xl"
+              />
+              <Reveal delay={0.1} className="mt-5 space-y-4 text-base leading-relaxed text-espresso/85">
                 {aboutPage.storyParagraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-              </div>
+              </Reveal>
             </div>
           </div>
         </Container>
@@ -71,7 +80,7 @@ export default function AboutPage() {
             title={aboutPage.valuesHeading}
           />
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <StaggerReveal className="mt-12 grid gap-6 md:grid-cols-3">
             {aboutPage.values.map((value) => (
               <article
                 key={value.title}
@@ -85,7 +94,7 @@ export default function AboutPage() {
                 </p>
               </article>
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
@@ -96,7 +105,7 @@ export default function AboutPage() {
             title={aboutPage.timelineHeading}
           />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerReveal className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {aboutPage.milestones.map((milestone) => (
               <article
                 key={milestone.year}
@@ -113,40 +122,42 @@ export default function AboutPage() {
                 </p>
               </article>
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
       <section className="bg-cardamom/35 py-20 sm:py-24">
         <Container>
-          <div className="grid items-center gap-10 rounded-2xl border border-espresso/12 bg-cream p-6 shadow-card sm:p-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <SectionHeading
-                eyebrow={aboutPage.teamEyebrow}
-                title={aboutPage.teamHeading}
-                subtitle={aboutPage.teamDescription}
-              />
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button href="/franchises">{siteContent.hero.secondaryCta.label}</Button>
-                <Button href="/contact" variant="outline">
-                  {siteContent.header.ctaLabel}
-                </Button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-espresso/10">
-                <Image
-                  src={aboutPage.teamImage}
-                  alt={aboutPage.teamImageAlt}
-                  width={800}
-                  height={500}
-                  loading="lazy"
-                  className="h-auto w-full object-cover"
+          <Reveal>
+            <div className="grid items-center gap-10 rounded-2xl border border-espresso/12 bg-cream p-6 shadow-card sm:p-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-6">
+                <SectionHeading
+                  eyebrow={aboutPage.teamEyebrow}
+                  title={aboutPage.teamHeading}
+                  subtitle={aboutPage.teamDescription}
                 />
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Button href="/franchises">{siteContent.hero.secondaryCta.label}</Button>
+                  <Button href="/contact" variant="outline">
+                    {siteContent.header.ctaLabel}
+                  </Button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="overflow-hidden rounded-2xl border border-espresso/10">
+                  <Image
+                    src={aboutPage.teamImage}
+                    alt={aboutPage.teamImageAlt}
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
     </>

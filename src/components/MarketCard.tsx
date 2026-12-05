@@ -7,10 +7,10 @@ interface MarketCardProps {
 
 export function MarketCard({ market }: MarketCardProps) {
   return (
-    <article className="flex h-full flex-col justify-between rounded-2xl border border-espresso/10 bg-cream p-6 shadow-soft transition-shadow duration-200 hover:shadow-card">
+    <article className="group flex h-full flex-col justify-between rounded-2xl border border-espresso/10 bg-cream p-6 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card">
       <div>
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-coconut text-caramel">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-coconut text-caramel transition-transform duration-300 group-hover:scale-[1.06]">
             <MapPin className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="rounded-full bg-espresso/5 px-3 py-1 text-xs font-semibold text-espresso/80">

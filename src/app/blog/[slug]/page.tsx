@@ -6,6 +6,8 @@ import { ArrowLeft } from "lucide-react";
 import { siteContent } from "@/data/content";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
+import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Reveal } from "@/components/motion/Reveal";
 
 export function generateStaticParams() {
   return siteContent.blogPosts.map((post) => ({
@@ -73,7 +75,7 @@ export default async function BlogDetailPage({
             <span>{blogPage.backToBlogLabel}</span>
           </Link>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold text-espresso/70">
+          <Reveal y={16} className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold text-espresso/70">
             <span className="rounded-full bg-coconut px-3.5 py-1 text-caramel">
               {post.category}
             </span>
@@ -82,17 +84,21 @@ export default async function BlogDetailPage({
             <span>{post.readTime}</span>
             <span aria-hidden="true">&middot;</span>
             <span>{post.author}</span>
-          </div>
+          </Reveal>
 
-          <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl">
-            {post.title}
-          </h1>
+          <SplitHeading
+            text={post.title}
+            as="h1"
+            immediate
+            delay={0.08}
+            className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl"
+          />
 
-          <p className="mt-5 text-lg leading-relaxed text-espresso/85">
+          <Reveal as="p" delay={0.16} className="mt-5 text-lg leading-relaxed text-espresso/85">
             {post.excerpt}
-          </p>
+          </Reveal>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border border-espresso/12 shadow-card">
+          <Reveal delay={0.2} className="mt-8 overflow-hidden rounded-2xl border border-espresso/12 shadow-card">
             <Image
               src={post.image}
               alt={post.imageAlt}
@@ -101,11 +107,11 @@ export default async function BlogDetailPage({
               priority
               className="h-auto w-full object-cover"
             />
-          </div>
+          </Reveal>
 
           <div className="mt-10 space-y-10">
             {post.sections.map((section) => (
-              <section key={section.heading} className="space-y-4">
+              <Reveal key={section.heading} as="section" className="space-y-4">
                 <h2 className="font-display text-2xl font-semibold text-espresso sm:text-3xl">
                   {section.heading}
                 </h2>
@@ -117,16 +123,16 @@ export default async function BlogDetailPage({
                     {paragraph}
                   </p>
                 ))}
-              </section>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-14 flex flex-col items-start justify-between gap-5 rounded-2xl border border-espresso/12 bg-coconut/55 p-7 shadow-soft sm:flex-row sm:items-center">
+          <Reveal className="mt-14 flex flex-col items-start justify-between gap-5 rounded-2xl border border-espresso/12 bg-coconut/55 p-7 shadow-soft sm:flex-row sm:items-center">
             <h2 className="font-display text-xl font-semibold text-espresso sm:text-2xl">
               {blogPage.relatedCtaHeading}
             </h2>
             <Button href="/franchises">{blogPage.relatedCtaLabel}</Button>
-          </div>
+          </Reveal>
         </div>
       </Container>
     </article>

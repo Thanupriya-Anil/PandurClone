@@ -94,6 +94,34 @@ To use real photography:
 
 ---
 
+## Motion System
+
+All motion primitives live in `src/components/motion/` and share the GSAP + ScrollTrigger setup in `src/lib/gsap.ts`. Every component respects `prefers-reduced-motion: reduce` via `useReducedMotion()` and disables pointer-only effects on touch devices.
+
+### Core Foundation & Page Chrome
+
+- **`src/lib/gsap.ts`**: Registers `ScrollTrigger` and `useGSAP` once on the client and exports `useReducedMotion()`.
+- **`<SmoothScroll>`** (`src/components/motion/SmoothScroll.tsx`): Wraps the application in `src/app/layout.tsx`, initializes Lenis smooth scrolling synced to `ScrollTrigger.update` and `gsap.ticker`, refreshes triggers after font/image load and route changes, and disables Lenis under reduced motion.
+- **`<Preloader>`** (`src/components/motion/Preloader.tsx`): Displays once per browser session (`sessionStorage`) with the Golden Crumb wordmark, a `0–100%` counter (~1.8s), and an upward curtain reveal. Locks scroll while active with a hard `< 3s` fail-safe timeout.
+- **`<ScrollProgress>`** (`src/components/motion/ScrollProgress.tsx`): Fixed 3px caramel progress bar at the top edge scrubbed by page scroll.
+- **`<CustomCursor>`** (`src/components/motion/CustomCursor.tsx`): Desktop fine-pointer cursor dot + trailing ring; expands over links/buttons and switches to a `"View"` badge over `[data-cursor="View"]` elements.
+- **`src/app/template.tsx`**: Subtle GSAP fade/slide page transition on route changes.
+- **Film grain overlay** (`.film-grain-overlay` in `src/app/globals.css`): Fixed 4% opacity inline SVG noise layer (`pointer-events: none`).
+
+### Reusable Motion Components
+
+- **`<Reveal delay={0} y={40} as="div" className="">`**: Fades and slides a single element into view (`start: "top 85%"`, `once: true`).
+- **`<StaggerReveal delay={0} y={40} stagger={0.12} className="">`**: Reveals direct children sequentially with a 0.12s stagger.
+- **`<SplitHeading text="..." as="h2" delay={0} immediate={false} />`**: Accessible masked word-by-word slide-up reveal (`aria-label` on the heading, `aria-hidden` on split spans). Pass `immediate` for above-the-fold hero headings.
+- **`<CountUp target={45} prefix="" suffix="+" decimals={0} duration={2} />`**: Animates numeric counters from `0` to `target` over 2s (`power2.out`) when scrolled into view.
+- **`<Marquee speed={34} direction="left" pauseOnHover={true}>`**: Seamless infinite CSS transform loop duplicating children for zero gap.
+- **`<Parallax speed={0.22}>`**: Scrubbed vertical parallax (`speed` clamped from `-1` to `1`) using transform only.
+- **`<MagneticButton strength={20}>`**: Desktop fine-pointer wrapper that pulls CTA buttons subtly toward the cursor and springs back on leave.
+- **`<TiltCard maxTilt={6}>`**: Desktop fine-pointer 3D perspective tilt wrapper (up to 6 degrees) used on product cards.
+- **`<HeroSection>` & `<ProcessSection>`**: Client wrappers implementing the looping hero subline timeline, scroll cue fade, and scrubbed 5-step process progress bar.
+
+---
+
 ## Deploying to Vercel
 
 1. Push this repository to GitHub, GitLab, or Bitbucket.

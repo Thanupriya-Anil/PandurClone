@@ -1,3 +1,6 @@
+import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Reveal } from "@/components/motion/Reveal";
+
 interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
@@ -24,21 +27,19 @@ export function SectionHeading({
   return (
     <div className={`flex max-w-3xl flex-col gap-3 ${alignClass} ${className}`}>
       {eyebrow ? (
-        <span
-          className={`text-xs font-bold uppercase tracking-[0.2em] ${eyebrowColor}`}
-        >
+        <Reveal as="span" y={16} className={`text-xs font-bold uppercase tracking-[0.2em] ${eyebrowColor}`}>
           {eyebrow}
-        </span>
+        </Reveal>
       ) : null}
-      <h2
+      <SplitHeading
+        text={title}
+        as="h2"
         className={`font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl ${titleColor}`}
-      >
-        {title}
-      </h2>
+      />
       {subtitle ? (
-        <p className={`text-base leading-relaxed sm:text-lg ${subtitleColor}`}>
+        <Reveal as="p" delay={0.12} y={24} className={`text-base leading-relaxed sm:text-lg ${subtitleColor}`}>
           {subtitle}
-        </p>
+        </Reveal>
       ) : null}
     </div>
   );

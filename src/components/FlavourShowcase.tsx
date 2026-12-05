@@ -105,6 +105,7 @@ export function FlavourShowcase() {
         >
           <div className="lg:col-span-6">
             <div
+              data-cursor="View"
               className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl p-3 transition-colors duration-500"
               style={{ backgroundColor: activeFlavour.themeColor }}
             >

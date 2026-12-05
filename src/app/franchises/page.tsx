@@ -5,6 +5,9 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ProcessStep } from "@/components/ProcessStep";
 import { FAQItem } from "@/components/FAQItem";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Reveal } from "@/components/motion/Reveal";
+import { StaggerReveal } from "@/components/motion/StaggerReveal";
 
 export const metadata: Metadata = {
   title: siteContent.franchisesPage.metadata.title,
@@ -23,15 +26,19 @@ export default function FranchisesPage() {
       <section className="bg-peanut/45 py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-caramel">
+            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-caramel">
               {franchisesPage.eyebrow}
-            </span>
-            <h1 className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl">
-              {franchisesPage.heading}
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-espresso/85">
+            </Reveal>
+            <SplitHeading
+              text={franchisesPage.heading}
+              as="h1"
+              immediate
+              delay={0.08}
+              className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl"
+            />
+            <Reveal as="p" delay={0.18} className="mt-5 text-lg leading-relaxed text-espresso/85">
               {franchisesPage.subheading}
-            </p>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -43,7 +50,7 @@ export default function FranchisesPage() {
             title={franchisesPage.partnerTypesHeading}
           />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerReveal className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {franchisesPage.partnerTypes.map((partner) => (
               <article
                 key={partner.id}
@@ -62,7 +69,7 @@ export default function FranchisesPage() {
                 </p>
               </article>
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
@@ -73,7 +80,7 @@ export default function FranchisesPage() {
             title={franchisesPage.benefitsHeading}
           />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          <StaggerReveal className="mt-12 grid gap-6 sm:grid-cols-2">
             {franchisesPage.benefits.map((benefit) => (
               <article
                 key={benefit.title}
@@ -87,7 +94,7 @@ export default function FranchisesPage() {
                 </p>
               </article>
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
@@ -98,11 +105,11 @@ export default function FranchisesPage() {
             title={franchisesPage.onboardingHeading}
           />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerReveal className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {franchisesPage.onboardingSteps.map((step) => (
               <ProcessStep key={step.step} item={step} />
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
@@ -113,11 +120,11 @@ export default function FranchisesPage() {
             title={franchisesPage.faqHeading}
           />
 
-          <div className="mt-10 max-w-3xl space-y-4">
+          <StaggerReveal className="mt-10 max-w-3xl space-y-4">
             {franchisesPage.faqs.map((faq) => (
               <FAQItem key={faq.question} faq={faq} />
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
@@ -132,9 +139,9 @@ export default function FranchisesPage() {
               />
             </div>
 
-            <div className="lg:col-span-7">
+            <Reveal className="lg:col-span-7">
               <EnquiryForm sourcePage="Franchises" />
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>

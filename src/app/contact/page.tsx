@@ -6,6 +6,9 @@ import { siteContent } from "@/data/content";
 import { Container } from "@/components/Container";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Reveal } from "@/components/motion/Reveal";
+import { StaggerReveal } from "@/components/motion/StaggerReveal";
 
 export const metadata: Metadata = {
   title: siteContent.contactPage.metadata.title,
@@ -42,15 +45,19 @@ export default function ContactPage({
       <section className="bg-coconut/50 py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-caramel">
+            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-caramel">
               {contactPage.eyebrow}
-            </span>
-            <h1 className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl">
-              {contactPage.heading}
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-espresso/85">
+            </Reveal>
+            <SplitHeading
+              text={contactPage.heading}
+              as="h1"
+              immediate
+              delay={0.08}
+              className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl"
+            />
+            <Reveal as="p" delay={0.18} className="mt-5 text-lg leading-relaxed text-espresso/85">
               {contactPage.subheading}
-            </p>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -58,7 +65,7 @@ export default function ContactPage({
       <section id="enquiry" className="bg-cream py-20 sm:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-            <div className="space-y-6 lg:col-span-5">
+            <StaggerReveal className="space-y-6 lg:col-span-5">
               <div className="rounded-2xl border border-espresso/12 bg-white/80 p-6 shadow-soft sm:p-7">
                 <h2 className="font-display text-2xl font-semibold text-espresso">
                   {contactPage.detailsHeading}
@@ -143,13 +150,15 @@ export default function ContactPage({
                   ))}
                 </ul>
               </div>
-            </div>
+            </StaggerReveal>
 
             <div className="space-y-8 lg:col-span-7">
-              <div>
-                <h2 className="font-display text-3xl font-semibold text-espresso">
-                  {contactPage.formHeading}
-                </h2>
+              <Reveal>
+                <SplitHeading
+                  text={contactPage.formHeading}
+                  as="h2"
+                  className="font-display text-3xl font-semibold text-espresso"
+                />
                 <p className="mt-2 text-base text-espresso/80">
                   {contactPage.formSubheading}
                 </p>
@@ -158,9 +167,9 @@ export default function ContactPage({
                     <PrefilledEnquiryForm searchParams={searchParams} />
                   </Suspense>
                 </div>
-              </div>
+              </Reveal>
 
-              <div className="overflow-hidden rounded-2xl border border-espresso/12 bg-white/80 p-5 shadow-soft">
+              <Reveal delay={0.1} className="overflow-hidden rounded-2xl border border-espresso/12 bg-white/80 p-5 shadow-soft">
                 <h2 className="font-display text-xl font-semibold text-espresso">
                   {contactPage.mapHeading}
                 </h2>
@@ -175,7 +184,7 @@ export default function ContactPage({
                     className="h-auto w-full object-cover"
                   />
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </Container>

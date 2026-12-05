@@ -4,6 +4,10 @@ import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
 import { FlavourCard } from "@/components/FlavourCard";
 import { Button } from "@/components/Button";
+import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Reveal } from "@/components/motion/Reveal";
+import { StaggerReveal } from "@/components/motion/StaggerReveal";
+import { TiltCard } from "@/components/motion/TiltCard";
 
 export const metadata: Metadata = {
   title: siteContent.productsPage.metadata.title,
@@ -22,26 +26,32 @@ export default function ProductsPage() {
       <section className="bg-butter/40 py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-caramel">
+            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-caramel">
               {productsPage.eyebrow}
-            </span>
-            <h1 className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl">
-              {productsPage.heading}
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-espresso/85">
+            </Reveal>
+            <SplitHeading
+              text={productsPage.heading}
+              as="h1"
+              immediate
+              delay={0.08}
+              className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl"
+            />
+            <Reveal as="p" delay={0.18} className="mt-5 text-lg leading-relaxed text-espresso/85">
               {productsPage.subheading}
-            </p>
+            </Reveal>
           </div>
         </Container>
       </section>
 
       <section className="bg-cream py-20 sm:py-24">
         <Container>
-          <div className="grid gap-8 md:grid-cols-2">
+          <StaggerReveal className="grid gap-8 md:grid-cols-2">
             {flavours.map((flavour) => (
-              <FlavourCard key={flavour.id} flavour={flavour} />
+              <TiltCard key={flavour.id} maxTilt={6} className="h-full">
+                <FlavourCard flavour={flavour} />
+              </TiltCard>
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
@@ -52,7 +62,7 @@ export default function ProductsPage() {
             title={productsPage.comparison.heading}
           />
 
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-espresso/12 bg-cream shadow-soft">
+          <Reveal className="mt-10 overflow-x-auto rounded-2xl border border-espresso/12 bg-cream shadow-soft">
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-espresso/15 bg-espresso text-cream">
@@ -94,21 +104,23 @@ export default function ProductsPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </Reveal>
 
-          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-espresso/12 bg-espresso p-8 text-cream shadow-card sm:flex-row sm:items-center sm:p-10">
-            <div className="max-w-xl">
-              <h3 className="font-display text-2xl font-semibold sm:text-3xl">
-                {productsPage.bottomCta.heading}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-cream/85 sm:text-base">
-                {productsPage.bottomCta.description}
-              </p>
+          <Reveal delay={0.1}>
+            <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-espresso/12 bg-espresso p-8 text-cream shadow-card sm:flex-row sm:items-center sm:p-10">
+              <div className="max-w-xl">
+                <h3 className="font-display text-2xl font-semibold sm:text-3xl">
+                  {productsPage.bottomCta.heading}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-cream/85 sm:text-base">
+                  {productsPage.bottomCta.description}
+                </p>
+              </div>
+              <Button href={productsPage.bottomCta.href} variant="secondary" size="lg">
+                {productsPage.bottomCta.buttonLabel}
+              </Button>
             </div>
-            <Button href={productsPage.bottomCta.href} variant="secondary" size="lg">
-              {productsPage.bottomCta.buttonLabel}
-            </Button>
-          </div>
+          </Reveal>
         </Container>
       </section>
     </>

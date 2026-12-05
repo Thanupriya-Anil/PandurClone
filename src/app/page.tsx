@@ -7,10 +7,14 @@ import { Button } from "@/components/Button";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StatCounter } from "@/components/StatCounter";
 import { FlavourShowcase } from "@/components/FlavourShowcase";
-import { ProcessStep } from "@/components/ProcessStep";
 import { MarketCard } from "@/components/MarketCard";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { HeroSection } from "@/components/motion/HeroSection";
+import { ProcessSection } from "@/components/motion/ProcessSection";
+import { Reveal } from "@/components/motion/Reveal";
+import { StaggerReveal } from "@/components/motion/StaggerReveal";
+import { Marquee } from "@/components/motion/Marquee";
 
 export const metadata: Metadata = {
   title: `${siteContent.brand.name} — ${siteContent.brand.tagline}`,
@@ -38,65 +42,25 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Full-Screen Hero */}
-      <section className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-espresso text-cream">
-        <Image
-          src={hero.image}
-          alt={hero.imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-espresso/92 via-espresso/80 to-espresso/45"
-          aria-hidden="true"
-        />
-
-        <Container className="relative z-10 py-16 sm:py-24">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center rounded-full border border-golden/40 bg-espresso/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-golden backdrop-blur-xs">
-              {hero.eyebrow}
-            </span>
-
-            <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-cream sm:text-6xl lg:text-7xl">
-              {hero.headline}
-            </h1>
-
-            <div className="mt-6 space-y-2.5 text-base leading-relaxed text-cream/90 sm:text-lg">
-              {hero.supportingLines.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Button href={hero.primaryCta.href} size="lg">
-                {hero.primaryCta.label}
-              </Button>
-              <Button
-                href={hero.secondaryCta.href}
-                variant="secondary"
-                size="lg"
-              >
-                {hero.secondaryCta.label}
-              </Button>
-            </div>
-
-            <p className="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-coconut/85">
-              <span className="h-2 w-2 rounded-full bg-golden" aria-hidden="true" />
-              <span>{hero.badge}</span>
-            </p>
-          </div>
-        </Container>
-      </section>
+      <HeroSection
+        eyebrow={hero.eyebrow}
+        headline={hero.headline}
+        supportingLines={hero.supportingLines}
+        primaryCta={hero.primaryCta}
+        secondaryCta={hero.secondaryCta}
+        image={hero.image}
+        imageAlt={hero.imageAlt}
+        badge={hero.badge}
+      />
 
       {/* 2. Stats Row */}
       <section aria-label="Key bakery statistics" className="border-b border-espresso/10 bg-cream py-14 sm:py-16">
         <Container>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerReveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat) => (
               <StatCounter key={stat.label} stat={stat} />
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
@@ -112,7 +76,7 @@ export default function HomePage() {
             subtitle={ingredientStory.subheading}
           />
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <StaggerReveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {ingredientStory.blocks.map((block) => (
               <article
                 key={block.id}
@@ -134,7 +98,7 @@ export default function HomePage() {
                 </div>
               </article>
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
@@ -142,7 +106,7 @@ export default function HomePage() {
       <section className="bg-coconut/45 py-20 sm:py-24">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-6">
+            <Reveal className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-espresso/10 bg-espresso shadow-card">
                 <Image
                   src={heritageHighlight.image}
@@ -153,7 +117,7 @@ export default function HomePage() {
                   className="h-auto w-full object-cover"
                 />
               </div>
-            </div>
+            </Reveal>
 
             <div className="lg:col-span-6">
               <SectionHeading
@@ -161,15 +125,15 @@ export default function HomePage() {
                 title={heritageHighlight.heading}
               />
 
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-espresso/85">
+              <Reveal delay={0.1} className="mt-5 space-y-4 text-base leading-relaxed text-espresso/85">
                 {heritageHighlight.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-              </div>
+              </Reveal>
 
-              <ul className="mt-6 space-y-2.5">
+              <StaggerReveal className="mt-6 space-y-2.5">
                 {heritageHighlight.highlights.map((item) => (
-                  <li
+                  <div
                     key={item}
                     className="flex items-start gap-2.5 text-sm font-medium text-espresso sm:text-base"
                   >
@@ -178,36 +142,27 @@ export default function HomePage() {
                       aria-hidden="true"
                     />
                     <span>{item}</span>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </StaggerReveal>
 
-              <div className="mt-8">
+              <Reveal delay={0.2} className="mt-8">
                 <Button href={heritageHighlight.ctaHref} variant="outline">
                   {heritageHighlight.ctaLabel}
                 </Button>
-              </div>
+              </Reveal>
             </div>
           </div>
         </Container>
       </section>
 
       {/* 6. Five-Step Process */}
-      <section className="bg-cream py-20 sm:py-24">
-        <Container>
-          <SectionHeading
-            eyebrow={process.eyebrow}
-            title={process.heading}
-            subtitle={process.subheading}
-          />
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {process.steps.map((step) => (
-              <ProcessStep key={step.step} item={step} />
-            ))}
-          </div>
-        </Container>
-      </section>
+      <ProcessSection
+        eyebrow={process.eyebrow}
+        heading={process.heading}
+        subheading={process.subheading}
+        steps={process.steps}
+      />
 
       {/* 7. Shelf-Life Timeline */}
       <section className="bg-espresso py-20 text-cream sm:py-24">
@@ -219,7 +174,7 @@ export default function HomePage() {
             tone="light"
           />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerReveal className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {shelfLife.milestones.map((milestone) => (
               <article
                 key={milestone.stage}
@@ -241,7 +196,7 @@ export default function HomePage() {
                 </p>
               </article>
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
@@ -254,11 +209,11 @@ export default function HomePage() {
             subtitle={markets.subheading}
           />
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <StaggerReveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {markets.items.map((market) => (
               <MarketCard key={market.id} market={market} />
             ))}
-          </div>
+          </StaggerReveal>
         </Container>
       </section>
 
@@ -267,57 +222,55 @@ export default function HomePage() {
         aria-label="Brand highlights marquee"
         className="overflow-hidden border-y border-espresso/12 bg-butter/40 py-5"
       >
-        <div className="marquee-group space-y-3">
-          <div className="overflow-hidden">
-            <div className="marquee-track">
-              {[...marquees.top, ...marquees.top].map((phrase, idx) => (
-                <span
-                  key={`top-${idx}`}
-                  className="mx-6 inline-flex items-center gap-6 font-display text-xl font-semibold text-espresso sm:text-2xl"
-                >
-                  <span>{phrase}</span>
-                  <span className="h-2 w-2 rounded-full bg-caramel" aria-hidden="true" />
-                </span>
-              ))}
-            </div>
-          </div>
+        <div className="space-y-3">
+          <Marquee direction="left" speed={34} pauseOnHover>
+            {marquees.top.map((phrase, idx) => (
+              <span
+                key={`top-${idx}`}
+                className="mx-6 inline-flex items-center gap-6 font-display text-xl font-semibold text-espresso sm:text-2xl"
+              >
+                <span>{phrase}</span>
+                <span className="h-2 w-2 rounded-full bg-caramel" aria-hidden="true" />
+              </span>
+            ))}
+          </Marquee>
 
-          <div className="overflow-hidden">
-            <div className="marquee-track-reverse">
-              {[...marquees.bottom, ...marquees.bottom].map((phrase, idx) => (
-                <span
-                  key={`bottom-${idx}`}
-                  className="mx-6 inline-flex items-center gap-6 text-sm font-bold uppercase tracking-[0.2em] text-caramel sm:text-base"
-                >
-                  <span>{phrase}</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-espresso/50" aria-hidden="true" />
-                </span>
-              ))}
-            </div>
-          </div>
+          <Marquee direction="right" speed={38} pauseOnHover>
+            {marquees.bottom.map((phrase, idx) => (
+              <span
+                key={`bottom-${idx}`}
+                className="mx-6 inline-flex items-center gap-6 text-sm font-bold uppercase tracking-[0.2em] text-caramel sm:text-base"
+              >
+                <span>{phrase}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-espresso/50" aria-hidden="true" />
+              </span>
+            ))}
+          </Marquee>
         </div>
       </section>
 
       {/* 10. Vision Section + WhatsApp */}
       <section className="bg-cardamom/45 py-20 sm:py-24">
         <Container>
-          <div className="mx-auto max-w-4xl rounded-2xl border border-espresso/12 bg-cream p-8 text-center shadow-card sm:p-14">
-            <SectionHeading
-              eyebrow={vision.eyebrow}
-              title={vision.heading}
-              subtitle={vision.description}
-              align="center"
-            />
-            <p className="mt-6 text-sm font-medium text-espresso/75">
-              {vision.helperText}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
-              <WhatsAppButton />
-              <Button href="/franchises" variant="outline">
-                {hero.secondaryCta.label}
-              </Button>
+          <Reveal>
+            <div className="mx-auto max-w-4xl rounded-2xl border border-espresso/12 bg-cream p-8 text-center shadow-card sm:p-14">
+              <SectionHeading
+                eyebrow={vision.eyebrow}
+                title={vision.heading}
+                subtitle={vision.description}
+                align="center"
+              />
+              <p className="mt-6 text-sm font-medium text-espresso/75">
+                {vision.helperText}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
+                <WhatsAppButton />
+                <Button href="/franchises" variant="outline">
+                  {hero.secondaryCta.label}
+                </Button>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
 
@@ -333,9 +286,9 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="lg:col-span-7">
+            <Reveal className="lg:col-span-7">
               <EnquiryForm sourcePage="Home" />
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>

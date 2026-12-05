@@ -7,15 +7,20 @@ import { Menu, X } from "lucide-react";
 import { siteContent } from "@/data/content";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
+import { gsap, useGSAP, useReducedMotion } from "@/lib/gsap";
 
 export function Header() {
   const pathname = usePathname();
+  const reducedMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
 
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
+  const backdropRef = useRef<HTMLDivElement | null>(null);
+  const lastScrollYRef = useRef(0);
 
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
@@ -24,13 +29,92 @@ export function Header() {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 12);
+      const currentY = window.scrollY;
+      setScrolled(currentY > 40);
+
+      if (menuOpen || reducedMotion) {
+        setHidden(false);
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      const delta = currentY - lastScrollYRef.current;
+      if (currentY <= 40) {
+        setHidden(false);
+      } else if (delta > 6 && currentY > 90) {
+        setHidden(true);
+      } else if (delta < -6) {
+        setHidden(false);
+      }
+
+      lastScrollYRef.current = currentY;
     }
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [menuOpen, reducedMotion]);
+
+  useGSAP(
+    () => {
+      const drawer = drawerRef.current;
+      const backdrop = backdropRef.current;
+      if (!menuOpen || !drawer || !backdrop || reducedMotion) {
+        return;
+      }
+
+      gsap.fromTo(
+        backdrop,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.25, ease: "power2.out" }
+      );
+      gsap.fromTo(
+        drawer,
+        { xPercent: 100 },
+        { xPercent: 0, duration: 0.35, ease: "power3.out" }
+      );
+
+      const items = drawer.querySelectorAll<HTMLElement>("[data-drawer-item]");
+      if (items.length > 0) {
+        gsap.fromTo(
+          items,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.35,
+            stagger: 0.055,
+            delay: 0.12,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          }
+        );
+      }
+    },
+    { dependencies: [menuOpen, reducedMotion] }
+  );
+
+  function animateCloseDrawer() {
+    const drawer = drawerRef.current;
+    const backdrop = backdropRef.current;
+
+    if (!drawer || !backdrop || reducedMotion) {
+      setMenuOpen(false);
+      toggleButtonRef.current?.focus();
+      return;
+    }
+
+    gsap.to(backdrop, { opacity: 0, duration: 0.22, ease: "power2.in" });
+    gsap.to(drawer, {
+      xPercent: 100,
+      duration: 0.26,
+      ease: "power3.in",
+      onComplete: () => {
+        setMenuOpen(false);
+        toggleButtonRef.current?.focus();
+      },
+    });
+  }
 
   useEffect(() => {
     if (!menuOpen) {
@@ -54,8 +138,7 @@ export function Header() {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
-        setMenuOpen(false);
-        toggleButtonRef.current?.focus();
+        animateCloseDrawer();
         return;
       }
 
@@ -78,12 +161,7 @@ export function Header() {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [menuOpen]);
-
-  function closeDrawer() {
-    setMenuOpen(false);
-    toggleButtonRef.current?.focus();
-  }
+  });
 
   function isLinkActive(href: string) {
     if (href === "/") {
@@ -95,10 +173,12 @@ export function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+        className={`sticky top-0 z-40 w-full transition-all duration-300 ease-out ${
+          hidden ? "-translate-y-full" : "translate-y-0"
+        } ${
           scrolled
             ? "border-b border-espresso/12 bg-cream/85 backdrop-blur-md shadow-soft"
-            : "bg-cream/95 border-b border-transparent"
+            : "border-b border-transparent bg-cream/95"
         }`}
       >
         <Container>
@@ -126,13 +206,19 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel ${
+                    className={`group relative rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel ${
                       active
                         ? "bg-coconut text-caramel"
-                        : "text-espresso/80 hover:bg-espresso/5 hover:text-espresso"
+                        : "text-espresso/80 hover:text-espresso"
                     }`}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute bottom-1.5 left-4 right-4 h-0.5 origin-left rounded-full bg-caramel transition-transform duration-300 ease-out ${
+                        active ? "scale-x-0" : "scale-x-0 group-hover:scale-x-100"
+                      }`}
+                    />
                   </Link>
                 );
               })}
@@ -155,7 +241,13 @@ export function Header() {
                     ? siteContent.accessibility.closeMenu
                     : siteContent.accessibility.openMenu
                 }
-                onClick={() => setMenuOpen((prev) => !prev)}
+                onClick={() => {
+                  if (menuOpen) {
+                    animateCloseDrawer();
+                  } else {
+                    setMenuOpen(true);
+                  }
+                }}
                 className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-espresso/15 bg-cream text-espresso transition-colors hover:bg-coconut focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel lg:hidden"
               >
                 {menuOpen ? (
@@ -177,8 +269,9 @@ export function Header() {
           aria-label={siteContent.brand.name}
         >
           <div
+            ref={backdropRef}
             className="fixed inset-0 bg-espresso/45 backdrop-blur-xs"
-            onClick={closeDrawer}
+            onClick={animateCloseDrawer}
             aria-hidden="true"
           />
           <div
@@ -197,7 +290,7 @@ export function Header() {
                 </Link>
                 <button
                   type="button"
-                  onClick={closeDrawer}
+                  onClick={animateCloseDrawer}
                   aria-label={siteContent.accessibility.closeMenu}
                   className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-espresso/15 text-espresso hover:bg-coconut focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel"
                 >
@@ -212,6 +305,7 @@ export function Header() {
                     <Link
                       key={link.href}
                       href={link.href}
+                      data-drawer-item
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMenuOpen(false)}
                       className={`rounded-xl px-4 py-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel ${
@@ -227,7 +321,7 @@ export function Header() {
               </nav>
             </div>
 
-            <div className="border-t border-espresso/12 pt-5">
+            <div data-drawer-item className="border-t border-espresso/12 pt-5">
               <Button
                 href={siteContent.header.ctaHref}
                 className="w-full"
