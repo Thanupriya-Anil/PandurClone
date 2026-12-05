@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" fill="none">
+  <defs>
+    <linearGradient id="ovenBg" x1="0" y1="0" x2="900" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3C2415"/>
+      <stop offset="100%" stop-color="#7A3412"/>
+    </linearGradient>
+    <radialGradient id="hearthGlow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#F6E27A" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#E9B44C" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#3C2415" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="650" rx="32" fill="url(#ovenBg)"/>
+  <rect width="900" height="650" rx="32" fill="url(#hearthGlow)"/>
+  <path d="M230 510 V315 C230 190 330 120 450 120 C570 120 670 190 670 315 V510 H230 Z" fill="#2B1B12" stroke="#E9B44C" stroke-opacity="0.45" stroke-width="4"/>
+  <path d="M285 510 V330 C285 235 358 175 450 175 C542 175 615 235 615 330 V510 H285 Z" fill="#5A2810"/>
+  <ellipse cx="450" cy="495" rx="145" ry="26" fill="#E9B44C" opacity="0.5"/>
+  <circle cx="380" cy="465" r="24" fill="#F6E27A" opacity="0.85"/>
+  <circle cx="450" cy="460" r="26" fill="#F3E3C3" opacity="0.85"/>
+  <circle cx="520" cy="465" r="24" fill="#E8C9A0" opacity="0.85"/>
+  <text x="450" y="585" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#FBF5EC" opacity="0.85">Small-Batch Hearth Baking Since 1979</text>
+</svg>

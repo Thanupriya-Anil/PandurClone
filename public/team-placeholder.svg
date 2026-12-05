@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="28" fill="#F3E3C3"/>
+  <circle cx="240" cy="210" r="64" fill="#C2410C" opacity="0.2"/>
+  <circle cx="400" cy="195" r="70" fill="#E9B44C" opacity="0.35"/>
+  <circle cx="560" cy="210" r="64" fill="#2B1B12" opacity="0.16"/>
+  <path d="M150 400 C150 325 330 325 330 400" fill="#2B1B12" opacity="0.16"/>
+  <path d="M300 400 C300 315 500 315 500 400" fill="#C2410C" opacity="0.22"/>
+  <path d="M470 400 C470 325 650 325 650 400" fill="#2B1B12" opacity="0.14"/>
+  <text x="400" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2B1B12" opacity="0.72">Master Bakers &amp; Quality Team</text>
+</svg>

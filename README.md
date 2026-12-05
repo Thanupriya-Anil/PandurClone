@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Golden Crumb
+
+**Cookies worth the shelf space.**
+
+Production-ready Next.js (App Router + TypeScript + Tailwind CSS) website for **Golden Crumb**, a B2B and franchise cookie brand based in `[CITY, COUNTRY]`, featuring four signature flavours: **Coconut**, **Peanut**, **Cardamom**, and **Butter**.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router) + React 19 + TypeScript (`strict: true`)
+- **Styling:** Tailwind CSS v4 + CSS custom properties & `tailwind.config.ts` theme tokens
+- **Typography:** `next/font/google` (`Fraunces` for headings, `DM Sans` for body)
+- **Validation & Email:** `zod` + `resend` via `src/app/api/enquiry/route.ts`
+- **Installed for upcoming motion phase (not yet animated):** `gsap`, `@gsap/react`, `lenis`, `framer-motion`
+
+---
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Create your local environment file (optional for local testing):**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   cp .env.example .env.local
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Run the development server:**
 
-## Learn More
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Lint and build for production:**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run lint
+   npm run build
+   npm run start
+   ```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Environment Variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `.env.example` for all supported variables:
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Optional locally | Resend API key used by `POST /api/enquiry` to send emails. If omitted, enquiries are logged to the server console and the API still returns HTTP 200 success. |
+| `ENQUIRY_TO_EMAIL` | Optional locally | Destination inbox for B2B & franchise enquiries. |
+| `ENQUIRY_FROM_EMAIL` | Optional | Verified sender address in Resend (defaults to `Golden Crumb <onboarding@resend.dev>`). |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical production domain (used for `metadataBase`, Open Graph, `sitemap.xml`, and `robots.txt`). |
+
+---
+
+## How to Edit Site Content
+
+All brand metadata, navigation links, flavour details, stats, baking process steps, shelf-life milestones, market regions, FAQs, blog posts, contact info, WhatsApp prefill text, and form copy are centralized in one strongly typed file:
+
+- `src/data/content.ts`
+
+To update `[CITY, COUNTRY]`, contact emails, phone numbers, WhatsApp number, or add/edit blog posts, edit `src/data/content.ts` directly. Components read strictly from this file.
+
+---
+
+## How to Replace Placeholder Images
+
+Placeholder SVG assets live in `/public`:
+
+- `/public/hero-placeholder.svg`
+- `/public/cookie-placeholder.svg`
+- `/public/flavour-coconut.svg`
+- `/public/flavour-peanut.svg`
+- `/public/flavour-cardamom.svg`
+- `/public/flavour-butter.svg`
+- `/public/bakery-heritage.svg`
+- `/public/team-placeholder.svg`
+- `/public/blog-1.svg`, `/public/blog-2.svg`, `/public/blog-3.svg`
+- `/public/map-placeholder.svg`
+- `/public/og-image.svg`
+
+To use real photography:
+1. Add your `.webp`, `.jpg`, or `.png` images to `/public/images/...`.
+2. Update the corresponding `image` paths (and `ogImage` / `mapImage`) in `src/data/content.ts`.
+3. Every image is rendered with `next/image` for automatic sizing and lazy loading below the fold.
+
+---
+
+## Deploying to Vercel
+
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the project in the [Vercel Dashboard](https://vercel.com/new).
+3. Add your environment variables (`RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`) in **Project Settings → Environment Variables**.
+4. Click **Deploy**. Vercel automatically detects Next.js and runs `npm run build`.

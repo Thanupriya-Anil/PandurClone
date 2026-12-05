@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="24" fill="#F3E3C3"/>
+  <g stroke="#2B1B12" stroke-opacity="0.12" stroke-width="2">
+    <line x1="0" y1="90" x2="800" y2="90"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/>
+    <line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/>
+    <line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  <path d="M100 320 C240 260 360 150 540 190 C630 210 700 130 740 110" stroke="#C2410C" stroke-width="6" stroke-dasharray="10 8" fill="none"/>
+  <circle cx="400" cy="215" r="32" fill="#C2410C"/>
+  <circle cx="400" cy="215" r="12" fill="#FBF5EC"/>
+  <text x="400" y="398" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2B1B12" opacity="0.78">Golden Crumb Bakery &amp; Dispatch Hub</text>
+</svg>

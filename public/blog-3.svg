@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" rx="24" fill="#E8C9A0"/>
+  <rect x="110" y="95" width="580" height="270" rx="20" fill="#2B1B12" opacity="0.9"/>
+  <circle cx="260" cy="230" r="65" fill="#F6E27A"/>
+  <circle cx="400" cy="230" r="65" fill="#F3E3C3"/>
+  <circle cx="540" cy="230" r="65" fill="#CFE0B8"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2B1B12" opacity="0.75">Merchandising Cookies for Retail Margin</text>
+</svg>

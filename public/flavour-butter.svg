@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="butterBg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCF4CE"/>
+      <stop offset="100%" stop-color="#F6E27A"/>
+    </linearGradient>
+    <radialGradient id="butterCookie" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#FFF2A8"/>
+      <stop offset="65%" stop-color="#E9B44C"/>
+      <stop offset="100%" stop-color="#C68324"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" rx="32" fill="url(#butterBg)"/>
+  <circle cx="400" cy="312" r="176" fill="#2B1B12" opacity="0.1"/>
+  <circle cx="400" cy="296" r="172" fill="url(#butterCookie)"/>
+  <path d="M400 175 C445 215, 480 265, 455 320 C430 375, 355 385, 330 330 C305 275, 345 215, 400 175 Z" fill="none" stroke="#FFF9D6" stroke-opacity="0.65" stroke-width="5"/>
+  <circle cx="400" cy="296" r="38" fill="none" stroke="#FFF9D6" stroke-opacity="0.55" stroke-width="4"/>
+  <text x="400" y="535" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2B1B12" opacity="0.72">Cultured Golden Butter Cookie</text>
+</svg>

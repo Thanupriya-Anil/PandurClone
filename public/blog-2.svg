@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" rx="24" fill="#CFE0B8"/>
+  <circle cx="400" cy="220" r="120" fill="#FBF5EC" opacity="0.7"/>
+  <circle cx="350" cy="210" r="55" fill="#E8C9A0"/>
+  <circle cx="445" cy="235" r="55" fill="#F6E27A"/>
+  <text x="400" y="420" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2B1B12" opacity="0.72">Shelf-Life Engineering &amp; Moisture Control</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bgCookie" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF5EC"/>
+      <stop offset="100%" stop-color="#F3E3C3"/>
+    </linearGradient>
+    <radialGradient id="biscuit" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#F6E27A"/>
+      <stop offset="65%" stop-color="#E9B44C"/>
+      <stop offset="100%" stop-color="#C27828"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" rx="32" fill="url(#bgCookie)"/>
+  <circle cx="400" cy="312" r="185" fill="#2B1B12" opacity="0.12"/>
+  <circle cx="400" cy="296" r="180" fill="url(#biscuit)"/>
+  <circle cx="400" cy="296" r="154" fill="none" stroke="#2B1B12" stroke-opacity="0.16" stroke-width="3" stroke-dasharray="12 10"/>
+  <circle cx="335" cy="235" r="14" fill="#7C3A16" opacity="0.4"/>
+  <circle cx="455" cy="245" r="11" fill="#7C3A16" opacity="0.45"/>
+  <circle cx="425" cy="355" r="15" fill="#7C3A16" opacity="0.35"/>
+  <circle cx="330" cy="335" r="10" fill="#7C3A16" opacity="0.4"/>
+  <circle cx="395" cy="290" r="8" fill="#FBF5EC" opacity="0.5"/>
+  <text x="400" y="535" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2B1B12" opacity="0.65">Golden Crumb Signature Cookie</text>
+</svg>

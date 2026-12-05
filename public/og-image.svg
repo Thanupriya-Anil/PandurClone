@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#2B1B12"/>
+  <circle cx="960" cy="315" r="240" fill="#E9B44C" opacity="0.18"/>
+  <circle cx="960" cy="315" r="160" fill="#E9B44C"/>
+  <text x="90" y="250" font-family="Georgia, serif" font-size="76" font-weight="bold" fill="#FBF5EC">Golden Crumb</text>
+  <text x="90" y="330" font-family="sans-serif" font-size="36" fill="#E9B44C">Cookies worth the shelf space.</text>
+  <text x="90" y="410" font-family="sans-serif" font-size="24" fill="#F3E3C3">Coconut · Peanut · Cardamom · Butter</text>
+</svg>

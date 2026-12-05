@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-cream: #FBF5EC;
+  --color-espresso: #2B1B12;
+  --color-caramel: #C2410C;
+  --color-golden: #E9B44C;
+  --color-coconut: #F3E3C3;
+  --color-peanut: #E8C9A0;
+  --color-cardamom: #CFE0B8;
+  --color-butter: #F6E27A;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--color-cream);
+  --color-espresso: var(--color-espresso);
+  --color-caramel: var(--color-caramel);
+  --color-golden: var(--color-golden);
+  --color-coconut: var(--color-coconut);
+  --color-peanut: var(--color-peanut);
+  --color-cardamom: var(--color-cardamom);
+  --color-butter: var(--color-butter);
+  --font-display: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --shadow-soft: 0 12px 32px -12px rgba(43, 27, 18, 0.12);
+  --shadow-card: 0 18px 40px -18px rgba(43, 27, 18, 0.16);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 38s linear infinite;
+}
+
+.marquee-group:hover .marquee-track,
+.marquee-group:hover .marquee-track-reverse,
+.marquee-group:focus-within .marquee-track,
+.marquee-group:focus-within .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-reverse {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

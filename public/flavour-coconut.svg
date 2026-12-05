@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="cocoBg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF5EC"/>
+      <stop offset="100%" stop-color="#F3E3C3"/>
+    </linearGradient>
+    <radialGradient id="cocoCookie" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#FFF8EB"/>
+      <stop offset="60%" stop-color="#EED5A7"/>
+      <stop offset="100%" stop-color="#C89B58"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" rx="32" fill="url(#cocoBg)"/>
+  <circle cx="400" cy="312" r="176" fill="#2B1B12" opacity="0.1"/>
+  <circle cx="400" cy="296" r="172" fill="url(#cocoCookie)"/>
+  <circle cx="400" cy="296" r="146" fill="none" stroke="#8C5E2A" stroke-opacity="0.25" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <g fill="#FFFDF8" opacity="0.85">
+    <ellipse cx="345" cy="250" rx="16" ry="5" transform="rotate(-24 345 250)"/>
+    <ellipse cx="445" cy="240" rx="15" ry="5" transform="rotate(18 445 240)"/>
+    <ellipse cx="395" cy="305" rx="18" ry="5" transform="rotate(-8 395 305)"/>
+    <ellipse cx="340" cy="340" rx="14" ry="4.5" transform="rotate(32 340 340)"/>
+    <ellipse cx="455" cy="335" rx="16" ry="5" transform="rotate(-35 455 335)"/>
+  </g>
+  <text x="400" y="535" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2B1B12" opacity="0.72">Toasted Coconut Cookie</text>
+</svg>
