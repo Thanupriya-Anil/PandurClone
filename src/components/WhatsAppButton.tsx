@@ -5,7 +5,7 @@ interface WhatsAppButtonProps {
   label?: string;
   prefillText?: string;
   className?: string;
-  variant?: "dark" | "light";
+  variant?: "dark" | "light" | "espresso";
 }
 
 export function WhatsAppButton({
@@ -20,7 +20,9 @@ export function WhatsAppButton({
   const variantStyles =
     variant === "light"
       ? "bg-cream text-espresso hover:bg-coconut"
-      : "bg-[#1F5E3B] text-cream hover:bg-[#17482D]";
+      : variant === "espresso"
+        ? "bg-espresso text-cream hover:bg-caramel"
+        : "bg-[#1F5E3B] text-cream hover:bg-[#17482D]";
 
   return (
     <a

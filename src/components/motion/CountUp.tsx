@@ -9,6 +9,7 @@ interface CountUpProps {
   suffix?: string;
   decimals?: number;
   duration?: number;
+  immediate?: boolean;
   className?: string;
 }
 
@@ -18,6 +19,7 @@ export function CountUp({
   suffix = "",
   decimals = 0,
   duration = 2,
+  immediate = false,
   className = "",
 }: CountUpProps) {
   const valueRef = useRef<HTMLSpanElement | null>(null);
@@ -39,11 +41,15 @@ export function CountUp({
         value: target,
         duration,
         ease: "power2.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%",
-          once: true,
-        },
+        ...(immediate
+          ? {}
+          : {
+              scrollTrigger: {
+                trigger: el,
+                start: "top 85%",
+                once: true,
+              },
+            }),
         onUpdate: () => {
           el.textContent = `${prefix}${counter.value.toFixed(decimals)}${suffix}`;
         },
@@ -54,7 +60,7 @@ export function CountUp({
     },
     {
       scope: valueRef,
-      dependencies: [reducedMotion, target, prefix, suffix, decimals, duration],
+      dependencies: [reducedMotion, target, prefix, suffix, decimals, duration, immediate],
     }
   );
 

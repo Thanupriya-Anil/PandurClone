@@ -13,7 +13,16 @@ import { StaggerReveal } from "@/components/motion/StaggerReveal";
 export const metadata: Metadata = {
   title: siteContent.contactPage.metadata.title,
   description: siteContent.contactPage.metadata.description,
+  alternates: {
+    canonical: "/contact",
+  },
   openGraph: {
+    title: `${siteContent.contactPage.metadata.title} | ${siteContent.brand.name}`,
+    description: siteContent.contactPage.metadata.description,
+    url: "/contact",
+  },
+  twitter: {
+    card: "summary_large_image",
     title: `${siteContent.contactPage.metadata.title} | ${siteContent.brand.name}`,
     description: siteContent.contactPage.metadata.description,
   },
@@ -27,7 +36,7 @@ async function PrefilledEnquiryForm({
   const params = await searchParams;
   const flavour = params.flavour?.trim();
   const initialMessage = flavour
-    ? `Hello Golden Crumb team, we would like wholesale details and samples for ${flavour}.`
+    ? `Hi ${siteContent.brand.name} team, we would like wholesale details and samples for ${flavour}.`
     : "";
 
   return <EnquiryForm sourcePage="Contact" initialMessage={initialMessage} />;
@@ -45,7 +54,7 @@ export default function ContactPage({
       <section className="bg-coconut/50 py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-caramel">
+            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#9A3107]">
               {contactPage.eyebrow}
             </Reveal>
             <SplitHeading

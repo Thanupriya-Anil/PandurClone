@@ -20,7 +20,7 @@ export function MarketCard({ market }: MarketCardProps) {
         <h3 className="mt-5 font-display text-xl font-semibold text-espresso">
           {market.region}
         </h3>
-        <p className="mt-1 text-xs font-bold uppercase tracking-wider text-caramel">
+        <p className="mt-1 text-xs font-bold uppercase tracking-wider text-[#9A3107]">
           {market.channels}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-espresso/80">

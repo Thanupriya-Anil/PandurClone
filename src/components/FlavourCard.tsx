@@ -26,7 +26,7 @@ export function FlavourCard({ flavour }: FlavourCardProps) {
           width={800}
           height={600}
           loading="lazy"
-          className="h-full w-full rounded-xl object-cover"
+          className="h-full w-full rounded-xl object-contain"
         />
       </div>
 
@@ -47,7 +47,7 @@ export function FlavourCard({ flavour }: FlavourCardProps) {
           <h3 className="mt-4 font-display text-2xl font-semibold text-espresso sm:text-3xl">
             {flavour.name}
           </h3>
-          <p className="mt-1 text-sm font-semibold text-caramel">{flavour.subtitle}</p>
+          <p className="mt-1 text-sm font-semibold text-[#9A3107]">{flavour.subtitle}</p>
           <p className="mt-3 text-sm leading-relaxed text-espresso/80 sm:text-base">
             {flavour.description}
           </p>

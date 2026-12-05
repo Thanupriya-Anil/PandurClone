@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import "./globals.css";
 import { siteContent } from "@/data/content";
 import { Header } from "@/components/Header";
@@ -9,13 +9,13 @@ import { Preloader } from "@/components/motion/Preloader";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 
-const fraunces = Fraunces({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -35,20 +35,11 @@ export const metadata: Metadata = {
     siteName: siteContent.brand.name,
     title: `${siteContent.brand.name} — ${siteContent.brand.tagline}`,
     description: siteContent.brand.shortDescription,
-    images: [
-      {
-        url: siteContent.brand.ogImage,
-        width: 1200,
-        height: 630,
-        alt: `${siteContent.brand.name} — ${siteContent.brand.tagline}`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteContent.brand.name} — ${siteContent.brand.tagline}`,
     description: siteContent.brand.shortDescription,
-    images: [siteContent.brand.ogImage],
   },
 };
 
@@ -56,6 +47,10 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: siteContent.brand.name,
+  parentOrganization: {
+    "@type": "Organization",
+    name: siteContent.brand.companyName,
+  },
   url: siteContent.brand.siteUrl,
   description: siteContent.brand.shortDescription,
   slogan: siteContent.brand.tagline,
@@ -64,8 +59,8 @@ const organizationSchema = {
   telephone: siteContent.contact.phone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: siteContent.contact.addressLines[1],
-    addressLocality: siteContent.brand.location,
+    addressLocality: "Khorfakkan, Sharjah",
+    addressCountry: "AE",
   },
   sameAs: siteContent.contact.socials.map((s) => s.href),
 };
@@ -74,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${dmSans.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-cream text-espresso">
         <a
@@ -95,7 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CustomCursor />
           <div className="film-grain-overlay" aria-hidden="true" />
           <Header />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
             {children}
           </main>
           <Footer />

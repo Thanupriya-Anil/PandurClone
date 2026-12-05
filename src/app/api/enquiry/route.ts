@@ -3,6 +3,53 @@ import { Resend } from "resend";
 import { enquirySchema } from "@/lib/enquirySchema";
 import { siteContent } from "@/data/content";
 
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_LIMIT_MAX_REQUESTS = 5;
+
+const submissionBuckets = new Map<string, number[]>();
+
+function getClientIp(request: Request): string {
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  if (forwardedFor) {
+    const first = forwardedFor.split(",")[0]?.trim();
+    if (first) {
+      return first;
+    }
+  }
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  return realIp || "local";
+}
+
+function checkRateLimit(ip: string): { allowed: boolean; retryAfterSeconds: number } {
+  const now = Date.now();
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+  const timestamps = (submissionBuckets.get(ip) ?? []).filter((ts) => ts > windowStart);
+
+  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
+    const oldest = timestamps[0] ?? now;
+    const retryAfterSeconds = Math.max(1, Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - now) / 1000));
+    submissionBuckets.set(ip, timestamps);
+    return { allowed: false, retryAfterSeconds };
+  }
+
+  timestamps.push(now);
+  submissionBuckets.set(ip, timestamps);
+
+  // Periodically prune stale IP entries to keep memory bounded
+  if (submissionBuckets.size > 500) {
+    for (const [key, list] of submissionBuckets.entries()) {
+      const fresh = list.filter((ts) => ts > windowStart);
+      if (fresh.length === 0) {
+        submissionBuckets.delete(key);
+      } else {
+        submissionBuckets.set(key, fresh);
+      }
+    }
+  }
+
+  return { allowed: true, retryAfterSeconds: 0 };
+}
+
 function escapeHtml(input: string): string {
   return input
     .replaceAll("&", "&amp;")
@@ -14,6 +61,25 @@ function escapeHtml(input: string): string {
 
 export async function POST(request: Request) {
   try {
+    const clientIp = getClientIp(request);
+    const rateCheck = checkRateLimit(clientIp);
+
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Too many enquiries sent from this connection. Please wait a few minutes and try again, or reach us on WhatsApp.",
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rateCheck.retryAfterSeconds),
+          },
+        }
+      );
+    }
+
     const rawBody: unknown = await request.json();
     const parsed = enquirySchema.safeParse(rawBody);
 
@@ -48,7 +114,7 @@ export async function POST(request: Request) {
       `${siteContent.brand.name} <onboarding@resend.dev>`;
 
     if (!apiKey || !toEmail) {
-      console.info("[Golden Crumb Enquiry - Local Log]", {
+      console.info("[Pandur Enquiry - Local Log]", {
         name,
         company: company || "N/A",
         email,
@@ -105,7 +171,7 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      console.error("[Golden Crumb Enquiry - Resend Error]", error);
+      console.error("[Pandur Enquiry - Resend Error]", error);
       return NextResponse.json(
         {
           ok: false,
@@ -124,7 +190,7 @@ export async function POST(request: Request) {
       { status: 200 }
     );
   } catch (err) {
-    console.error("[Golden Crumb Enquiry - Unexpected Error]", err);
+    console.error("[Pandur Enquiry - Unexpected Error]", err);
     return NextResponse.json(
       {
         ok: false,

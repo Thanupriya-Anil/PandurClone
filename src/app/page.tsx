@@ -1,27 +1,51 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { siteContent } from "@/data/content";
 import { Container } from "@/components/Container";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { StatCounter } from "@/components/StatCounter";
-import { FlavourShowcase } from "@/components/FlavourShowcase";
+import { SplitHeading } from "@/components/motion/SplitHeading";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { EnquiryForm } from "@/components/EnquiryForm";
 import { HeroSection } from "@/components/motion/HeroSection";
-import { IngredientJourneySection } from "@/components/motion/IngredientJourneySection";
-import { YearsInOvenSection } from "@/components/motion/YearsInOvenSection";
-import { ProcessSection } from "@/components/motion/ProcessSection";
-import { ShelfLifeTimeline } from "@/components/motion/ShelfLifeTimeline";
-import { MarketsSection } from "@/components/motion/MarketsSection";
-import { FloatingCookies } from "@/components/motion/FloatingCookies";
+import { StatsBand } from "@/components/motion/StatsBand";
 import { Reveal } from "@/components/motion/Reveal";
-import { StaggerReveal } from "@/components/motion/StaggerReveal";
 import { Marquee } from "@/components/motion/Marquee";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+
+const FlavourShowcase = dynamic(() =>
+  import("@/components/FlavourShowcase").then((mod) => mod.FlavourShowcase)
+);
+const IngredientJourneySection = dynamic(() =>
+  import("@/components/motion/IngredientJourneySection").then(
+    (mod) => mod.IngredientJourneySection
+  )
+);
+const ConsistencyJourneySection = dynamic(() =>
+  import("@/components/motion/ConsistencyJourneySection").then(
+    (mod) => mod.ConsistencyJourneySection
+  )
+);
+const MarketsSection = dynamic(() =>
+  import("@/components/motion/MarketsSection").then((mod) => mod.MarketsSection)
+);
+const VisionSection = dynamic(() =>
+  import("@/components/motion/VisionSection").then((mod) => mod.VisionSection)
+);
+const EnquiryForm = dynamic(() =>
+  import("@/components/EnquiryForm").then((mod) => mod.EnquiryForm)
+);
 
 export const metadata: Metadata = {
   title: `${siteContent.brand.name} — ${siteContent.brand.tagline}`,
   description: siteContent.brand.shortDescription,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
+    title: `${siteContent.brand.name} — ${siteContent.brand.tagline}`,
+    description: siteContent.brand.shortDescription,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
     title: `${siteContent.brand.name} — ${siteContent.brand.tagline}`,
     description: siteContent.brand.shortDescription,
   },
@@ -32,7 +56,6 @@ export default function HomePage() {
     hero,
     stats,
     ingredientStory,
-    floatingCookies,
     heritageHighlight,
     process,
     shelfLife,
@@ -44,7 +67,7 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Full-Screen Hero */}
+      {/* Hero Section */}
       <HeroSection
         eyebrow={hero.eyebrow}
         headline={hero.headline}
@@ -52,150 +75,141 @@ export default function HomePage() {
         primaryCta={hero.primaryCta}
         secondaryCta={hero.secondaryCta}
         image={hero.image}
+        mobileImage={hero.mobileImage}
         imageAlt={hero.imageAlt}
-        badge={hero.badge}
+        video={hero.video}
+        poster={hero.poster}
+        scrollCueLabel={hero.scrollCueLabel}
       />
 
-      {/* 2. Stats Row */}
-      <section
-        aria-label="Key bakery statistics"
-        className="border-b border-espresso/10 bg-cream py-14 sm:py-16"
-      >
-        <Container>
-          <StaggerReveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat) => (
-              <StatCounter key={stat.label} stat={stat} />
-            ))}
-          </StaggerReveal>
-        </Container>
-      </section>
+      {/* 4-Counter Stats Band */}
+      <StatsBand stats={stats} />
 
-      {/* 3. Interactive Flavour Showcase with GSAP colour morph */}
+      {/* Flavour Showcase (sticky, smooth scrub) */}
       <FlavourShowcase />
 
-      {/* 4. Pinned Ingredient Journey (5 blocks) */}
+      {/* Cookie & Ingredient Journey (sticky, smooth scrub, dashed SVG curve + tea finale) */}
       <IngredientJourneySection
         eyebrow={ingredientStory.eyebrow}
         heading={ingredientStory.heading}
         subheading={ingredientStory.subheading}
+        backgroundImage={ingredientStory.backgroundImage}
+        backgroundImageAlt={ingredientStory.backgroundImageAlt}
+        finaleTopRightHeading={ingredientStory.finaleTopRightHeading}
+        finaleImage={ingredientStory.finaleImage}
+        finaleImageAlt={ingredientStory.finaleImageAlt}
+        cornerCutouts={ingredientStory.cornerCutouts}
         blocks={ingredientStory.blocks}
       />
 
-      {/* 5. Years in the Oven (600px pin + scrubbed 0-45 counter + FloatingCookies) */}
-      <YearsInOvenSection
-        eyebrow={heritageHighlight.eyebrow}
-        heading={heritageHighlight.heading}
+      {/* Consistency Journey: 45 Years -> Cookie Ring + Process -> Built for the Shelf */}
+      <ConsistencyJourneySection
+        rejectPrefix={heritageHighlight.rejectPrefix}
+        rejectNumbers={heritageHighlight.rejectNumbers}
         pinNumber={heritageHighlight.pinNumber}
-        pinLabel={heritageHighlight.pinLabel}
-        pinSupport={heritageHighlight.pinSupport}
-        paragraphs={heritageHighlight.paragraphs}
-        highlights={heritageHighlight.highlights}
-        ctaLabel={heritageHighlight.ctaLabel}
-        ctaHref={heritageHighlight.ctaHref}
-        image={heritageHighlight.image}
-        imageAlt={heritageHighlight.imageAlt}
-        floatingImages={floatingCookies}
-      />
-
-      {/* 6. Five-Step Process */}
-      <ProcessSection
-        eyebrow={process.eyebrow}
-        heading={process.heading}
-        subheading={process.subheading}
+        yearsLabel={heritageHighlight.pinLabel}
+        yearsHeading={heritageHighlight.heading}
+        yearsSupport={heritageHighlight.pinSupport}
+        ringHeading={process.ringHeading}
+        ringSupport={process.ringSupport}
+        clusterMarkets={process.clusterMarkets}
+        bottomCardText={process.bottomCardText}
+        cloneCount={process.cloneCount}
+        cookieImage={vision.cookieImage}
         steps={process.steps}
-      />
-
-      {/* 7. Shelf-Life Timeline (SVG draw on scroll) */}
-      <ShelfLifeTimeline
-        eyebrow={shelfLife.eyebrow}
-        heading={shelfLife.heading}
-        subheading={shelfLife.subheading}
+        shelfTitle={shelfLife.heading}
+        shelfSubtitle={shelfLife.subheading}
         milestones={shelfLife.milestones}
       />
 
-      {/* 8. Markets (7 Region Cards with TiltCard + alternating-side stagger) */}
+      {/* Seven Emirates Markets Route */}
       <MarketsSection
         eyebrow={markets.eyebrow}
         heading={markets.heading}
         subheading={markets.subheading}
+        badgeText={markets.finaleHeading}
+        finaleEyebrow={markets.finaleSummaryEyebrow}
+        finaleTitle={markets.finaleSummaryTitle}
+        finaleBody={markets.finaleSummaryBody}
+        finaleChips={markets.finaleChips}
         items={markets.items}
       />
 
-      {/* 9. Two CSS Text Marquee Strips */}
+      {/* Tilted Crimson Marquee Band */}
       <section
         aria-label="Brand highlights marquee"
-        className="overflow-hidden border-y border-espresso/12 bg-butter/40 py-5"
+        className="relative overflow-hidden bg-caramel py-12 text-white md:py-16"
+        style={{ perspective: "1000px" }}
       >
-        <div className="space-y-3">
-          <Marquee direction="left" speed={34} pauseOnHover>
+        <div
+          className="space-y-4"
+          style={{
+            transformStyle: "preserve-3d",
+            transform: "scale(1.06) rotateX(18deg) skewY(-2.5deg)",
+          }}
+        >
+          <Marquee direction="left" speed={40} pauseOnHover>
             {marquees.top.map((phrase, idx) => (
               <span
                 key={`top-${idx}`}
-                className="mx-6 inline-flex items-center gap-6 font-display text-xl font-semibold text-espresso sm:text-2xl"
+                className="mx-4 shrink-0 whitespace-pre font-display text-band font-black uppercase text-white"
               >
-                <span>{phrase}</span>
-                <span className="h-2 w-2 rounded-full bg-caramel" aria-hidden="true" />
+                {phrase}
               </span>
             ))}
           </Marquee>
 
-          <Marquee direction="right" speed={38} pauseOnHover>
+          <Marquee direction="right" speed={60} pauseOnHover>
             {marquees.bottom.map((phrase, idx) => (
               <span
                 key={`bottom-${idx}`}
-                className="mx-6 inline-flex items-center gap-6 text-sm font-bold uppercase tracking-[0.2em] text-caramel sm:text-base"
+                className="text-eyebrow mx-4 shrink-0 whitespace-pre text-white"
               >
-                <span>{phrase}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-espresso/50" aria-hidden="true" />
+                {phrase}
               </span>
             ))}
           </Marquee>
         </div>
       </section>
 
-      {/* 10. Vision Section + FloatingCookies + WhatsApp */}
-      <section className="relative overflow-hidden bg-cardamom/45 py-20 sm:py-24">
-        <FloatingCookies images={floatingCookies} count={8} seed={2026} />
+      {/* Dark Vision Showcase: Next: Across the GCC. */}
+      <VisionSection
+        eyebrow={vision.eyebrow}
+        heading={vision.heading}
+        description={vision.description}
+        cookieImage={vision.cookieImage}
+      />
 
-        <Container className="relative z-10">
-          <Reveal>
-            <div className="mx-auto max-w-4xl rounded-2xl border border-espresso/12 bg-cream/95 p-8 text-center shadow-card backdrop-blur-xs sm:p-14">
-              <SectionHeading
-                eyebrow={vision.eyebrow}
-                title={vision.heading}
-                subtitle={vision.description}
-                align="center"
-              />
-              <p className="mt-6 text-sm font-medium text-espresso/75">
-                {vision.helperText}
-              </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
-                <WhatsAppButton />
-                <Button href="/franchises" variant="outline">
-                  {hero.secondaryCta.label}
-                </Button>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      {/* Partner / Enquiry Section (#partner) */}
+      <section id="partner" className="relative overflow-hidden bg-cream py-24 md:py-36">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="doodle-pattern doodle-drift absolute -inset-[6%] opacity-[0.09]" />
+        </div>
 
-      {/* 11. Enquiry Form Section */}
-      <section id="enquiry" className="bg-cream py-20 sm:py-24">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
-            <div className="lg:col-span-5">
-              <SectionHeading
-                eyebrow={enquiry.homeEyebrow}
-                title={enquiry.homeHeading}
-                subtitle={enquiry.homeSubheading}
-              />
-            </div>
+        <Container className="relative z-10 max-w-5xl">
+          <div className="text-center">
+            <SplitHeading
+              text={enquiry.homeHeading}
+              as="h2"
+              className="text-display font-display font-black text-espresso"
+            />
+            <Reveal as="p" delay={0.12} className="text-lead mx-auto mt-6 max-w-2xl text-ash">
+              {enquiry.homeSubheading}
+            </Reveal>
 
-            <Reveal className="lg:col-span-7">
-              <EnquiryForm sourcePage="Home" />
+            <Reveal delay={0.18} className="mt-8 flex justify-center">
+              <MagneticButton>
+                <WhatsAppButton
+                  variant="espresso"
+                  label={enquiry.talkToUsLabel}
+                />
+              </MagneticButton>
             </Reveal>
           </div>
+
+          <Reveal delay={0.22} className="mx-auto mt-12 max-w-2xl">
+            <EnquiryForm sourcePage="Home" variant="seamless" />
+          </Reveal>
         </Container>
       </section>
     </>

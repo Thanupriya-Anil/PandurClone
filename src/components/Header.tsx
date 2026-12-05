@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -94,7 +95,7 @@ export function Header() {
     { dependencies: [menuOpen, reducedMotion] }
   );
 
-  function animateCloseDrawer() {
+  const animateCloseDrawer = useCallback(() => {
     const drawer = drawerRef.current;
     const backdrop = backdropRef.current;
 
@@ -114,7 +115,7 @@ export function Header() {
         toggleButtonRef.current?.focus();
       },
     });
-  }
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -161,7 +162,7 @@ export function Header() {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
     };
-  });
+  }, [menuOpen, animateCloseDrawer]);
 
   function isLinkActive(href: string) {
     if (href === "/") {
@@ -173,29 +174,29 @@ export function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ease-out ${
+        className={`fixed inset-x-0 top-0 z-40 w-full transition-all duration-300 ease-out ${
           hidden ? "-translate-y-full" : "translate-y-0"
         } ${
           scrolled
             ? "border-b border-espresso/12 bg-cream/85 backdrop-blur-md shadow-soft"
-            : "border-b border-transparent bg-cream/95"
+            : "border-b border-transparent bg-transparent"
         }`}
       >
         <Container>
           <div className="flex h-18 items-center justify-between gap-4 sm:h-20">
             <Link
               href="/"
-              className="flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel"
+              aria-label={`${siteContent.brand.name} — home`}
+              className="flex items-center rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel"
             >
-              <span
-                aria-hidden="true"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-caramel font-display text-lg font-bold text-cream shadow-soft"
-              >
-                GC
-              </span>
-              <span className="font-display text-xl font-bold tracking-tight text-espresso sm:text-2xl">
-                {siteContent.brand.name}
-              </span>
+              <Image
+                src={siteContent.brand.logoPath}
+                alt={siteContent.brand.logoAlt}
+                width={120}
+                height={48}
+                priority
+                className="h-9 w-auto object-contain md:h-12"
+              />
             </Link>
 
             <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
@@ -206,17 +207,30 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`group relative rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel ${
+                    className={`group relative rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel ${
                       active
-                        ? "bg-coconut text-caramel"
-                        : "text-espresso/80 hover:text-espresso"
+                        ? "text-caramel"
+                        : "text-espresso/85 hover:text-espresso"
                     }`}
                   >
-                    <span>{link.label}</span>
+                    <span className="group/letters inline-flex">
+                      <span className="sr-only">{link.label}</span>
+                      <span aria-hidden="true" className="inline-flex">
+                        {link.label.split("").map((ch, idx) => (
+                          <span
+                            key={`${link.href}-${idx}`}
+                            className="inline-block transition-transform duration-300 ease-[var(--ease-pop)] group-hover/letters:-translate-y-1"
+                            style={{ transitionDelay: `${idx * 22}ms` }}
+                          >
+                            {ch === " " ? "\u00A0" : ch}
+                          </span>
+                        ))}
+                      </span>
+                    </span>
                     <span
                       aria-hidden="true"
-                      className={`absolute bottom-1.5 left-4 right-4 h-0.5 origin-left rounded-full bg-caramel transition-transform duration-300 ease-out ${
-                        active ? "scale-x-0" : "scale-x-0 group-hover:scale-x-100"
+                      className={`absolute bottom-1 left-4 right-4 h-[2px] origin-left rounded-full bg-caramel transition-transform duration-300 ease-[var(--ease-expo)] ${
+                        active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                       }`}
                     />
                   </Link>

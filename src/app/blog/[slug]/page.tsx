@@ -32,9 +32,13 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
     openGraph: {
       title: `${post.title} | ${siteContent.brand.name}`,
       description: post.excerpt,
+      url: `/blog/${post.slug}`,
       type: "article",
       publishedTime: post.publishedAt,
       images: [
@@ -45,6 +49,12 @@ export async function generateMetadata({
           alt: post.imageAlt,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | ${siteContent.brand.name}`,
+      description: post.excerpt,
+      images: [post.image],
     },
   };
 }

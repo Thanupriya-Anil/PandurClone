@@ -1,15 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown } from "lucide-react";
-import { Container } from "@/components/Container";
-import { Button } from "@/components/Button";
-import { SplitHeading } from "@/components/motion/SplitHeading";
-import { Parallax } from "@/components/motion/Parallax";
 import { MagneticButton } from "@/components/motion/MagneticButton";
-import { Reveal } from "@/components/motion/Reveal";
-import { gsap, useGSAP, useReducedMotion } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, useReducedMotion } from "@/lib/gsap";
+import { setCookiePose } from "@/lib/cookieTravellerStore";
 
 interface HeroSectionProps {
   eyebrow: string;
@@ -18,8 +15,11 @@ interface HeroSectionProps {
   primaryCta: { readonly label: string; readonly href: string };
   secondaryCta: { readonly label: string; readonly href: string };
   image: string;
+  mobileImage: string;
   imageAlt: string;
-  badge: string;
+  video: string;
+  poster: string;
+  scrollCueLabel: string;
 }
 
 export function HeroSection({
@@ -29,54 +29,74 @@ export function HeroSection({
   primaryCta,
   secondaryCta,
   image,
+  mobileImage,
   imageAlt,
-  badge,
+  video,
+  poster,
+  scrollCueLabel,
 }: HeroSectionProps) {
-  const heroRef = useRef<HTMLElement | null>(null);
+  const trackRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const linesRef = useRef<HTMLDivElement | null>(null);
   const scrollCueRef = useRef<HTMLDivElement | null>(null);
   const bounceIconRef = useRef<HTMLSpanElement | null>(null);
+  const targetVideoTimeRef = useRef(0);
+  const videoReadyRef = useRef(false);
   const reducedMotion = useReducedMotion();
+
+  // Warm-decode the hero video at time = 0 for instant scroll scrubbing on desktop & mobile
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || reducedMotion) {
+      return;
+    }
+
+    const markReady = () => {
+      vid.pause();
+      if (targetVideoTimeRef.current === 0 && vid.currentTime > 0.05) {
+        vid.currentTime = 0;
+      }
+      videoReadyRef.current = true;
+    };
+
+    if (vid.readyState >= 1) {
+      markReady();
+    } else {
+      vid.addEventListener("loadedmetadata", markReady, { once: true });
+      vid.addEventListener("canplay", markReady, { once: true });
+    }
+
+    // Prime browser video pipeline
+    vid.load();
+
+    return () => {
+      vid.removeEventListener("loadedmetadata", markReady);
+      vid.removeEventListener("canplay", markReady);
+    };
+  }, [reducedMotion]);
 
   useGSAP(
     () => {
-      if (reducedMotion) {
+      const track = trackRef.current;
+      const vid = videoRef.current;
+      if (!track || reducedMotion) {
         return;
       }
 
-      const linesContainer = linesRef.current;
-      if (linesContainer) {
-        const lineEls = Array.from(
-          linesContainer.querySelectorAll<HTMLElement>("[data-hero-line]")
-        );
-        if (lineEls.length > 1) {
-          gsap.set(lineEls, { opacity: 0, y: 12 });
-          gsap.set(lineEls[0], { opacity: 1, y: 0 });
+      setCookiePose({ opacity: 0 });
 
-          const tl = gsap.timeline({ repeat: -1 });
-          lineEls.forEach((line, index) => {
-            const nextLine = lineEls[(index + 1) % lineEls.length];
-            tl.to(line, { opacity: 1, y: 0, duration: 0.01 })
-              .to({}, { duration: 2.5 })
-              .to(line, {
-                opacity: 0,
-                y: -10,
-                duration: 0.45,
-                ease: "power2.in",
-              })
-              .fromTo(
-                nextLine,
-                { opacity: 0, y: 12 },
-                { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
-                ">-0.15"
-              );
-          });
-        }
+      const lineEls = linesRef.current
+        ? Array.from(linesRef.current.querySelectorAll<HTMLElement>("[data-hero-line]"))
+        : [];
+
+      if (lineEls.length > 0) {
+        gsap.set(lineEls, { opacity: 0, visibility: "hidden", y: 18 });
+        gsap.set(lineEls[0], { opacity: 1, visibility: "visible", y: 0 });
       }
 
       if (bounceIconRef.current) {
         gsap.to(bounceIconRef.current, {
-          y: 6,
+          y: 7,
           duration: 0.9,
           repeat: -1,
           yoyo: true,
@@ -84,110 +104,220 @@ export function HeroSection({
         });
       }
 
-      if (scrollCueRef.current && heroRef.current) {
-        gsap.to(scrollCueRef.current, {
-          opacity: 0,
-          y: 10,
-          ease: "none",
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: "top top",
-            end: "+=160",
-            scrub: true,
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: track,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            const duration =
+              vid && Number.isFinite(vid.duration) && vid.duration > 0
+                ? vid.duration
+                : 9;
+            targetVideoTimeRef.current = Math.max(
+              0,
+              Math.min(duration - 0.04, p * (duration - 0.04))
+            );
           },
-        });
+        },
+      });
+
+      // Scroll cue exits right as scrolling begins (0 -> 0.12)
+      if (scrollCueRef.current) {
+        tl.to(
+          scrollCueRef.current,
+          { opacity: 0, y: 12, scale: 0.92, duration: 0.1, ease: "power1.out" },
+          0
+        );
       }
+
+      // Crossfade the 3 supporting lines directly with scroll progress
+      if (lineEls.length >= 3) {
+        // Line 0 -> Line 1 (around 0.28 -> 0.38)
+        tl.to(
+          lineEls[0],
+          { opacity: 0, y: -14, duration: 0.07, ease: "power2.in" },
+          0.27
+        )
+          .set(lineEls[0], { visibility: "hidden" }, 0.34)
+          .set(lineEls[1], { visibility: "visible" }, 0.33)
+          .fromTo(
+            lineEls[1],
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" },
+            0.33
+          )
+          // Line 1 -> Line 2 (around 0.62 -> 0.72)
+          .to(
+            lineEls[1],
+            { opacity: 0, y: -14, duration: 0.07, ease: "power2.in" },
+            0.61
+          )
+          .set(lineEls[1], { visibility: "hidden" }, 0.68)
+          .set(lineEls[2], { visibility: "visible" }, 0.67)
+          .fromTo(
+            lineEls[2],
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" },
+            0.67
+          );
+      }
+
+      // Tick-sync video.currentTime smoothly to target without overflowing decoder seeks
+      const syncVideoFrame = () => {
+        if (!vid || !videoReadyRef.current || vid.readyState < 2 || vid.seeking) {
+          return;
+        }
+        const target = targetVideoTimeRef.current;
+        const diff = target - vid.currentTime;
+        if (Math.abs(diff) > 0.012) {
+          vid.currentTime =
+            Math.abs(diff) > 0.3 ? target : vid.currentTime + diff * 0.55;
+        }
+      };
+
+      gsap.ticker.add(syncVideoFrame);
+
+      return () => {
+        gsap.ticker.remove(syncVideoFrame);
+        ScrollTrigger.getAll().forEach((st) => {
+          if (st.trigger === track) st.kill();
+        });
+      };
     },
-    { scope: heroRef, dependencies: [reducedMotion] }
+    { scope: trackRef, dependencies: [reducedMotion] }
   );
 
   return (
     <section
-      ref={heroRef}
-      className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-espresso text-cream"
+      ref={trackRef}
+      aria-label="Pandur hero showcase"
+      className={`relative bg-cream text-espresso ${
+        reducedMotion ? "min-h-[100svh]" : "h-[280vh] md:h-[320vh]"
+      }`}
     >
-      <Parallax speed={0.22} className="pointer-events-none absolute inset-0 scale-110">
-        <Image
-          src={image}
-          alt={imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-      </Parallax>
-
       <div
-        className="absolute inset-0 bg-gradient-to-r from-espresso/92 via-espresso/80 to-espresso/45"
-        aria-hidden="true"
-      />
+        className={`${
+          reducedMotion
+            ? "relative flex min-h-[100svh]"
+            : "sticky top-0 flex h-[100svh]"
+        } flex-col justify-between overflow-hidden`}
+      >
+        {/* Full-screen Scrubbed Video + High-Res Poster Backdrop */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
+          <picture>
+            <source media="(max-width: 767px)" srcSet={mobileImage} />
+            <Image
+              src={image}
+              alt={imageAlt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </picture>
+          {!reducedMotion ? (
+            <video
+              ref={videoRef}
+              muted
+              playsInline
+              preload="auto"
+              poster={poster}
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            >
+              <source src={video} type="video/mp4" />
+            </video>
+          ) : null}
+        </div>
 
-      <Container className="relative z-10 py-16 sm:py-24">
-        <div className="max-w-2xl">
-          <Reveal y={16} delay={0.05}>
-            <span className="inline-flex items-center rounded-full border border-golden/40 bg-espresso/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-golden backdrop-blur-xs">
-              {eyebrow}
-            </span>
-          </Reveal>
+        {/* Soft top contrast gradient matching pandurworld.com */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(to_bottom,var(--color-cream)_0%,rgba(251,245,236,0.88)_18%,rgba(251,245,236,0.6)_34%,rgba(251,245,236,0.24)_46%,transparent_58%)] lg:bg-[linear-gradient(to_bottom,rgba(251,245,236,0.42)_0%,rgba(251,245,236,0.3)_16%,rgba(251,245,236,0.2)_32%,rgba(251,245,236,0.1)_44%,transparent_56%)]"
+        />
 
-          <SplitHeading
-            text={headline}
-            as="h1"
-            immediate
-            delay={0.12}
-            className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-cream sm:text-6xl lg:text-7xl"
-          />
+        {/* Hero Headline & CTAs */}
+        <div className="relative z-20 mx-auto w-full max-w-7xl px-6 pt-[15vh] text-center md:pt-[13vh]">
+          <h1 className="sr-only">{headline}</h1>
 
           <div
             ref={linesRef}
-            className={`mt-6 text-base leading-relaxed text-cream/90 sm:text-lg ${
-              reducedMotion ? "space-y-2.5" : "grid min-h-[4.5rem] items-center sm:min-h-[3.75rem]"
-            }`}
+            className="relative mx-auto h-[13rem] max-w-[20rem] sm:h-[11rem] sm:max-w-[30rem] lg:h-[10.5rem] lg:max-w-[46rem]"
           >
             {supportingLines.map((line, index) => (
-              <p
+              <div
                 key={line}
                 data-hero-line
                 className={
                   reducedMotion
-                    ? ""
-                    : `col-start-1 row-start-1 ${index === 0 ? "opacity-100" : "opacity-0"}`
+                    ? index === 0
+                      ? "block"
+                      : "hidden"
+                    : `absolute inset-x-0 top-0 ${
+                        index === 0 ? "visible opacity-100" : "invisible opacity-0"
+                      }`
                 }
               >
-                {line}
-              </p>
+                <p className="text-hero-split font-display font-black text-balance text-espresso drop-shadow-sm whitespace-pre-line">
+                  {line}
+                </p>
+                <p className="text-eyebrow mt-4 font-bold tracking-[0.24em] text-espresso drop-shadow-sm">
+                  {eyebrow}
+                </p>
+              </div>
             ))}
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="relative z-20 mt-4 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <MagneticButton>
-              <Button href={primaryCta.href} size="lg">
-                {primaryCta.label}
-              </Button>
+              <Link
+                href={primaryCta.href}
+                className="group/sweep relative isolate inline-flex items-center justify-center overflow-hidden rounded-full bg-white px-9 py-4 text-xs font-extrabold uppercase tracking-[0.16em] text-espresso shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 origin-bottom translate-y-full bg-espresso transition-transform duration-500 ease-[var(--ease-expo)] group-hover/sweep:translate-y-0"
+                />
+                <span className="transition-colors duration-500 group-hover/sweep:text-white">
+                  {primaryCta.label}
+                </span>
+              </Link>
             </MagneticButton>
+
             <MagneticButton>
-              <Button href={secondaryCta.href} variant="secondary" size="lg">
-                {secondaryCta.label}
-              </Button>
+              <Link
+                href={secondaryCta.href}
+                className="group/sweep relative isolate inline-flex items-center justify-center overflow-hidden rounded-full bg-caramel px-9 py-4 text-xs font-extrabold uppercase tracking-[0.16em] text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 origin-bottom translate-y-full bg-espresso transition-transform duration-500 ease-[var(--ease-expo)] group-hover/sweep:translate-y-0"
+                />
+                <span className="transition-colors duration-500 group-hover/sweep:text-white">
+                  {secondaryCta.label}
+                </span>
+              </Link>
             </MagneticButton>
           </div>
-
-          <p className="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-coconut/85">
-            <span className="h-2 w-2 rounded-full bg-golden" aria-hidden="true" />
-            <span>{badge}</span>
-          </p>
         </div>
-      </Container>
 
-      <div
-        ref={scrollCueRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-coconut/80 sm:flex"
-      >
-        <span>Scroll to explore</span>
-        <span ref={bounceIconRef} className="inline-flex">
-          <ArrowDown className="h-4 w-4 text-golden" />
-        </span>
+        {/* Bottom Scroll Cue */}
+        <div
+          ref={scrollCueRef}
+          aria-hidden="true"
+          className="relative z-20 mt-auto flex flex-col items-center gap-2 pb-10 text-espresso/90"
+        >
+          <span className="block text-center text-xs font-bold uppercase tracking-[0.2em]">
+            {scrollCueLabel}
+          </span>
+          <span ref={bounceIconRef} className="inline-flex">
+            <ArrowDown className="h-4 w-4 text-espresso/75" />
+          </span>
+        </div>
       </div>
     </section>
   );

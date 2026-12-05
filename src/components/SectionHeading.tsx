@@ -20,7 +20,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const alignClass =
     align === "center" ? "mx-auto text-center items-center" : "text-left items-start";
-  const eyebrowColor = tone === "light" ? "text-golden" : "text-caramel";
+  const eyebrowColor = tone === "light" ? "text-golden" : "text-[#9A3107]";
   const titleColor = tone === "light" ? "text-cream" : "text-espresso";
   const subtitleColor = tone === "light" ? "text-cream/85" : "text-espresso/80";
 

@@ -11,7 +11,16 @@ import { StaggerReveal } from "@/components/motion/StaggerReveal";
 export const metadata: Metadata = {
   title: siteContent.aboutPage.metadata.title,
   description: siteContent.aboutPage.metadata.description,
+  alternates: {
+    canonical: "/about",
+  },
   openGraph: {
+    title: `${siteContent.aboutPage.metadata.title} | ${siteContent.brand.name}`,
+    description: siteContent.aboutPage.metadata.description,
+    url: "/about",
+  },
+  twitter: {
+    card: "summary_large_image",
     title: `${siteContent.aboutPage.metadata.title} | ${siteContent.brand.name}`,
     description: siteContent.aboutPage.metadata.description,
   },
@@ -25,7 +34,7 @@ export default function AboutPage() {
       <section className="bg-coconut/50 py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-caramel">
+            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#9A3107]">
               {aboutPage.eyebrow}
             </Reveal>
             <SplitHeading

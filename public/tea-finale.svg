@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="teaBg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF5EC"/>
+      <stop offset="100%" stop-color="#E8C9A0"/>
+    </linearGradient>
+    <radialGradient id="teaLiquid" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D97724"/>
+      <stop offset="100%" stop-color="#8A3410"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" rx="32" fill="url(#teaBg)"/>
+  <ellipse cx="400" cy="365" rx="250" ry="118" fill="#2B1B12" opacity="0.1"/>
+  <ellipse cx="400" cy="350" rx="242" ry="110" fill="#FFFDF9" stroke="#E9B44C" stroke-width="4"/>
+  <ellipse cx="400" cy="350" rx="170" ry="74" fill="none" stroke="#C2410C" stroke-opacity="0.2" stroke-width="2"/>
+  <!-- Cup -->
+  <path d="M270 250 H430 V318 C430 356 394 384 350 384 C306 384 270 356 270 318 V250 Z" fill="#FFFDF9" stroke="#2B1B12" stroke-opacity="0.2" stroke-width="3"/>
+  <path d="M430 268 C466 268 474 326 426 336" stroke="#FFFDF9" stroke-width="14" stroke-linecap="round"/>
+  <path d="M430 268 C466 268 474 326 426 336" stroke="#2B1B12" stroke-opacity="0.2" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="350" cy="250" rx="80" ry="26" fill="#FFFDF9" stroke="#2B1B12" stroke-opacity="0.18" stroke-width="3"/>
+  <ellipse cx="350" cy="254" rx="68" ry="19" fill="url(#teaLiquid)"/>
+  <!-- Steam -->
+  <path d="M325 212 C315 190 338 175 328 150" stroke="#C2410C" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M365 206 C355 182 380 166 368 140" stroke="#C2410C" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <!-- Paired cookies on saucer -->
+  <circle cx="515" cy="355" r="46" fill="#E9B44C"/>
+  <circle cx="515" cy="355" r="38" fill="none" stroke="#2B1B12" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="565" cy="376" r="42" fill="#DFA248"/>
+  <text x="400" y="535" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2B1B12" opacity="0.72">The Tea Plate &amp; Cup Finale</text>
+</svg>

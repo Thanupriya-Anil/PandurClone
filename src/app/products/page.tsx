@@ -12,21 +12,73 @@ import { TiltCard } from "@/components/motion/TiltCard";
 export const metadata: Metadata = {
   title: siteContent.productsPage.metadata.title,
   description: siteContent.productsPage.metadata.description,
+  alternates: {
+    canonical: "/products",
+  },
   openGraph: {
+    title: `${siteContent.productsPage.metadata.title} | ${siteContent.brand.name}`,
+    description: siteContent.productsPage.metadata.description,
+    url: "/products",
+  },
+  twitter: {
+    card: "summary_large_image",
     title: `${siteContent.productsPage.metadata.title} | ${siteContent.brand.name}`,
     description: siteContent.productsPage.metadata.description,
   },
 };
 
 export default function ProductsPage() {
-  const { productsPage, flavours } = siteContent;
+  const { productsPage, flavours, brand } = siteContent;
+
+  const productListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${brand.name} — ${productsPage.eyebrow}`,
+    itemListElement: flavours.map((flavour, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Product",
+        name: `${brand.name} ${flavour.name}`,
+        description: flavour.description,
+        image: `${brand.siteUrl.replace(/\/$/, "")}${flavour.image}`,
+        sku: `PANDUR-${flavour.id.toUpperCase()}`,
+        category: "Cookies & Biscuits",
+        brand: {
+          "@type": "Brand",
+          name: brand.name,
+        },
+        additionalProperty: [
+          {
+            "@type": "PropertyValue",
+            name: "Shelf Life",
+            value: flavour.shelfLife,
+          },
+          {
+            "@type": "PropertyValue",
+            name: "Case Pack",
+            value: flavour.casePack,
+          },
+          {
+            "@type": "PropertyValue",
+            name: "Minimum Order Quantity",
+            value: flavour.moq,
+          },
+        ],
+      },
+    })),
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productListSchema) }}
+      />
       <section className="bg-butter/40 py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-caramel">
+            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#9A3107]">
               {productsPage.eyebrow}
             </Reveal>
             <SplitHeading

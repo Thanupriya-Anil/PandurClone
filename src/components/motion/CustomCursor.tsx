@@ -68,8 +68,8 @@ export function CustomCursor() {
         gsap.to(ring, {
           width: 68,
           height: 68,
-          backgroundColor: "#C2410C",
-          borderColor: "#C2410C",
+          backgroundColor: "#C5221F",
+          borderColor: "#C5221F",
           duration: 0.25,
           ease: "power2.out",
         });
@@ -79,8 +79,8 @@ export function CustomCursor() {
         gsap.to(ring, {
           width: 52,
           height: 52,
-          backgroundColor: "rgba(194, 65, 12, 0.1)",
-          borderColor: "#C2410C",
+          backgroundColor: "rgba(197, 34, 31, 0.1)",
+          borderColor: "#C5221F",
           duration: 0.25,
           ease: "power2.out",
         });
