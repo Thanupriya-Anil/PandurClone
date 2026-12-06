@@ -177,7 +177,7 @@ export function Header() {
         className={`fixed inset-x-0 top-0 z-40 w-full transition-all duration-300 ease-out ${
           hidden ? "-translate-y-full" : "translate-y-0"
         } ${
-          scrolled
+          scrolled || pathname !== "/"
             ? "border-b border-espresso/12 bg-cream/85 backdrop-blur-md shadow-soft"
             : "border-b border-transparent bg-transparent"
         }`}

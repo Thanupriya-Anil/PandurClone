@@ -1567,8 +1567,218 @@ export const siteContent = {
     teamHeading: "Crafted in Khorfakkan, built for regional shelves.",
     teamDescription:
       "Our Khorfakkan bakery team combines multi-decade baking expertise with modern quality assurance and direct B2B partner support.",
-    teamImage: "/team-placeholder.svg",
+    teamImage: "/brand/factory.webp",
     teamImageAlt: "Pandur bakery and quality assurance team",
+    hero: {
+      headlineLine1: "The Story",
+      headlineLine2: "Behind Pandur.",
+      subtitle: "Our Signature Taste. Made to Grow.",
+      desktopImage: "/brand/about-hero-desktop.webp",
+      mobileImage: "/brand/about-hero-mobile.webp",
+      imageAlt: "Pandur bakery complex in Khorfakkan, UAE",
+    },
+    origin: {
+      eyebrow: "Our Origin",
+      headingLine1: "Khorfakkan,",
+      headingLine2: "UAE.",
+      body: "Pandur is the signature cookie brand of Royal Quality Bakes LLC. Born on the Eastern coast of the UAE, our roots are deeply embedded in local culture, while our manufacturing standards are world-class.",
+      image: "/brand/factory.webp",
+      imageAlt: "Royal Quality Bakes LLC Factory",
+      watermark: "Origin",
+      companyTitle: "Royal Quality Bakes LLC",
+      companySub: "Established in the UAE",
+    },
+    heritage: {
+      eyebrow: "Heritage",
+      headingLine1: "Years of Food Manufacturing",
+      headingLine2: "& Bakery Experience.",
+      cards: [
+        {
+          number: "01",
+          title: "Craft",
+          subtitle: "The Foundation",
+          description:
+            "Every recipe begins with an uncompromising commitment to traditional baking methods, scaled carefully for modern demands.",
+        },
+        {
+          number: "02",
+          title: "Experience",
+          subtitle: "45 Years",
+          description:
+            "Decades of understanding ingredient behavior, temperature profiling, and the subtle mechanics of the perfect bake.",
+        },
+        {
+          number: "03",
+          title: "Knowledge",
+          subtitle: "Refined Process",
+          description:
+            "Continuous iteration and technological investment ensure our quality remains absolutely consistent across every single batch.",
+        },
+        {
+          number: "04",
+          title: "Precision",
+          subtitle: "Strict Standards",
+          description:
+            "From ingredient sourcing to final sealing, every stage is monitored to meet the highest international safety and taste metrics.",
+        },
+      ],
+    },
+    operations: {
+      eyebrow: "Operations",
+      headingLine1: "The Company",
+      headingLine2: "Behind the",
+      headingLine3: "Product.",
+      paragraphs: [
+        "Pandur brings together traditional bakery expertise with modern food manufacturing and advanced packaging capabilities.",
+        "We understand consumer preferences, and we've structured our operations around production efficiency and strict market requirements.",
+      ],
+      stats: [
+        { title: "Modern", subtitle: "Manufacturing" },
+        { title: "Traditional", subtitle: "Bakery Expertise" },
+      ],
+      whatsappLabel: "TALK TO PANDUR",
+      whatsappText:
+        "Hi Pandur, I would like to learn more about the company and discuss a potential business opportunity.",
+      image: "/products/retail-shelf.webp",
+      imageAlt: "Bakery Products on Retail Shelf",
+      watermark: "Market",
+      badgeTitle: "Retail Presence",
+      badgeSub: "Available across leading stores",
+    },
+    process: {
+      eyebrow: "The Process",
+      heading: "Technical Manufacturing",
+      subtitle: "From carefully controlled production to reliable packaging.",
+      stations: [
+        {
+          id: "mixing",
+          code: "01 / MIXING",
+          navLabel: "Mix",
+          description:
+            "Ingredients come together under strictly controlled mixing conditions to ensure perfect dough consistency.",
+        },
+        {
+          id: "baking",
+          code: "02 / BAKING",
+          navLabel: "Bake",
+          description:
+            "Passing through temperature-profiled industrial ovens to achieve the exact golden bake and texture.",
+        },
+        {
+          id: "cooling",
+          code: "03 / COOLING",
+          navLabel: "Cool",
+          description:
+            "Controlled ambient airflow brings the product down to the precise temperature required for packaging.",
+        },
+        {
+          id: "quality",
+          code: "04 / QUALITY",
+          navLabel: "Quality",
+          description:
+            "Continuous automated inspection ensures every piece meets our strict visual and structural standards.",
+        },
+        {
+          id: "packaging",
+          code: "05 / PACKAGING",
+          navLabel: "Pack",
+          description:
+            "Swift automated sealing preserves freshness immediately, preparing the product for market distribution.",
+        },
+        {
+          id: "magnetic",
+          code: "06 / MAGNETIC TESTING",
+          navLabel: "Magnetic Testing",
+          description:
+            "Advanced magnetic inspection guarantees safety and purity before final shipment.",
+        },
+      ],
+    },
+    standFor: {
+      eyebrow: "What We Stand For",
+      items: [
+        {
+          title: "Experience",
+          description: "45 years of continuous improvement and bakery heritage.",
+        },
+        {
+          title: "Consistency",
+          description: "Every batch matches our strict quality standards.",
+        },
+        {
+          title: "Taste",
+          description: "A distinctive flavor profile that consumers love.",
+        },
+        {
+          title: "Shelf Life",
+          description: "Six months of guaranteed freshness.",
+        },
+        {
+          title: "Distribution",
+          description: "Optimized packaging for efficient logistics.",
+        },
+        {
+          title: "Growth",
+          description: "A brand built to scale across the GCC.",
+        },
+      ],
+    },
+    framework: {
+      badge: "Pandur Core Values",
+      eyebrow: "Company Framework",
+      cards: [
+        {
+          number: "01",
+          pill: "Our Mission",
+          text: "Create bakery products that consumers love while continuously improving our quality, production capabilities, and innovation.",
+        },
+        {
+          number: "02",
+          pill: "Our Vision",
+          text: "Build Pandur into a leading UAE-origin bakery brand, recognized for exceptional taste, consistent quality, and reliability.",
+        },
+      ],
+    },
+    footprint: {
+      eyebrow: "Future Ambition",
+      heading: "A Growing Footprint.",
+      nodes: [
+        {
+          tag: "UAE",
+          title: "Our Origin & Hub",
+          description:
+            "Established on the eastern coast, our state-of-the-art facility in Khorfakkan serves as the central hub.",
+          leftClass: "left-[10%] md:left-[26%]",
+          topClass: "top-[61%]",
+        },
+        {
+          tag: "GCC",
+          title: "Regional Expansion",
+          description:
+            "Actively scaling distribution networks across the Gulf, bringing premium baked goods to neighboring markets.",
+          leftClass: "left-[40%] md:left-[50%]",
+          topClass: "top-[50%]",
+        },
+        {
+          tag: "International",
+          title: "Global Ambition",
+          description:
+            "Preparing for international logistics and compliance to share the Pandur experience globally.",
+          leftClass: "left-[62%] md:left-[74%]",
+          topClass: "top-[6%]",
+        },
+      ],
+    },
+    cta: {
+      headingLine1: "Build Something",
+      headingLine2: "That Grows.",
+      body: "Pandur is looking to build long-term relationships with supermarkets, hypermarkets, distributors, wholesalers, retailers, cafés, hotels and food-service businesses across the UAE and GCC.",
+      whatsappLabel: "PARTNER WITH PANDUR",
+      whatsappText:
+        "Hi Pandur, I would like to discuss a partnership opportunity with Pandur.",
+      contactLabel: "Contact Us",
+      contactHref: "/contact",
+    },
   },
   productsPage: {
     metadata: {
@@ -1578,8 +1788,168 @@ export const siteContent = {
     },
     eyebrow: "Product Range",
     heading: "Four Flavours. One Pandur.",
-    subheading:
-      "Discover the signature Pandur cookie range — 16 pieces per retail box, crafted in Khorfakkan, UAE with a 6-month shelf life.",
+    subheading: "Discover the signature Pandur cookie range.",
+    editorialCards: [
+      {
+        id: "butter" as const,
+        eyebrow: "Sweet cream butter",
+        eyebrowColor: "#4F5A2B",
+        name: "Butter",
+        description: "Rich, short and properly buttery.",
+        meta: "16 pieces · Made in UAE",
+        sceneImage: "/products/hero-butter-scene.webp",
+        sceneBg: "#F4F1E2",
+        ingredientImage: "/ingredient/butter.webp",
+        tiltClass: "animate-tilt-4",
+        floatY: "8px",
+        floatRot: "-2deg",
+        floatScale: 1.02,
+        floatDur: "5.6s",
+        floatDelay: "0s",
+      },
+      {
+        id: "coconut" as const,
+        eyebrow: "Toasted coconut",
+        eyebrowColor: "#7A4A22",
+        name: "Coconut",
+        description: "Toasted coconut, right through the crumb.",
+        meta: "16 pieces · Made in UAE",
+        sceneImage: "/products/hero-coconut-scene.webp",
+        sceneBg: "#F3EADD",
+        ingredientImage: "/ingredient/coconut.webp",
+        tiltClass: "animate-tilt-6",
+        floatY: "6px",
+        floatRot: "3deg",
+        floatScale: 0.985,
+        floatDur: "4.4s",
+        floatDelay: "-1.3s",
+      },
+      {
+        id: "peanut" as const,
+        eyebrow: "Roasted peanut",
+        eyebrowColor: "#8A4A16",
+        name: "Peanut",
+        description: "Roasted peanut, deep and savoury-sweet.",
+        meta: "16 pieces · Made in UAE",
+        sceneImage: "/products/hero-peanut-scene.webp",
+        sceneBg: "#F8EFDB",
+        ingredientImage: "/ingredient/peanut.webp",
+        tiltClass: "animate-tilt-8",
+        floatY: "10px",
+        floatRot: "-2deg",
+        floatScale: 1.015,
+        floatDur: "6.8s",
+        floatDelay: "-2.1s",
+      },
+      {
+        id: "cardamom" as const,
+        eyebrow: "Green cardamom",
+        eyebrowColor: "#0E5C3F",
+        name: "Cardamom",
+        description: "Green cardamom. Built for the tea tray.",
+        meta: "16 pieces · Made in UAE",
+        sceneImage: "/products/hero-cardamom-scene.webp",
+        sceneBg: "#EBF1E8",
+        ingredientImage: "/ingredient/cardamom.webp",
+        tiltClass: "animate-tilt-4",
+        floatY: "7px",
+        floatRot: "4deg",
+        floatScale: 0.99,
+        floatDur: "5s",
+        floatDelay: "-0.7s",
+      },
+    ],
+    fullRange: {
+      heading: "The Full Range",
+      subtitle:
+        "Four distinct characters, each developed to deliver a memorable bite.",
+      items: [
+        {
+          id: "butter" as const,
+          name: "Butter",
+          pieces: "16 Pcs",
+          shelfLife: "6 Months",
+          hoverBg: "#dfe8b2",
+          image: "/products/hero-butter-box-scene2.webp",
+          scaleClass: "scale-[0.85]",
+        },
+        {
+          id: "cardamom" as const,
+          name: "Cardamom",
+          pieces: "16 Pcs",
+          shelfLife: "6 Months",
+          hoverBg: "#31581e",
+          image: "/products/hero-cardamom-box.webp",
+          scaleClass: "",
+        },
+        {
+          id: "coconut" as const,
+          name: "Coconut",
+          pieces: "16 Pcs",
+          shelfLife: "6 Months",
+          hoverBg: "#dcc29a",
+          image: "/products/hero-coconut-box-scene.webp",
+          scaleClass: "",
+        },
+        {
+          id: "peanut" as const,
+          name: "Peanut",
+          pieces: "16 Pcs",
+          shelfLife: "6 Months",
+          hoverBg: "#a95324",
+          image: "/products/hero-peanut-box-scene.webp",
+          scaleClass: "",
+        },
+      ],
+    },
+    selector: {
+      prompt: "Which one is yours?",
+      enquireLabel: "ENQUIRE ABOUT THIS FLAVOUR",
+      items: [
+        {
+          id: "butter" as const,
+          name: "Butter",
+          bgHex: "#dfe8b2",
+          packImage: "/products/pack-butter.webp",
+          whatsappText:
+            "Hi Pandur, I am interested in Butter Cookies and would like more information.",
+        },
+        {
+          id: "cardamom" as const,
+          name: "Cardamom",
+          bgHex: "#31581e",
+          packImage: "/products/pack-cardamom.webp",
+          whatsappText:
+            "Hi Pandur, I am interested in Cardamom Cookies and would like more information.",
+        },
+        {
+          id: "coconut" as const,
+          name: "Coconut",
+          bgHex: "#dcc29a",
+          packImage: "/products/pack-coconut.webp",
+          whatsappText:
+            "Hi Pandur, I am interested in Coconut Cookies and would like more information.",
+        },
+        {
+          id: "peanut" as const,
+          name: "Peanut",
+          bgHex: "#a95324",
+          packImage: "/products/pack-peanut.webp",
+          whatsappText:
+            "Hi Pandur, I am interested in Peanut Cookies and would like more information.",
+        },
+      ],
+    },
+    shelfBanner: {
+      line1: "Six months on shelf.",
+      line2: "Tastes like it left the oven this morning.",
+      ctaHeading: "Ready to stock Pandur?",
+      partnerLabel: "Partner with Pandur",
+      partnerHref: "/contact",
+      whatsappLabel: "ENQUIRE ABOUT PRODUCTS",
+      whatsappText:
+        "Hi Pandur, I would like to enquire about the Pandur cookie range.",
+    },
     enquireButton: "Enquire",
     ingredientsHeading: "Key Ingredients",
     packSizesHeading: "Available Formats",

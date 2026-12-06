@@ -78,7 +78,7 @@ export function SplitHeading({
         <span
           key={`${word}-${index}`}
           aria-hidden="true"
-          className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]"
+          className="inline-block overflow-hidden align-bottom pb-[0.16em] -mb-[0.16em]"
         >
           <span data-split-word className="inline-block">
             {word}
