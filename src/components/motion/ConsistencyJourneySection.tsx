@@ -43,15 +43,15 @@ const OVAL_RING_POSITIONS = [
   { x: -90, y: 150 },
 ] as const;
 
-// 7 Emirates radial halo positions lifted slightly cleanly above bottom consistentCard
+// 7 Emirates radial halo positions framing the centered Consistent, Every Batch. card
 const EMIRATE_HALO_POSITIONS = [
-  { x: 0, y: -120, labelX: 0, labelY: -48 },
-  { x: 96, y: -74, labelX: 52, labelY: -8 },
-  { x: 120, y: 22, labelX: 56, labelY: 12 },
-  { x: 52, y: 88, labelX: 46, labelY: 36 },
-  { x: -52, y: 88, labelX: -52, labelY: 36 },
-  { x: -120, y: 22, labelX: -58, labelY: 12 },
-  { x: -96, y: -74, labelX: -52, labelY: -8 },
+  { x: 0, y: -155, labelX: 0, labelY: -44 },
+  { x: 112, y: -96, labelX: 48, labelY: -12 },
+  { x: 132, y: 12, labelX: 54, labelY: 10 },
+  { x: 68, y: 120, labelX: 44, labelY: 36 },
+  { x: -68, y: 120, labelX: -48, labelY: 36 },
+  { x: -132, y: 12, labelX: -56, labelY: 10 },
+  { x: -112, y: -96, labelX: -48, labelY: -12 },
 ] as const;
 
 export function ConsistencyJourneySection({
@@ -254,8 +254,8 @@ export function ConsistencyJourneySection({
         tl.set(beat2A, { opacity: 1 }, 0.305)
           .to(ovalLine, { opacity: 1, duration: 0.03 }, 0.31);
 
-        const xFactor = isMobile ? 0.42 : 1;
-        const yFactor = isMobile ? 0.56 : 1;
+        const xFactor = isMobile ? 0.34 : 0.88;
+        const yFactor = isMobile ? 0.48 : 0.85;
 
         clones.forEach((clone, idx) => {
           const coord = ringCoords[idx];
@@ -264,7 +264,7 @@ export function ConsistencyJourneySection({
             {
               x: Math.round(coord.x * xFactor),
               y: Math.round(coord.y * yFactor),
-              scale: isMobile ? 0.62 : 1,
+              scale: isMobile ? 0.78 : 1,
               opacity: 1,
               duration: 0.08,
               ease: "power3.out",
@@ -302,7 +302,7 @@ export function ConsistencyJourneySection({
             0.515
           );
 
-        const haloScale = isMobile ? 0.72 : 1;
+        const haloScale = isMobile ? 0.85 : 1.15;
         emirateNodes.forEach((node, idx) => {
           const pos = EMIRATE_HALO_POSITIONS[idx] ?? { x: 0, y: 0, labelX: 0, labelY: 0 };
           tl.fromTo(
@@ -441,13 +441,13 @@ export function ConsistencyJourneySection({
               <div
                 ref={clonesWrapRef}
                 aria-hidden="true"
-                className="relative flex translate-y-12 items-center justify-center md:translate-y-0"
+                className="relative flex items-center justify-center"
               >
                 {ringCoords.map((_, idx) => (
                   <div
                     key={`oval-${idx}`}
                     data-oval-clone
-                    className="absolute flex h-32 w-32 items-center justify-center md:h-44 md:w-44"
+                    className="absolute flex h-28 w-28 items-center justify-center md:h-44 md:w-44"
                   >
                     <Image
                       src={cookieImage}
@@ -463,9 +463,9 @@ export function ConsistencyJourneySection({
 
               <div
                 ref={ringCardRef}
-                className="absolute inset-x-0 top-16 z-50 flex flex-col items-center justify-center px-4 text-center md:top-24 md:px-6"
+                className="absolute inset-0 z-50 flex flex-col items-center justify-center px-4 text-center md:px-6"
               >
-                <div className="max-w-xl rounded-3xl border border-white/50 bg-cream/75 px-6 py-4 shadow-[0_8px_32px_rgba(58,35,24,0.1)] md:bg-cream/40 md:px-10 md:py-6 md:backdrop-blur-md">
+                <div className="max-w-xl rounded-3xl border border-white/50 bg-cream/65 px-6 py-5 shadow-[0_8px_32px_rgba(58,35,24,0.1)] backdrop-blur-md md:bg-cream/45 md:px-10 md:py-6">
                   <h2 className="mx-auto max-w-lg font-display text-2xl font-black uppercase leading-[1.08] tracking-tight text-cocoa md:text-5xl">
                     {ringHeading}
                   </h2>
@@ -514,7 +514,7 @@ export function ConsistencyJourneySection({
               {/* 7 Emirates Halo Cookies + Floating Market Pills */}
               <div
                 ref={emirateClonesWrapRef}
-                className="relative z-20 flex -translate-y-10 items-center justify-center [--l-scale:0.42] md:-translate-y-8 md:[--l-scale:1]"
+                className="relative z-20 flex items-center justify-center [--l-scale:0.42] md:[--l-scale:1]"
               >
                 {clusterMarkets.map((market, idx) => {
                   const pos = EMIRATE_HALO_POSITIONS[idx] ?? {
@@ -560,12 +560,12 @@ export function ConsistencyJourneySection({
                 })}
               </div>
 
-              {/* Frosted Bottom Card: Consistent, Every Batch. */}
+              {/* Frosted Center Card: Consistent, Every Batch. */}
               <div
                 ref={consistentCardRef}
-                className="absolute inset-x-0 bottom-5 z-50 flex flex-col items-center justify-center px-4 text-center md:bottom-14 md:px-6"
+                className="absolute inset-0 z-50 flex flex-col items-center justify-center px-4 text-center md:px-6"
               >
-                <div className="rounded-3xl border border-white/50 bg-cream/85 px-6 py-4 shadow-[0_8px_32px_rgba(58,35,24,0.1)] md:bg-cream/55 md:px-10 md:py-6 md:backdrop-blur-md">
+                <div className="max-w-lg rounded-3xl border border-white/50 bg-cream/70 px-6 py-4 shadow-[0_8px_32px_rgba(58,35,24,0.1)] backdrop-blur-md md:bg-cream/55 md:px-10 md:py-6">
                   <h2 className="font-display text-2xl font-black uppercase tracking-tight text-cocoa md:text-5xl">
                     Consistent,
                     <br />

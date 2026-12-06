@@ -45,7 +45,6 @@ export function HeroSection({
   const scrollCueRef = useRef<HTMLDivElement | null>(null);
   const bounceIconRef = useRef<HTMLSpanElement | null>(null);
   const targetVideoTimeRef = useRef(0);
-  const videoReadyRef = useRef(false);
   const reducedMotion = useReducedMotion();
   const [isMobile, setIsMobile] = useState(false);
 
@@ -60,43 +59,43 @@ export function HeroSection({
   const activeVideoSrc = isMobile && mobileVideo ? mobileVideo : video;
   const activePoster = isMobile && mobilePoster ? mobilePoster : poster;
 
-  // Warm-decode the hero video at targetVideoTimeRef for instant scroll scrubbing on desktop & mobile
+  // Keep hero video element primed and synced to targetVideoTimeRef across desktop & mobile
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid || reducedMotion) {
       return;
     }
 
-    videoReadyRef.current = false;
-
-    const markReady = () => {
+    const syncInitial = () => {
       vid.pause();
       const target = targetVideoTimeRef.current;
-      if (Math.abs(vid.currentTime - target) > 0.05) {
-        vid.currentTime = target;
+      if (vid.readyState >= 1 && Math.abs(vid.currentTime - target) > 0.04) {
+        try {
+          vid.currentTime = target;
+        } catch {
+          // Ignore seek errors before decode completes
+        }
       }
-      videoReadyRef.current = true;
     };
 
-    vid.addEventListener("loadedmetadata", markReady);
-    vid.addEventListener("canplay", markReady);
+    vid.addEventListener("loadedmetadata", syncInitial);
+    vid.addEventListener("canplay", syncInitial);
 
     if (vid.readyState >= 1) {
-      markReady();
+      syncInitial();
     } else {
       vid.load();
     }
 
     return () => {
-      vid.removeEventListener("loadedmetadata", markReady);
-      vid.removeEventListener("canplay", markReady);
+      vid.removeEventListener("loadedmetadata", syncInitial);
+      vid.removeEventListener("canplay", syncInitial);
     };
   }, [reducedMotion, activeVideoSrc]);
 
   useGSAP(
     () => {
       const track = trackRef.current;
-      const vid = videoRef.current;
       if (!track || reducedMotion) {
         return;
       }
@@ -131,10 +130,9 @@ export function HeroSection({
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const p = self.progress;
+            const v = videoRef.current;
             const duration =
-              vid && Number.isFinite(vid.duration) && vid.duration > 0
-                ? vid.duration
-                : 9;
+              v && Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 9.5;
             targetVideoTimeRef.current = Math.max(
               0,
               Math.min(duration - 0.04, p * (duration - 0.04))
@@ -184,16 +182,17 @@ export function HeroSection({
           );
       }
 
-      // Tick-sync video.currentTime smoothly to target without overflowing decoder seeks
+      // Tick-sync live videoRef.current smoothly to target without overflowing decoder seeks
       const syncVideoFrame = () => {
-        if (!vid || !videoReadyRef.current || vid.readyState < 2 || vid.seeking) {
+        const v = videoRef.current;
+        if (!v || v.readyState < 2 || v.seeking) {
           return;
         }
         const target = targetVideoTimeRef.current;
-        const diff = target - vid.currentTime;
+        const diff = target - v.currentTime;
         if (Math.abs(diff) > 0.012) {
-          vid.currentTime =
-            Math.abs(diff) > 0.3 ? target : vid.currentTime + diff * 0.55;
+          v.currentTime =
+            Math.abs(diff) > 0.3 ? target : v.currentTime + diff * 0.55;
         }
       };
 
@@ -206,7 +205,7 @@ export function HeroSection({
         });
       };
     },
-    { scope: trackRef, dependencies: [reducedMotion] }
+    { scope: trackRef, dependencies: [reducedMotion, activeVideoSrc] }
   );
 
   return (
@@ -239,7 +238,6 @@ export function HeroSection({
           </picture>
           {!reducedMotion ? (
             <video
-              key={activeVideoSrc}
               ref={videoRef}
               src={activeVideoSrc}
               muted
