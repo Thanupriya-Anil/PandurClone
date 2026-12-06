@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import type { MarketRegion } from "@/data/content";
 import { Container } from "@/components/Container";
@@ -78,13 +78,31 @@ export function MarketsSection({
   const reducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [routeProgress, setRouteProgress] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const update = () => setIsMobile(window.innerWidth < 1024);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
   const { routePathD, worldHeight, waypoints, finaleCenterY } = useMemo(() => {
+    const leftEdgeX = isMobile ? 730 : LEFT_CARD_EDGE_X;
+    const rightEdgeX = isMobile ? 270 : RIGHT_CARD_EDGE_X;
+    const stepY = isMobile ? 540 : STATION_STEP_Y;
+
     const pts = items.map((_, idx) => ({
-      x: idx % 2 === 0 ? LEFT_CARD_EDGE_X : RIGHT_CARD_EDGE_X,
-      y: STATION_START_Y + idx * STATION_STEP_Y,
+      x: isMobile
+        ? idx % 2 === 0
+          ? rightEdgeX // on mobile, 01/03/05/07 sit right with left border at 270
+          : leftEdgeX  // on mobile, 02/04/06 sit left with right border at 730
+        : idx % 2 === 0
+          ? leftEdgeX
+          : rightEdgeX,
+      y: STATION_START_Y + idx * stepY,
     }));
-    const lastPt = pts[pts.length - 1] ?? { x: LEFT_CARD_EDGE_X, y: STATION_START_Y };
+    const lastPt = pts[pts.length - 1] ?? { x: leftEdgeX, y: STATION_START_Y };
     const endY = lastPt.y + 380;
     const totalH = endY + 420;
 
@@ -96,7 +114,7 @@ export function MarketsSection({
     for (let i = 0; i < pts.length - 1; i++) {
       const a = pts[i];
       const b = pts[i + 1];
-      const cpOffset = Math.round(STATION_STEP_Y * 0.46);
+      const cpOffset = Math.round(stepY * 0.46);
       d += ` C ${a.x} ${a.y + cpOffset}, ${b.x} ${b.y - cpOffset}, ${b.x} ${b.y}`;
     }
     d += ` C ${lastPt.x} ${lastPt.y + 170}, 500 ${endY - 170}, 500 ${endY}`;
@@ -107,7 +125,7 @@ export function MarketsSection({
       waypoints: pts,
       finaleCenterY: endY,
     };
-  }, [items]);
+  }, [items, isMobile]);
 
   useGSAP(
     () => {
@@ -130,86 +148,73 @@ export function MarketsSection({
         return;
       }
 
-      const mm = gsap.matchMedia();
+      const trailLen = trail.getTotalLength();
+      gsap.set(trail, { strokeDasharray: trailLen, strokeDashoffset: trailLen });
+      gsap.set(cookieOrb, { xPercent: -50, yPercent: -50 });
+      gsap.set(finaleCard, { opacity: 0, y: 24, scale: 0.96 });
 
-      mm.add("(min-width: 1024px)", () => {
-        const trailLen = trail.getTotalLength();
-        gsap.set(trail, { strokeDasharray: trailLen, strokeDashoffset: trailLen });
-        gsap.set(cookieOrb, { xPercent: -50, yPercent: -50 });
-        gsap.set(finaleCard, { opacity: 0, y: 24, scale: 0.96 });
+      const st = ScrollTrigger.create({
+        trigger: track,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.35,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const p = self.progress;
+          const vh = window.innerHeight || 900;
+          const finaleThreshold = 0.88;
 
-        const st = ScrollTrigger.create({
-          trigger: track,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.35,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const p = self.progress;
-            const vh = window.innerHeight || 900;
-            const finaleThreshold = 0.88;
+          const pathP = Math.min(1, p / 0.94);
+          gsap.set(trail, { strokeDashoffset: trailLen * (1 - pathP) });
 
-            // Progress along the full curve (0 -> 1)
-            const pathP = Math.min(1, p / 0.94);
-            gsap.set(trail, { strokeDashoffset: trailLen * (1 - pathP) });
+          const pt = trail.getPointAtLength(pathP * trailLen);
+          gsap.set(cookieOrb, {
+            left: `${(pt.x / WORLD_WIDTH) * 100}%`,
+            top: `${pt.y}px`,
+            rotation: p * 820,
+          });
 
-            const pt = trail.getPointAtLength(pathP * trailLen);
-            gsap.set(cookieOrb, {
-              left: `${(pt.x / WORLD_WIDTH) * 100}%`,
-              top: `${pt.y}px`,
-              rotation: p * 820,
-            });
-
-            // Active Emirate tracks which station waypoint the cookie is closest to / passing
-            let closestIdx = 0;
-            let bestDist = Infinity;
-            waypoints.forEach((wp, idx) => {
-              const dist = Math.abs(pt.y - wp.y);
-              if (dist < bestDist) {
-                bestDist = dist;
-                closestIdx = idx;
-              }
-            });
-            setActiveIndex(closestIdx);
-            setRouteProgress(
-              Math.max(0, Math.min(1, (pt.y - INTRO_Y) / (finaleCenterY - INTRO_Y)))
-            );
-
-            // Camera smoothly keeps the active curve tip & touchpoint centered at ~52% viewport height
-            const cameraY =
-              p <= 0.05
-                ? (vh * 0.5 - (INTRO_Y - 120))
-                : p < finaleThreshold
-                  ? vh * 0.52 - pt.y
-                  : vh * 0.52 - finaleCenterY;
-
-            gsap.set(world, { y: cameraY });
-
-            // Intro card subtle fade as cookie leaves INTRO_Y
-            const introFade = Math.max(0, 1 - Math.max(0, p - 0.03) / 0.09);
-            gsap.set(introCard, { opacity: introFade });
-
-            // Finale summary card reveal at end of route (0.88 -> 1.00)
-            if (p >= finaleThreshold) {
-              const finP = Math.min(1, (p - finaleThreshold) / 0.08);
-              gsap.set(finaleCard, {
-                opacity: finP,
-                y: (1 - finP) * 24,
-                scale: 0.96 + finP * 0.04,
-              });
-            } else {
-              gsap.set(finaleCard, { opacity: 0, y: 24, scale: 0.96 });
+          let closestIdx = 0;
+          let bestDist = Infinity;
+          waypoints.forEach((wp, idx) => {
+            const dist = Math.abs(pt.y - wp.y);
+            if (dist < bestDist) {
+              bestDist = dist;
+              closestIdx = idx;
             }
-          },
-        });
+          });
+          setActiveIndex(closestIdx);
+          setRouteProgress(
+            Math.max(0, Math.min(1, (pt.y - INTRO_Y) / (finaleCenterY - INTRO_Y)))
+          );
 
-        return () => {
-          st.kill();
-        };
+          const cameraY =
+            p <= 0.05
+              ? (vh * 0.5 - (INTRO_Y - 120))
+              : p < finaleThreshold
+                ? vh * 0.52 - pt.y
+                : vh * 0.52 - finaleCenterY;
+
+          gsap.set(world, { y: cameraY });
+
+          const introFade = Math.max(0, 1 - Math.max(0, p - 0.03) / 0.09);
+          gsap.set(introCard, { opacity: introFade });
+
+          if (p >= finaleThreshold) {
+            const finP = Math.min(1, (p - finaleThreshold) / 0.08);
+            gsap.set(finaleCard, {
+              opacity: finP,
+              y: (1 - finP) * 24,
+              scale: 0.96 + finP * 0.04,
+            });
+          } else {
+            gsap.set(finaleCard, { opacity: 0, y: 24, scale: 0.96 });
+          }
+        },
       });
 
       return () => {
-        mm.revert();
+        st.kill();
       };
     },
     { scope: trackRef, dependencies: [reducedMotion, waypoints, finaleCenterY] }
@@ -224,12 +229,12 @@ export function MarketsSection({
       ref={trackRef}
       aria-label="Pandur UAE Shelf Presence"
       className={`relative bg-cream ${
-        reducedMotion ? "py-16 md:py-24" : "py-16 lg:h-[620vh] lg:py-0"
+        reducedMotion ? "py-16 md:py-24" : "h-[580vh] py-0 lg:h-[620vh]"
       }`}
     >
-      {/* Desktop Sticky Continuous S-Curve Touchpoint Route (lg+) */}
+      {/* Continuous Sticky S-Curve Touchpoint Route (All Viewports) */}
       {!reducedMotion ? (
-        <div className="sticky top-0 hidden h-screen w-full flex-col justify-between overflow-hidden lg:flex">
+        <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden">
           {/* Top micro cue */}
           <div className="pointer-events-none absolute inset-x-0 top-0 z-30 pt-8 text-center">
             <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-ash/80">
@@ -289,9 +294,9 @@ export function MarketsSection({
                 </div>
               </div>
 
-              {/* 7 Emirate Stations whose border edge dots sit at exact curve waypoints (39% / 61%) */}
+              {/* 7 Emirate Stations */}
               {items.map((market, index) => {
-                const isCardLeft = index % 2 === 0;
+                const isCardLeft = isMobile ? index % 2 !== 0 : index % 2 === 0;
                 const wp = waypoints[index];
                 const cardDot = DOT_COLORS[index % DOT_COLORS.length];
                 const isCurrent = index === activeIndex;
@@ -304,19 +309,21 @@ export function MarketsSection({
                   >
                     {isCardLeft ? (
                       <>
-                        {/* Left Card ending right on LEFT_CARD_EDGE_X (39%) */}
                         <div
                           className="absolute top-1/2 -translate-y-1/2"
-                          style={{ right: "61%", width: "33%" }}
+                          style={
+                            isMobile
+                              ? { right: "27%", width: "68%" }
+                              : { right: "61%", width: "33%" }
+                          }
                         >
                           <article
-                            className={`relative rounded-3xl border bg-[#FFFDF9]/96 p-7 transition-all duration-300 ${
+                            className={`relative rounded-3xl border bg-[#FFFDF9]/96 p-5 transition-all duration-300 lg:p-7 ${
                               isCurrent
                                 ? "border-espresso/20 shadow-[0_18px_42px_rgba(34,31,31,0.1)]"
-                                : "border-espresso/10 shadow-soft opacity-75"
+                                : "border-espresso/10 opacity-75 shadow-soft"
                             }`}
                           >
-                            {/* Edge Target Node directly ON RIGHT BORDER touching route */}
                             <span
                               aria-hidden="true"
                               className="absolute -right-3.5 top-1/2 z-30 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border transition-transform duration-300"
@@ -332,41 +339,44 @@ export function MarketsSection({
                               />
                             </span>
 
-                            <div className="flex items-center justify-between gap-3 border-b border-espresso/8 pb-3">
+                            <div className="flex items-center justify-between gap-2 border-b border-espresso/8 pb-2.5 lg:pb-3">
                               <div className="flex items-center gap-2">
                                 <span
                                   aria-hidden="true"
                                   className="h-2 w-2 rounded-full"
                                   style={{ backgroundColor: cardDot }}
                                 />
-                                <span className="text-[0.65rem] font-black uppercase tracking-[0.22em] text-caramel">
+                                <span className="text-[0.6rem] font-black uppercase tracking-[0.2em] text-caramel lg:text-[0.65rem]">
                                   {market.marketLabel}
                                 </span>
                               </div>
-                              <span className="text-[0.62rem] font-bold uppercase tracking-wider text-ash">
+                              <span className="text-[0.58rem] font-bold uppercase tracking-wider text-ash lg:text-[0.62rem]">
                                 {market.region}
                               </span>
                             </div>
-                            <h3 className="mt-4 font-display text-3xl font-black tracking-tight text-espresso">
+                            <h3 className="mt-3 font-display text-2xl font-black tracking-tight text-espresso lg:mt-4 lg:text-3xl">
                               {market.placeName}
                             </h3>
-                            <p className="mt-2 text-sm font-medium leading-relaxed text-espresso/80">
+                            <p className="mt-1.5 text-xs font-medium leading-relaxed text-espresso/80 lg:mt-2 lg:text-sm">
                               {market.description}
                             </p>
                           </article>
                         </div>
 
-                        {/* Right Illustration */}
                         <div
-                          className="absolute top-1/2 -translate-y-1/2"
-                          style={{ left: "58%", width: "30%" }}
+                          className="absolute flex justify-center lg:top-1/2 lg:-translate-y-1/2 lg:justify-start"
+                          style={
+                            isMobile
+                              ? { left: "12%", top: "95px", width: "48%" }
+                              : { left: "58%", width: "30%" }
+                          }
                         >
-                          <div className="relative aspect-[4/3] w-full max-w-[350px]">
+                          <div className="relative aspect-[4/3] w-full max-w-[180px] lg:max-w-[350px]">
                             <Image
                               src={market.image}
                               alt={market.imageAlt}
                               fill
-                              sizes="28vw"
+                              sizes="(max-width: 1024px) 48vw, 28vw"
                               loading="eager"
                               className="object-contain drop-shadow-[0_14px_28px_rgba(34,31,31,0.12)]"
                             />
@@ -375,36 +385,41 @@ export function MarketsSection({
                       </>
                     ) : (
                       <>
-                        {/* Left Illustration */}
                         <div
-                          className="absolute top-1/2 flex -translate-y-1/2 justify-end"
-                          style={{ right: "58%", width: "30%" }}
+                          className="absolute flex justify-center lg:top-1/2 lg:-translate-y-1/2 lg:justify-end"
+                          style={
+                            isMobile
+                              ? { right: "12%", top: "95px", width: "48%" }
+                              : { right: "58%", width: "30%" }
+                          }
                         >
-                          <div className="relative aspect-[4/3] w-full max-w-[350px]">
+                          <div className="relative aspect-[4/3] w-full max-w-[180px] lg:max-w-[350px]">
                             <Image
                               src={market.image}
                               alt={market.imageAlt}
                               fill
-                              sizes="28vw"
+                              sizes="(max-width: 1024px) 48vw, 28vw"
                               loading="eager"
                               className="object-contain drop-shadow-[0_14px_28px_rgba(34,31,31,0.12)]"
                             />
                           </div>
                         </div>
 
-                        {/* Right Card starting right on RIGHT_CARD_EDGE_X (61%) */}
                         <div
                           className="absolute top-1/2 -translate-y-1/2"
-                          style={{ left: "61%", width: "33%" }}
+                          style={
+                            isMobile
+                              ? { left: "27%", width: "68%" }
+                              : { left: "61%", width: "33%" }
+                          }
                         >
                           <article
-                            className={`relative rounded-3xl border bg-[#FFFDF9]/96 p-7 transition-all duration-300 ${
+                            className={`relative rounded-3xl border bg-[#FFFDF9]/96 p-5 transition-all duration-300 lg:p-7 ${
                               isCurrent
                                 ? "border-espresso/20 shadow-[0_18px_42px_rgba(34,31,31,0.1)]"
-                                : "border-espresso/10 shadow-soft opacity-75"
+                                : "border-espresso/10 opacity-75 shadow-soft"
                             }`}
                           >
-                            {/* Edge Target Node directly ON LEFT BORDER touching route */}
                             <span
                               aria-hidden="true"
                               className="absolute -left-3.5 top-1/2 z-30 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border transition-transform duration-300"
@@ -420,25 +435,25 @@ export function MarketsSection({
                               />
                             </span>
 
-                            <div className="flex items-center justify-between gap-3 border-b border-espresso/8 pb-3">
+                            <div className="flex items-center justify-between gap-2 border-b border-espresso/8 pb-2.5 lg:pb-3">
                               <div className="flex items-center gap-2">
                                 <span
                                   aria-hidden="true"
                                   className="h-2 w-2 rounded-full"
                                   style={{ backgroundColor: cardDot }}
                                 />
-                                <span className="text-[0.65rem] font-black uppercase tracking-[0.22em] text-caramel">
+                                <span className="text-[0.6rem] font-black uppercase tracking-[0.2em] text-caramel lg:text-[0.65rem]">
                                   {market.marketLabel}
                                 </span>
                               </div>
-                              <span className="text-[0.62rem] font-bold uppercase tracking-wider text-ash">
+                              <span className="text-[0.58rem] font-bold uppercase tracking-wider text-ash lg:text-[0.62rem]">
                                 {market.region}
                               </span>
                             </div>
-                            <h3 className="mt-4 font-display text-3xl font-black tracking-tight text-espresso">
+                            <h3 className="mt-3 font-display text-2xl font-black tracking-tight text-espresso lg:mt-4 lg:text-3xl">
                               {market.placeName}
                             </h3>
-                            <p className="mt-2 text-sm font-medium leading-relaxed text-espresso/80">
+                            <p className="mt-1.5 text-xs font-medium leading-relaxed text-espresso/80 lg:mt-2 lg:text-sm">
                               {market.description}
                             </p>
                           </article>
@@ -498,28 +513,28 @@ export function MarketsSection({
           {/* Bottom HUD inside Sticky Container: IN STORE left + UAE RADAR right */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-end justify-between px-8 pb-8 xl:px-12"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-end justify-between px-4 pb-5 md:px-8 md:pb-8 xl:px-12"
           >
-            <div className="flex items-center gap-3 rounded-full border border-espresso/10 bg-[#FFFDF9]/92 px-4 py-2.5 shadow-soft backdrop-blur-md">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-espresso">
+            <div className="flex items-center gap-2.5 rounded-full border border-espresso/10 bg-[#FFFDF9]/92 px-3.5 py-2 shadow-soft backdrop-blur-md md:gap-3 md:px-4 md:py-2.5">
+              <span className="text-[9px] font-black uppercase tracking-[0.18em] text-espresso md:text-[10px] md:tracking-[0.2em]">
                 IN STORE
               </span>
-              <span className="h-1 w-24 overflow-hidden rounded-full bg-espresso/12">
+              <span className="h-1 w-14 overflow-hidden rounded-full bg-espresso/12 md:w-24">
                 <span
                   className="block h-full origin-left rounded-full bg-caramel transition-transform duration-150"
                   style={{ transform: `scaleX(${Math.max(0.06, routeProgress)})` }}
                 />
               </span>
-              <span className="font-display text-[11px] font-bold tabular-nums text-ash">
-                #{items.length}
+              <span className="font-display text-[10px] font-bold tabular-nums text-ash md:text-[11px]">
+                0{items.length}
               </span>
             </div>
 
-            <div className="rounded-2xl border border-espresso/10 bg-[#FFFDF9]/92 p-3 shadow-soft backdrop-blur-md">
-              <p className="mb-1.5 text-[9px] font-black uppercase tracking-[0.22em] text-ash">
+            <div className="rounded-2xl border border-espresso/10 bg-[#FFFDF9]/92 p-2.5 shadow-soft backdrop-blur-md md:p-3">
+              <p className="mb-1 text-[8px] font-black uppercase tracking-[0.2em] text-ash md:mb-1.5 md:text-[9px]">
                 UAE Radar
               </p>
-              <svg viewBox="0 0 120 80" className="h-14 w-24">
+              <svg viewBox="0 0 120 80" className="h-11 w-20 md:h-14 md:w-24">
                 <path
                   d="M 16 60 L 42 54 L 68 38 L 88 18 L 99 10 L 106 24 L 96 36 L 78 44 L 74 62 L 32 70 Z"
                   fill="#EFE4D2"
@@ -552,8 +567,8 @@ export function MarketsSection({
         </div>
       ) : null}
 
-      {/* Mobile / Tablet & Reduced-Motion Grid */}
-      <Container className={reducedMotion ? "block" : "lg:hidden"}>
+      {/* Reduced-Motion static fallback */}
+      <Container className={reducedMotion ? "block" : "hidden"}>
         <div className="mx-auto max-w-xl rounded-3xl border border-espresso/10 bg-[#FFFDF9]/95 px-6 py-8 text-center shadow-soft">
           <Reveal as="span" y={12} className="text-eyebrow block text-caramel">
             {eyebrow}

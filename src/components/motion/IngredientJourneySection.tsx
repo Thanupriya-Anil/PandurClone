@@ -79,7 +79,7 @@ export function IngredientJourneySection({
 
       const mm = gsap.matchMedia();
 
-      mm.add("(min-width: 1024px)", () => {
+      const setupJourney = (isMobile: boolean) => {
         // Ensure fixed CookieTraveller is hidden while local sticky cookie handles #cookie-journey
         setCookiePose({ opacity: 0 });
 
@@ -95,9 +95,20 @@ export function IngredientJourneySection({
         gsap.set(curve, { strokeDasharray: pathLen, strokeDashoffset: pathLen });
         if (rampTrack) gsap.set(rampTrack, { opacity: 0.75 });
 
-        // Clear CSS inline transform before letting GSAP own xPercent/yPercent exclusively
-        if (finaleWrap) gsap.set(finaleWrap, { opacity: 0, xPercent: -37.1, yPercent: -52.0 });
-        if (finaleHead) gsap.set(finaleHead, { opacity: 0, x: 36 });
+        if (finaleWrap) {
+          gsap.set(finaleWrap, {
+            opacity: 0,
+            xPercent: isMobile ? -50 : -37.1,
+            yPercent: isMobile ? -50 : -52.0,
+          });
+        }
+        if (finaleHead) {
+          gsap.set(finaleHead, {
+            opacity: 0,
+            x: isMobile ? 0 : 36,
+            y: isMobile ? 24 : 0,
+          });
+        }
         gsap.set(cookieOrb, { xPercent: -50, yPercent: -50, left: "16%", top: "36%" });
 
         headers.forEach((header, idx) => {
@@ -105,12 +116,14 @@ export function IngredientJourneySection({
         });
 
         ingredients.forEach((item, idx) => {
-          const rot = INGREDIENT_COORDS[idx]?.rot ?? 0;
+          const coord = INGREDIENT_COORDS[idx] ?? INGREDIENT_COORDS[0];
           gsap.set(item, {
+            left: isMobile ? "50%" : coord.left,
+            top: isMobile ? "50%" : coord.top,
             opacity: idx === 0 ? 1 : 0,
             y: idx === 0 ? 0 : 18,
             scale: idx === 0 ? 1 : 0.9,
-            rotation: rot,
+            rotation: coord.rot,
           });
         });
 
@@ -121,7 +134,7 @@ export function IngredientJourneySection({
           });
         });
 
-        const count = blocks.length; // 4 ingredients + 1 Finale = 5 stages
+        const count = blocks.length;
 
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -135,17 +148,20 @@ export function IngredientJourneySection({
               const p = self.progress;
               const moveEnd = 0.74;
 
-              // Measure live saucer center inside stageRef so cookie always lands cleanly on the plate
               const stageRect = stage.getBoundingClientRect();
               const plateRect = plateCenter?.getBoundingClientRect();
               const targetX =
                 plateRect && stageRect.width > 0
                   ? `${plateRect.left - stageRect.left + plateRect.width / 2}px`
-                  : "36%";
+                  : isMobile
+                    ? "40%"
+                    : "36%";
               const targetY =
                 plateRect && stageRect.height > 0
                   ? `${plateRect.top - stageRect.top + plateRect.height / 2}px`
-                  : "54%";
+                  : isMobile
+                    ? "47%"
+                    : "54%";
 
               if (p <= moveEnd) {
                 const curveProgress = p / moveEnd;
@@ -161,27 +177,24 @@ export function IngredientJourneySection({
                   scale: 1 - curveProgress * 0.14,
                 });
               } else {
-                // Locked directly onto the saucer well center (p = 0.74 -> 1.00)
                 gsap.set(cookieOrb, {
                   left: targetX,
                   top: targetY,
                   xPercent: -50,
                   yPercent: -50,
                   rotation: 248,
-                  scale: 0.86,
+                  scale: isMobile ? 0.76 : 0.86,
                 });
               }
             },
           },
         });
 
-        // Subtle dashed stroke progression + fade out right as Finale reveals
         tl.to(curve, { strokeDashoffset: 0, duration: count * 0.74, ease: "none" }, 0);
         if (rampTrack) {
           tl.to([rampTrack, curve], { opacity: 0, duration: 0.35, ease: "power1.inOut" }, count - 1.55);
         }
 
-        // Crossfade centered headers (0 .. count-1)
         headers.forEach((header, idx) => {
           const startAt = idx;
           if (idx > 0) {
@@ -192,7 +205,6 @@ export function IngredientJourneySection({
           }
         });
 
-        // Alternating ingredient props + golden crumb dot clusters (Flavour 01 -> 04)
         ingredients.forEach((item, idx) => {
           const startAt = idx;
           const rot = INGREDIENT_COORDS[idx]?.rot ?? 0;
@@ -221,25 +233,22 @@ export function IngredientJourneySection({
           }
         });
 
-        // Finale: Tea Plate Left + "Made for the UAE." Right (begins right as cookie approaches plate)
         const finaleStart = count - 1.55;
         if (finaleWrap) {
-          tl.to(
-            finaleWrap,
-            { opacity: 1, duration: 0.42, ease: "power2.out" },
-            finaleStart
-          );
+          tl.to(finaleWrap, { opacity: 1, duration: 0.42, ease: "power2.out" }, finaleStart);
         }
         if (finaleHead) {
           tl.to(
             finaleHead,
-            { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" },
+            { opacity: 1, x: 0, y: 0, duration: 0.42, ease: "power3.out" },
             finaleStart + 0.06
           );
         }
-        // Hold seated on the plate through the final 26% of #cookie-journey scroll
         tl.to({}, { duration: 1.05 }, count - 1.05);
-      });
+      };
+
+      mm.add("(min-width: 1024px)", () => setupJourney(false));
+      mm.add("(max-width: 1023px)", () => setupJourney(true));
 
       return () => {
         mm.revert();
@@ -258,7 +267,7 @@ export function IngredientJourneySection({
           id="cookie-journey"
           ref={trackRef}
           aria-label="Pandur Interactive Cookie Journey"
-          className="relative hidden bg-[#F4E7D3] text-espresso lg:block lg:h-[450vh]"
+          className="relative block h-[420vh] bg-[#F4E7D3] text-espresso lg:h-[450vh]"
         >
           <div className="sticky top-0 isolate flex h-screen w-full flex-col justify-between overflow-hidden">
             {/* Full-bleed illustrated ingredient field backdrop */}
@@ -347,7 +356,7 @@ export function IngredientJourneySection({
                   <div
                     key={`ing-${block.id}`}
                     data-journey-ingredient
-                    className="pointer-events-none absolute z-20 w-[20vw] max-w-[280px] -translate-x-1/2 -translate-y-1/2 will-change-transform"
+                    className="pointer-events-none absolute z-20 w-[44vw] max-w-[190px] -translate-x-1/2 -translate-y-1/2 will-change-transform lg:w-[20vw] lg:max-w-[280px]"
                     style={{ left: coord.left, top: coord.top }}
                   >
                     <div className="relative aspect-[3/2] w-full overflow-hidden drop-shadow-[0_12px_24px_rgba(58,35,24,0.14)]">
@@ -390,10 +399,10 @@ export function IngredientJourneySection({
                 ))}
               </div>
 
-              {/* Tea Plate Finale (Left saucer centered at 36%, 54% via GSAP xPercent/yPercent) */}
+              {/* Tea Plate Finale */}
               <div
                 ref={finaleWrapRef}
-                className="pointer-events-none absolute left-[36%] top-[54%] z-20 w-[36vw] max-w-[520px] select-none opacity-0"
+                className="pointer-events-none absolute left-1/2 top-[47%] z-20 w-[76vw] max-w-[330px] select-none opacity-0 lg:left-[36%] lg:top-[54%] lg:w-[36vw] lg:max-w-[520px]"
               >
                 <div className="relative aspect-[3/2] w-full drop-shadow-[0_16px_32px_rgba(58,35,24,0.16)]">
                   <Image
@@ -416,12 +425,12 @@ export function IngredientJourneySection({
 
               <div
                 ref={finaleHeadingRef}
-                className="pointer-events-none absolute right-10 top-1/2 z-20 max-w-md -translate-y-1/2 text-right lg:right-16"
+                className="pointer-events-none absolute inset-x-6 bottom-10 z-20 text-center lg:inset-x-auto lg:bottom-auto lg:right-16 lg:top-1/2 lg:max-w-md lg:-translate-y-1/2 lg:text-right"
               >
                 <span className="mb-1.5 block text-xs font-black uppercase tracking-[0.24em] text-caramel">
                   {eyebrow}
                 </span>
-                <h2 className="font-display text-4xl font-black tracking-tight text-espresso xl:text-5xl">
+                <h2 className="font-display text-3xl font-black tracking-tight text-espresso lg:text-4xl xl:text-5xl">
                   {finaleTopRightHeading}
                 </h2>
                 <p className="mt-2.5 text-sm font-medium leading-relaxed text-espresso/80">
@@ -451,10 +460,10 @@ export function IngredientJourneySection({
         </section>
       ) : null}
 
-      {/* Mobile / Tablet & Reduced-Motion non-pinned layout */}
+      {/* Reduced-Motion only static fallback */}
       <section
         className={`relative overflow-hidden bg-[#F4E7D3] py-20 text-espresso sm:py-24 ${
-          reducedMotion ? "block" : "lg:hidden"
+          reducedMotion ? "block" : "hidden"
         }`}
       >
         <Container className="relative z-10">

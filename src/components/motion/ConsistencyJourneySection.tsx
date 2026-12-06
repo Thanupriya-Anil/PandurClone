@@ -152,7 +152,7 @@ export function ConsistencyJourneySection({
 
       const mm = gsap.matchMedia();
 
-      mm.add("(min-width: 1024px)", () => {
+      const setupConsistency = (isMobile: boolean) => {
         setCookiePose({ opacity: 0 });
 
         const rejectItems = Array.from(
@@ -210,7 +210,6 @@ export function ConsistencyJourneySection({
             onUpdate: (self) => {
               const p = self.progress;
 
-              // Center cookie gentle scale + spin
               const cookieScale =
                 p < 0.28 ? 1.0 : p < 0.5 ? 1.02 : p < 0.78 ? 1.08 : 0.96;
               gsap.set(centerCookie, {
@@ -218,7 +217,6 @@ export function ConsistencyJourneySection({
                 rotation: p * 180,
               });
 
-              // Process dots illumination (0.52 -> 0.71)
               if (p < 0.52) {
                 setFilledSteps(0);
               } else {
@@ -228,7 +226,6 @@ export function ConsistencyJourneySection({
                 );
               }
 
-              // Shelf milestones (0.81 -> 0.97)
               if (p < 0.81) {
                 setActiveMilestone(0);
               } else {
@@ -241,7 +238,6 @@ export function ConsistencyJourneySection({
           },
         });
 
-        // === BEAT 1: Not 10 / 20 / 30 -> 45 Years in the Oven (0.00 -> 0.29) ===
         rejectItems.forEach((item, idx) => {
           const at = 0.02 + idx * 0.055;
           tl.to(item, { opacity: 1, scale: 1, duration: 0.032, ease: "power2.out" }, at).to(
@@ -255,18 +251,20 @@ export function ConsistencyJourneySection({
           .to(yearsCard, { opacity: 1, y: 0, duration: 0.05, ease: "power2.out" }, 0.165)
           .to(beat1, { opacity: 0, duration: 0.035, ease: "power1.in" }, 0.275);
 
-        // === BEAT 2A: Every Batch Runs The Same Way + 10 Oval Cookies (0.31 -> 0.50) ===
         tl.set(beat2A, { opacity: 1 }, 0.305)
           .to(ovalLine, { opacity: 1, duration: 0.03 }, 0.31);
+
+        const xFactor = isMobile ? 0.42 : 1;
+        const yFactor = isMobile ? 0.56 : 1;
 
         clones.forEach((clone, idx) => {
           const coord = ringCoords[idx];
           tl.to(
             clone,
             {
-              x: coord.x,
-              y: coord.y,
-              scale: 1,
+              x: Math.round(coord.x * xFactor),
+              y: Math.round(coord.y * yFactor),
+              scale: isMobile ? 0.62 : 1,
               opacity: 1,
               duration: 0.08,
               ease: "power3.out",
@@ -279,16 +277,15 @@ export function ConsistencyJourneySection({
           .to(ringCard, { opacity: 0, y: -12, duration: 0.035 }, 0.455)
           .to(ovalLine, { opacity: 0, duration: 0.03 }, 0.46);
 
-        // Morph oval cookies smoothly into center flower cluster (0.465 -> 0.515)
         clones.forEach((clone, idx) => {
           const petalAngle = (idx / clones.length) * Math.PI * 2;
-          const petalRadius = 46;
+          const petalRadius = isMobile ? 34 : 46;
           tl.to(
             clone,
             {
               x: Math.round(Math.cos(petalAngle) * petalRadius),
               y: Math.round(Math.sin(petalAngle) * petalRadius),
-              scale: 0.72,
+              scale: isMobile ? 0.54 : 0.72,
               opacity: idx < 7 ? 0.92 : 0,
               duration: 0.05,
               ease: "power2.inOut",
@@ -298,7 +295,6 @@ export function ConsistencyJourneySection({
         });
         tl.set(beat2A, { opacity: 0 }, 0.52);
 
-        // === BEAT 2B: MIX->PACK Process Checks + 7 Emirates Halo + "Consistent, Every Batch." (0.515 -> 0.77) ===
         tl.set(beat2B, { opacity: 1 }, 0.515)
           .to(
             processNodes,
@@ -306,14 +302,15 @@ export function ConsistencyJourneySection({
             0.515
           );
 
+        const haloScale = isMobile ? 0.72 : 1;
         emirateNodes.forEach((node, idx) => {
           const pos = EMIRATE_HALO_POSITIONS[idx] ?? { x: 0, y: 0, labelX: 0, labelY: 0 };
           tl.fromTo(
             node,
             { x: Math.cos((idx / 7) * Math.PI * 2) * 42, y: Math.sin((idx / 7) * Math.PI * 2) * 42, scale: 0.72, opacity: 0.85 },
             {
-              x: pos.x,
-              y: pos.y,
+              x: Math.round(pos.x * haloScale),
+              y: Math.round(pos.y * haloScale),
               scale: 1,
               opacity: 1,
               duration: 0.07,
@@ -331,7 +328,6 @@ export function ConsistencyJourneySection({
           .to(consistentCard, { opacity: 1, y: 0, duration: 0.04, ease: "power2.out" }, 0.565)
           .to(beat2B, { opacity: 0, duration: 0.04, ease: "power1.in" }, 0.745);
 
-        // === BEAT 3: Circular Shelf-Dial on Cocoa (#3A2318) (0.79 -> 1.00) ===
         tl.to(sticky, { backgroundColor: "#3A2318", duration: 0.06, ease: "power2.inOut" }, 0.79)
           .to(beat3, { opacity: 1, duration: 0.05, ease: "power2.out" }, 0.805)
           .to(
@@ -346,7 +342,10 @@ export function ConsistencyJourneySection({
             if (st.trigger === track) st.kill();
           });
         };
-      });
+      };
+
+      mm.add("(min-width: 1024px)", () => setupConsistency(false));
+      mm.add("(max-width: 1023px)", () => setupConsistency(true));
 
       return () => {
         mm.revert();
@@ -363,7 +362,7 @@ export function ConsistencyJourneySection({
           id="consistency-journey"
           ref={trackRef}
           aria-label="Pandur Production and Consistency Journey"
-          className="consistency-track relative hidden bg-cream lg:block lg:h-[580vh]"
+          className="consistency-track relative block h-[520vh] bg-cream lg:h-[580vh]"
         >
           <div
             ref={stickyRef}
@@ -442,7 +441,7 @@ export function ConsistencyJourneySection({
               <div
                 ref={clonesWrapRef}
                 aria-hidden="true"
-                className="relative flex items-center justify-center"
+                className="relative flex translate-y-12 items-center justify-center md:translate-y-0"
               >
                 {ringCoords.map((_, idx) => (
                   <div
@@ -464,13 +463,13 @@ export function ConsistencyJourneySection({
 
               <div
                 ref={ringCardRef}
-                className="absolute inset-x-0 top-24 z-50 flex flex-col items-center justify-center px-6 text-center md:top-32"
+                className="absolute inset-x-0 top-16 z-50 flex flex-col items-center justify-center px-4 text-center md:top-32 md:px-6"
               >
-                <div className="rounded-3xl border border-white/50 bg-cream/85 px-10 py-6 shadow-[0_8px_32px_rgba(58,35,24,0.1)] md:bg-cream/40 md:backdrop-blur-md">
-                  <h2 className="font-display text-3xl font-black uppercase tracking-tight text-cocoa md:text-5xl">
+                <div className="rounded-3xl border border-white/50 bg-cream/85 px-6 py-4 shadow-[0_8px_32px_rgba(58,35,24,0.1)] md:bg-cream/40 md:px-10 md:py-6 md:backdrop-blur-md">
+                  <h2 className="font-display text-2xl font-black uppercase tracking-tight text-cocoa md:text-5xl">
                     {ringHeading}
                   </h2>
-                  <p className="mx-auto mt-3 max-w-md text-xs font-bold uppercase tracking-widest text-ash md:text-sm">
+                  <p className="mx-auto mt-2 max-w-md text-[10px] font-bold uppercase tracking-widest text-ash md:mt-3 md:text-sm">
                     {ringSupport}
                   </p>
                 </div>
@@ -485,7 +484,7 @@ export function ConsistencyJourneySection({
               {/* Horizontal 5 Process Nodes: MIX, BAKE, COOL, CHECK, PACK */}
               <div
                 ref={processNodesWrapRef}
-                className="absolute left-0 right-0 top-1/2 z-0 flex -translate-y-1/2 flex-row items-center justify-between px-6 md:px-20 xl:px-28"
+                className="absolute left-0 right-0 top-1/2 z-0 flex -translate-y-1/2 flex-row items-center justify-between px-4 md:px-20 xl:px-28"
               >
                 {steps.map((item, idx) => {
                   const isFilled = idx < filledSteps;
@@ -495,7 +494,7 @@ export function ConsistencyJourneySection({
                       data-process-node
                       className="relative flex flex-col items-center"
                     >
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-espresso/12 bg-cream shadow-xs md:h-12 md:w-12">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-espresso/12 bg-cream shadow-xs md:h-12 md:w-12">
                         <div
                           className={`flex h-6 w-6 items-center justify-center rounded-full bg-caramel text-cream transition-all duration-300 md:h-8 md:w-8 ${
                             isFilled ? "scale-100 opacity-100" : "scale-50 opacity-0"
@@ -504,7 +503,7 @@ export function ConsistencyJourneySection({
                           <Check className="h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden="true" />
                         </div>
                       </div>
-                      <span className="mt-3 text-[10px] font-black uppercase tracking-widest text-ash">
+                      <span className="mt-2.5 text-[9px] font-black uppercase tracking-widest text-ash md:mt-3 md:text-[10px]">
                         {item.title}
                       </span>
                     </div>
@@ -515,7 +514,7 @@ export function ConsistencyJourneySection({
               {/* 7 Emirates Halo Cookies + Floating Market Pills */}
               <div
                 ref={emirateClonesWrapRef}
-                className="relative z-20 flex -translate-y-8 items-center justify-center"
+                className="relative z-20 flex -translate-y-10 items-center justify-center [--l-scale:0.42] md:-translate-y-8 md:[--l-scale:1]"
               >
                 {clusterMarkets.map((market, idx) => {
                   const pos = EMIRATE_HALO_POSITIONS[idx] ?? {
@@ -528,7 +527,7 @@ export function ConsistencyJourneySection({
                     <div
                       key={market}
                       data-emirate-node
-                      className="absolute flex h-16 w-16 items-center justify-center md:h-20 md:w-20"
+                      className="absolute flex h-14 w-14 items-center justify-center md:h-20 md:w-20"
                     >
                       <Image
                         src={cookieImage}
@@ -541,11 +540,18 @@ export function ConsistencyJourneySection({
                       <div
                         data-emirate-badge
                         className="pointer-events-none absolute z-20 flex items-center justify-center"
-                        style={{
-                          transform: `translate(${pos.labelX}px, ${pos.labelY}px)`,
-                        }}
                       >
-                        <span className="w-max shrink-0 whitespace-nowrap rounded-full border border-espresso/10 bg-cream/92 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-cocoa shadow-xs md:text-xs">
+                        <span
+                          className="w-max shrink-0 whitespace-nowrap rounded-full border border-espresso/10 bg-cream/92 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-cocoa shadow-xs md:px-3 md:py-1 md:text-xs"
+                          style={
+                            {
+                              "--lx": `${pos.labelX}px`,
+                              "--ly": `${pos.labelY}px`,
+                              transform:
+                                "translate(calc(var(--lx) * var(--l-scale, 1)), calc(var(--ly) * var(--l-scale, 1)))",
+                            } as React.CSSProperties
+                          }
+                        >
                           {market}
                         </span>
                       </div>
@@ -557,15 +563,15 @@ export function ConsistencyJourneySection({
               {/* Frosted Bottom Card: Consistent, Every Batch. */}
               <div
                 ref={consistentCardRef}
-                className="absolute inset-x-0 bottom-10 z-50 flex flex-col items-center justify-center px-6 text-center md:bottom-14"
+                className="absolute inset-x-0 bottom-5 z-50 flex flex-col items-center justify-center px-4 text-center md:bottom-14 md:px-6"
               >
-                <div className="rounded-3xl border border-white/50 bg-cream/85 px-10 py-6 shadow-[0_8px_32px_rgba(58,35,24,0.1)] md:bg-cream/55 md:backdrop-blur-md">
-                  <h2 className="font-display text-3xl font-black uppercase tracking-tight text-cocoa md:text-5xl">
+                <div className="rounded-3xl border border-white/50 bg-cream/85 px-6 py-4 shadow-[0_8px_32px_rgba(58,35,24,0.1)] md:bg-cream/55 md:px-10 md:py-6 md:backdrop-blur-md">
+                  <h2 className="font-display text-2xl font-black uppercase tracking-tight text-cocoa md:text-5xl">
                     Consistent,
                     <br />
                     Every Batch.
                   </h2>
-                  <p className="mx-auto mt-3 max-w-md text-xs font-bold uppercase tracking-widest text-ash md:text-sm">
+                  <p className="mx-auto mt-2 max-w-md text-[10px] font-bold uppercase tracking-widest text-ash md:mt-3 md:text-sm">
                     Controlled production, repeatable results.
                   </p>
                 </div>
@@ -588,7 +594,7 @@ export function ConsistencyJourneySection({
                   height="440"
                   viewBox="0 0 400 400"
                   aria-hidden="true"
-                  className="h-[min(440px,64vh)] w-[min(440px,64vh)] opacity-75"
+                  className="h-[min(340px,78vw)] w-[min(340px,78vw)] opacity-75 md:h-[min(440px,64vh)] md:w-[min(440px,64vh)]"
                 >
                   <circle
                     cx="200"
@@ -628,7 +634,7 @@ export function ConsistencyJourneySection({
                       key={milestone.stage}
                       className="absolute inset-0 flex items-center justify-center"
                       style={{
-                        transform: `translate(calc(${coords.x} * min(230px, 34vh)), calc(${coords.y} * min(230px, 34vh)))`,
+                        transform: `translate(calc(${coords.x} * min(230px, 34vw, 34vh)), calc(${coords.y} * min(230px, 34vw, 34vh)))`,
                       }}
                     >
                       <div
@@ -673,9 +679,9 @@ export function ConsistencyJourneySection({
         </section>
       ) : null}
 
-      {/* Mobile / Tablet & Reduced-Motion non-pinned Consistency + Shelf Life */}
+      {/* Reduced-Motion static fallback */}
       <section
-        className={`bg-cream py-20 sm:py-24 ${reducedMotion ? "block" : "lg:hidden"}`}
+        className={`bg-cream py-20 sm:py-24 ${reducedMotion ? "block" : "hidden"}`}
       >
         <Container className="space-y-16">
           <Reveal className="text-center">
