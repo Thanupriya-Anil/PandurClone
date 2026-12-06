@@ -214,18 +214,13 @@ export const siteContent = {
     socials: [
       {
         label: "Instagram",
-        href: "https://instagram.com/pandurworld",
-        handle: "@pandurworld",
-      },
-      {
-        label: "LinkedIn",
-        href: "https://linkedin.com/company/pandurworld",
-        handle: "Pandur · Royal Quality Bakes",
+        href: "https://www.instagram.com/pandurcookies/",
+        handle: "@pandurcookies",
       },
       {
         label: "Facebook",
-        href: "https://facebook.com/pandurworld",
-        handle: "Pandur Cookies",
+        href: "https://www.facebook.com/pandurcookies/",
+        handle: "Pandurworld",
       },
     ] satisfies SocialLink[],
   },
@@ -2339,6 +2334,7 @@ export const siteContent = {
     socialHeading: "Connect",
     copyrightPrefix: "Pandur. All rights reserved.",
     locationBadge: "Khorfakkan, Sharjah · UAE",
+    credit: "Site by WebBranding",
   },
   notFound: {
     code: "404",

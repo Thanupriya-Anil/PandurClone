@@ -1,29 +1,66 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
 import { siteContent } from "@/data/content";
 import { Container } from "@/components/Container";
 import { CurrentYear } from "@/components/CurrentYear";
 
+function InstagramGlyph() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-[18px] w-[18px]"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function FacebookGlyph() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className="h-[18px] w-[18px]"
+      aria-hidden="true"
+    >
+      <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5H16.5V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.5v3h2.6V21h3.4Z" />
+    </svg>
+  );
+}
+
 export function Footer() {
   const { brand, navLinks, contact, footer } = siteContent;
+  const instagramUrl =
+    contact.socials.find((s) => s.label === "Instagram")?.href ??
+    "https://www.instagram.com/pandurcookies/";
+  const facebookUrl =
+    contact.socials.find((s) => s.label === "Facebook")?.href ??
+    "https://www.facebook.com/pandurcookies/";
 
   return (
-    <footer className="relative overflow-hidden bg-espresso pt-20 pb-10 text-cream">
+    <footer className="relative overflow-hidden bg-espresso pt-14 pb-12 text-cream sm:pt-18 sm:pb-14">
       {/* Faint bitten-cookie outlines drifting slowly in background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         {[
-          { pos: "left-[6%] top-[18%] h-16 w-16", delay: "0s" },
-          { pos: "left-[24%] bottom-[16%] h-12 w-12", delay: "-2.4s" },
-          { pos: "right-[22%] top-[20%] h-24 w-24", delay: "-4.1s" },
-          { pos: "right-[8%] bottom-[16%] h-16 w-16", delay: "-1.5s" },
+          { pos: "left-[6%] top-[10%] h-14 w-14", delay: "0s" },
+          { pos: "left-[23%] bottom-[16%] h-11 w-11", delay: "-2.4s" },
+          { pos: "right-[14%] top-[20%] h-14 w-14", delay: "-4.1s" },
+          { pos: "right-[30%] bottom-[24%] h-11 w-11", delay: "-1.5s" },
         ].map((item, idx) => (
           <div
             key={`f-cookie-${idx}`}
-            className={`animate-footer-drift absolute text-cream/15 ${item.pos}`}
+            className={`animate-footer-drift absolute text-cream/10 ${item.pos}`}
             style={{ animationDelay: item.delay }}
           >
             <svg viewBox="0 0 200 200" fill="none" className="h-full w-full" aria-hidden="true">
@@ -45,112 +82,100 @@ export function Footer() {
         ))}
       </div>
 
-      <Container className="relative z-10">
-        {/* Giant Pandur Wordmark */}
-        <div className="border-b border-cream/15 pb-12">
+      <Container className="relative z-10 text-center">
+        {/* Giant Centered White Pandur Wordmark */}
+        <div className="mx-auto flex max-w-[780px] justify-center sm:max-w-[880px]">
           <Link
             href="/"
             aria-label={brand.name}
-            className="inline-block w-full max-w-2xl rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-golden"
+            className="inline-block w-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
           >
             <Image
               src={brand.wordmarkPath}
               alt={brand.wordmarkAlt}
               width={900}
-              height={240}
-              className="h-auto w-full object-contain brightness-0 invert"
+              height={320}
+              className="mx-auto h-auto w-full object-contain brightness-0 invert"
             />
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="font-display text-xl font-bold text-golden">{brand.tagline}</p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream/80">
-              {brand.shortDescription}
-            </p>
-            <p className="mt-4 inline-flex rounded-full border border-cream/20 px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-coconut">
-              {footer.locationBadge}
-            </p>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-golden">
-              {footer.navigationHeading}
-            </h2>
-            <ul className="mt-4 space-y-2.5">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="rounded text-xs font-bold uppercase tracking-[0.16em] text-cream/85 transition-colors hover:text-golden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-golden"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-golden">
-              {footer.contactHeading}
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm text-cream/85">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-golden" aria-hidden="true" />
-                <span>{contact.addressLines.join(" · ")}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-golden" aria-hidden="true" />
-                <a
-                  href={`mailto:${contact.tradeEmail}`}
-                  className="rounded break-all hover:text-golden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-golden"
+        {/* Centered Navigation Row */}
+        <nav aria-label="Footer navigation" className="mt-8 sm:mt-10">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-9">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="rounded px-1 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-cream/70 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
                 >
-                  {contact.tradeEmail}
-                </a>
+                  {link.label}
+                </Link>
               </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-golden" aria-hidden="true" />
-                <a
-                  href={contact.phoneHref}
-                  className="rounded hover:text-golden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-golden"
-                >
-                  {contact.phone}
-                </a>
-              </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
+        </nav>
 
-          <div className="lg:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-golden">
-              {footer.socialHeading}
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {contact.socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded text-cream/85 transition-colors hover:text-golden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-golden"
-                  >
-                    <span className="text-xs font-bold uppercase tracking-wider text-cream">
-                      {social.label}:
-                    </span>
-                    <span>{social.handle}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* Full-Width Hairline Divider */}
+        <div className="my-10 border-t border-cream/12" />
+
+        {/* Centered Headquarters & Contact Stack */}
+        <div className="space-y-1.5 text-[11px] font-medium uppercase tracking-[0.24em] text-cream/70">
+          <p>{brand.companyName}</p>
+          <p>{brand.location}</p>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-cream/15 pt-6 text-xs text-cream/70 sm:flex-row sm:items-center">
+        <p className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-medium uppercase tracking-[0.22em] text-cream/85">
+          <a
+            href={`mailto:${contact.tradeEmail}`}
+            className="rounded px-1 py-0.5 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+          >
+            {contact.tradeEmail}
+          </a>
+          <span aria-hidden="true" className="text-cream/55">
+            &middot;
+          </span>
+          <a
+            href={contact.phoneHref}
+            className="rounded px-1 py-0.5 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+          >
+            {contact.phone}
+          </a>
+        </p>
+
+        {/* Accessible Social Icon Links (Instagram & Facebook) */}
+        <div
+          aria-label="Pandur social media"
+          className="mt-6 flex items-center justify-center gap-5"
+        >
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Pandur on Instagram (opens in a new tab)"
+            title="Pandur on Instagram"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-cream/70 transition-colors hover:bg-cream/10 hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+          >
+            <InstagramGlyph />
+          </a>
+          <a
+            href={facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Pandur on Facebook (opens in a new tab)"
+            title="Pandur on Facebook"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-cream/70 transition-colors hover:bg-cream/10 hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+          >
+            <FacebookGlyph />
+          </a>
+        </div>
+
+        {/* Bottom Copyright & Credit */}
+        <div className="mt-6 space-y-2.5 text-xs text-cream/55">
           <p>
             &copy; <CurrentYear /> {footer.copyrightPrefix}
           </p>
-          <p>{brand.companyName}</p>
+          <p className="text-[11px] text-cream/40">{footer.credit}</p>
         </div>
       </Container>
     </footer>
