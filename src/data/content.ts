@@ -143,14 +143,17 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   publishedAt: string;
+  publishedDisplay?: string;
   readTime: string;
   category: string;
   author: string;
   image: string;
   imageAlt: string;
+  calloutQuote?: string;
   sections: {
     heading: string;
     paragraphs: string[];
+    bullets?: string[];
   }[];
 }
 
@@ -1977,12 +1980,74 @@ export const siteContent = {
     metadata: {
       title: "Franchises & Partnerships",
       description:
-        "Let's grow together. Partner with Pandur for UAE & GCC distribution, retail stockists, and HORECA food service.",
+        "Let's grow together. Partner with Pandur for UAE & GCC distribution, retail stockists, food service, and territory partnerships.",
     },
     eyebrow: "LET'S GROW TOGETHER.",
-    heading: "Four ways to build with Pandur.",
-    subheading:
-      "Partner with Royal Quality Bakes LLC across supermarkets, hypermarkets, distributors, cafés, hotels, and regional franchises.",
+    heading: "LET'S GROW TOGETHER.",
+    subheading: "Four ways to build with Pandur.",
+    channels: [
+      {
+        id: "distribution",
+        title: "Distribution",
+        summary: "Carry Pandur across your existing retail network in the UAE or GCC.",
+        tiltClass: "animate-tilt-4",
+        whatsappText:
+          "Hi Pandur, I am interested in becoming a Distribution Partner and would like to discuss carrying Pandur across my retail network.",
+      },
+      {
+        id: "retail-stockist",
+        title: "Retail Stockist",
+        summary: "Supermarkets, hypermarkets and grocery — shelf-ready with six-month life.",
+        tiltClass: "animate-tilt-6",
+        whatsappText:
+          "Hi Pandur, I am interested in becoming a Retail Stockist and would like more information about stocking Pandur.",
+      },
+      {
+        id: "food-service",
+        title: "Food Service",
+        summary: "Cafés, hotels and HORECA looking for a consistent branded cookie.",
+        tiltClass: "animate-tilt-8",
+        whatsappText:
+          "Hi Pandur, I am interested in Pandur for Food Service / HORECA and would like to discuss the opportunity.",
+      },
+      {
+        id: "territory-partner",
+        title: "Territory Partner",
+        summary: "Represent Pandur in a GCC market as we expand beyond the UAE.",
+        tiltClass: "animate-tilt-4",
+        whatsappText:
+          "Hi Pandur, I am interested in becoming a Territory Partner and would like to discuss representing Pandur in my market.",
+      },
+    ],
+    whyHeading: "WHY PARTNER WITH PANDUR?",
+    whyPillars: [
+      "45 YEARS OF EXPERIENCE",
+      "QUALITY & CONSISTENCY",
+      "SIX-MONTH SHELF LIFE",
+      "DISTINCTIVE TASTE",
+      "GROWING UAE PRESENCE",
+      "GCC GROWTH POTENTIAL",
+    ],
+    fitHeading: "HOW THE PARTNERSHIP FITS",
+    fitSteps: [
+      { title: "PANDUR", detail: "Production & Supply", side: "right" as const },
+      { title: "PARTNER", detail: "Distribution & Logistics", side: "left" as const },
+      { title: "YOUR BUSINESS", detail: "Retail or HORECA", side: "right" as const },
+      { title: "CUSTOMER", detail: "The end consumer", side: "left" as const },
+      { title: "GROWTH", detail: "Shared success", side: "right" as const },
+    ],
+    constellationLabels: [
+      { label: "DISTRIBUTION", pos: "tl" as const },
+      { label: "RETAIL", pos: "tr" as const },
+      { label: "FOOD SERVICE", pos: "bl" as const },
+      { label: "TERRITORY", pos: "br" as const },
+    ],
+    ringsHeading: "START IN THE UAE. GROW ACROSS THE GCC.",
+    processLabels: ["DISCOVER", "CONNECT", "STOCK", "GROW"],
+    finaleHeading: "YOUR NEXT GROWTH MOVE STARTS HERE.",
+    finaleSubtitle: "Let's build a long-term partnership around Pandur.",
+    finalePrimaryLabel: "PARTNER WITH PANDUR",
+    finaleSecondaryLabel: "CONTACT US",
     partnerTypesEyebrow: "Partnership Channels",
     partnerTypesHeading: "Built for UAE retail and hospitality.",
     partnerTypes: [
@@ -2005,22 +2070,10 @@ export const siteContent = {
         formats: "Single-Serve Sachets",
       },
       {
-        id: "wholesalers",
-        title: "Wholesalers",
-        summary: "High-turn master cartons engineered for cash-and-carry distribution.",
-        formats: "24-Box Master Cartons",
-      },
-      {
-        id: "cafes",
-        title: "Cafés & Tea Lounges",
-        summary: "Karak, espresso, and specialty chai pairing packs ready for counter service.",
-        formats: "Sachets & Display Boxes",
-      },
-      {
-        id: "hotels",
-        title: "Hotels & Hospitality",
-        summary: "Minibar, turndown, and conference tray cookies crafted in Khorfakkan.",
-        formats: "Hospitality Packs",
+        id: "territory-partner",
+        title: "Territory Partner",
+        summary: "Represent Pandur in a GCC market as we expand beyond the UAE.",
+        formats: "GCC Distribution",
       },
     ] satisfies PartnerCategory[],
     benefitsEyebrow: "Why Pandur",
@@ -2107,6 +2160,11 @@ export const siteContent = {
     enquiryHeading: "Let's grow together.",
     enquirySubheading:
       "Share your store count, distribution network, or hospitality needs with Royal Quality Bakes LLC.",
+    whatsappCtaLabel: "PARTNER WITH PANDUR",
+    whatsappCtaText:
+      "Hi Pandur, I would like to discuss a partnership opportunity with Pandur.",
+    termsFootnote:
+      "Commercial terms — investment, territory rights, minimum volumes and margins — are agreed case by case and are not published here.",
   },
   blogPage: {
     metadata: {
@@ -2117,8 +2175,10 @@ export const siteContent = {
     eyebrow: "Journal",
     heading: "Notes from the bakery.",
     subheading: "On product, distribution, and building a UAE bakery brand.",
+    sampleFootnote:
+      "Sample articles, written from the company brief. Replace with client-approved posts before launch.",
     readMoreLabel: "Read article",
-    backToBlogLabel: "Back to all articles",
+    backToBlogLabel: "All articles",
     relatedCtaHeading: "Want to stock Pandur in your stores?",
     relatedCtaLabel: "Explore Franchises & Partnerships",
   },
@@ -2129,17 +2189,39 @@ export const siteContent = {
       excerpt:
         "Shelf life isn't a technical footnote. It decides which shelves a cookie can reach.",
       publishedAt: "2026-07-28",
+      publishedDisplay: "28 July 2026",
       readTime: "6 min read",
       category: "Product",
       author: "Royal Quality Bakes LLC",
-      image: "/products/flavour-butter.webp",
-      imageAlt: "Pandur Butter cookie six month shelf life",
+      image: "/blog/shelf_life.webp",
+      imageAlt: "Packaged Pandur cookies neatly arranged on a modern retail shelf",
+      calloutQuote:
+        "Six months on shelf. Tastes like it left the oven this morning.",
       sections: [
         {
-          heading: "Built for the shelf without trading away taste",
+          heading: "The shelf-life threshold",
           paragraphs: [
-            "For supermarket category buyers and regional distributors, shelf life determines whether a product can sit comfortably across warehouse hubs and store aisles without markdown pressure.",
-            "At our Khorfakkan bakery, controlled cooling and high-barrier sealing keep Pandur's Butter, Coconut, Peanut, and Cardamom cookies crisp for a full six months.",
+            "Every bakery product carries an invisible constraint: how far it can travel before it stops being worth selling. Shelf life sets that radius. When a product has a short shelf life, it can only serve the immediate geography, severely limiting its commercial potential and placing intense pressure on logistics.",
+            "A six-month shelf life changes the fundamentals of a bakery business. It is the dividing line between a local artisan baker and a regional commercial brand. To bridge that gap, you need deep understanding of formulation, moisture control, and packaging.",
+          ],
+        },
+        {
+          heading: "The distribution maths",
+          paragraphs: [
+            "A six-month life changes what a distributor can plan. Stock can move through a warehouse, sit in a delivery cycle, and still reach a shelf with enough runway to sell through.",
+          ],
+          bullets: [
+            "Longer ordering cycles and larger, more efficient drops which reduce transport costs",
+            "Room for slower-turning outlets without the constant fear of expensive write-offs",
+            "Realistic reach into markets beyond the immediate region, enabling a truly GCC-wide footprint",
+            "Better relationships with retailers who value reduced wastage and predictable restocking",
+          ],
+        },
+        {
+          heading: "Holding freshness to day 180",
+          paragraphs: [
+            "The harder part is holding taste across that window. It's one thing to make a cookie last six months; it's entirely another to ensure that the texture remains satisfyingly crunchy and the flavours stay vibrant. That is a formulation and process question, and it is where decades of manufacturing experience earn their keep.",
+            "Our research and development team spent months adjusting baking temperatures, resting times, and packaging materials to ensure that the Pandur cookie you eat on day 180 is indistinguishable from the one you eat on day 1. That is our true competitive advantage.",
           ],
         },
       ],
@@ -2149,37 +2231,59 @@ export const siteContent = {
       title: "Seven emirates, one taste",
       excerpt:
         "Consistency across a growing footprint is a manufacturing problem before it is a brand one.",
-      publishedAt: "2026-07-14",
+      publishedAt: "2026-06-15",
+      publishedDisplay: "15 June 2026",
       readTime: "5 min read",
       category: "Distribution",
       author: "Pandur Operations Team",
-      image: "/markets/emirates/dubai.webp",
-      imageAlt: "Seven emirates distribution across UAE",
+      image: "/blog/manufacturing.webp",
+      imageAlt: "A pristine, modern bakery production line producing uniform cookies",
       sections: [
         {
-          heading: "The cookie in Ras Al Khaimah matches Sharjah",
+          heading: "Growth exposes inconsistency",
           paragraphs: [
-            "Every batch at Royal Quality Bakes LLC follows strict mix, bake, cool, check, and pack tolerances so shoppers across Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, and Fujairah experience the exact same snap.",
+            "Pandur is already moving across Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, and Fujairah. While expanding reach is the primary goal of any FMCG brand, it brings a hidden challenge that tests the limits of operational capacity: consistency.",
+            "A single bakery serving a single town can absorb variation between batches. A brand on seven sets of shelves cannot — the customer who buys in Fujairah expects exactly what they bought in Abu Dhabi. If the bite is different, the brand promise is broken.",
+          ],
+        },
+        {
+          heading: "Engineering every batch",
+          paragraphs: [
+            "That is why controlled, repeatable production matters more as distribution widens. Consistency is what lets a footprint keep growing without the brand thinning out. When we designed our production lines, we eliminated manual variables that could alter the final product.",
+            "It is an engineering mindset applied to a culinary product. By treating the cookie as a precise, replicable unit, we guarantee that the Pandur experience is identical whether you pick it up in a bustling Dubai supermarket or a quiet neighborhood grocer in Ras Al Khaimah.",
+          ],
+          bullets: [
+            "Automated ingredient scaling to ensure exact proportions every time",
+            "Continuous temperature monitoring in multi-zone baking ovens",
+            "Laser-guided thickness checks before the packaging stage",
           ],
         },
       ],
     },
     {
-      slug: "paired-for-the-tea-tray",
-      title: "Crafted for karak, chai, and everyday hospitality",
+      slug: "45-years-in-the-oven",
+      title: "45 years in the oven",
       excerpt:
-        "Why green cardamom, toasted coconut, roasted peanut, and pure dairy butter belong beside every cup.",
-      publishedAt: "2026-06-30",
-      readTime: "4 min read",
-      category: "Heritage",
-      author: "Pandur Bakery Desk",
-      image: "/ingredient/tea-plate-empty.webp",
-      imageAlt: "Pandur cookies beside tea tray",
+        "Pandur is a new brand built on a manufacturing base that is anything but new.",
+      publishedAt: "2026-05-02",
+      publishedDisplay: "2 May 2026",
+      readTime: "5 min read",
+      category: "Brand",
+      author: "Royal Quality Bakes LLC",
+      image: "/blog/heritage.webp",
+      imageAlt: "A beautifully lit, high-end commercial bakery oven with a golden glow",
       sections: [
         {
-          heading: "It always ends up beside the tea",
+          heading: "Built on four decades of baking",
           paragraphs: [
-            "From office tea trays in Dubai to coastal cafés in Fujairah and Khorfakkan, Pandur cookies are balanced in sweetness so tea, karak, and Arabic coffee remain bright alongside every bite.",
+            "Royal Quality Bakes has spent 45 years in food manufacturing and bakery production. Pandur is what that experience looks like when it is pointed at a single signature product. We aren't a startup learning how to bake; we are master bakers learning how to introduce ourselves to a new generation.",
+          ],
+        },
+        {
+          heading: "Why launch a brand now?",
+          paragraphs: [
+            "Decades of production teach you what consumers return to, what survives a supply chain, and what a retailer will re-order. We have seen trends come and go, but the fundamentals of a great cookie—rich ingredients, perfect snap, and satisfying mouthfeel—never change. We spent 45 years perfecting the process so we could spend today perfecting the brand.",
+            "The ambition is straightforward: build a trusted UAE bakery brand, then grow it across the GCC. Pandur was developed against these core principles at once, ensuring that we weren't just creating a tasty treat, but a robust commercial product. Behind every pack of Pandur lies nearly half a century of trial, error, optimization, and passion. The ovens have been running for 45 years, but in many ways, we feel like we are just getting started.",
           ],
         },
       ],
@@ -2196,6 +2300,26 @@ export const siteContent = {
     subheading:
       "Retail, distribution, food service or something else — tell us what you need.",
     detailsHeading: "Headquarters",
+    secondaryPhone: "+971 567103008",
+    secondaryPhoneHref: "tel:+971567103008",
+    instagramHref: "https://www.instagram.com/pandurcookies/",
+    facebookHref: "https://www.facebook.com/pandurcookies/",
+    directMessageHeading: "Direct Message",
+    directMessageBody:
+      "Need a faster response? Our team is available on WhatsApp for business enquiries, franchising, and support.",
+    directMessageButton: "CHAT ON WHATSAPP",
+    directMessageText:
+      "Hi Pandur, I would like to get in touch regarding a business enquiry.",
+    workWithHeading: "We work with",
+    workWithList: [
+      "Supermarkets",
+      "Hypermarkets",
+      "Distributors",
+      "Wholesalers",
+      "Cafés",
+      "Hotels",
+      "Food Service",
+    ],
     phoneLabel: "Phone",
     emailLabel: "Email",
     addressLabel: "Royal Quality Bakes LLC",
@@ -2203,9 +2327,9 @@ export const siteContent = {
     socialsHeading: "Connect",
     mapHeading: "Khorfakkan, Sharjah · UAE",
     mapCaption: "Baked and dispatched across all seven Emirates from Khorfakkan.",
-    formHeading: "Send an enquiry",
-    formSubheading:
-      "Our team responds promptly to business, retail, and franchise enquiries.",
+    formHeading: "Send us a message.",
+    formSubheading: "Fill out the form below and we’ll get back to you shortly.",
+    formSubmitLabel: "Send Message",
   },
   footer: {
     navigationHeading: "Navigation",

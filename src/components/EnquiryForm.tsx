@@ -10,6 +10,8 @@ interface EnquiryFormProps {
   sourcePage?: string;
   initialMessage?: string;
   variant?: "card" | "seamless";
+  showInterestSelect?: boolean;
+  submitLabel?: string;
 }
 
 interface FieldErrors {
@@ -23,6 +25,8 @@ export function EnquiryForm({
   sourcePage = "Home",
   initialMessage = "",
   variant = "card",
+  showInterestSelect = false,
+  submitLabel,
 }: EnquiryFormProps) {
   const isSeamless = variant === "seamless";
   const formCopy = siteContent.enquiry.form;
@@ -30,6 +34,7 @@ export function EnquiryForm({
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
+  const [interest, setInterest] = useState("");
   const [message, setMessage] = useState(initialMessage);
   const [website, setWebsite] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -41,11 +46,16 @@ export function EnquiryForm({
     setFieldErrors({});
     setStatusMessage("");
 
+    const combinedMessage =
+      showInterestSelect && interest
+        ? `Interested in: ${interest}${message ? `\n\n${message}` : ""}`
+        : message;
+
     const candidate = {
       name,
       company,
       email,
-      message,
+      message: combinedMessage,
       website,
       sourcePage,
     };
@@ -99,6 +109,7 @@ export function EnquiryForm({
       setName("");
       setCompany("");
       setEmail("");
+      setInterest("");
       setMessage("");
       setWebsite("");
     } catch {
@@ -192,38 +203,68 @@ export function EnquiryForm({
         </div>
       </div>
 
-      <div className="mt-5">
-        <label
-          htmlFor={`email-${sourcePage}`}
-          className="block text-[11px] font-bold uppercase tracking-[0.2em] text-ash"
-        >
-          {formCopy.emailLabel}{!isSeamless ? <span className="text-caramel"> *</span> : null}
-        </label>
-        <input
-          id={`email-${sourcePage}`}
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          placeholder={isSeamless ? "" : formCopy.emailPlaceholder}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          aria-invalid={Boolean(fieldErrors.email)}
-          aria-describedby={fieldErrors.email ? `email-err-${sourcePage}` : undefined}
-          className={`mt-2 w-full rounded-2xl border px-4 py-3.5 text-sm text-espresso placeholder:text-espresso/45 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-caramel sm:text-base ${
-            isSeamless
-              ? "border-espresso/10 bg-white shadow-[0_6px_22px_rgba(34,31,31,0.04)]"
-              : "border-espresso/15 bg-cream/65"
-          }`}
-        />
-        {fieldErrors.email ? (
-          <p
-            id={`email-err-${sourcePage}`}
-            role="alert"
-            className="mt-1.5 text-xs font-medium text-[#9A3107]"
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <div className={showInterestSelect ? "" : "sm:col-span-2"}>
+          <label
+            htmlFor={`email-${sourcePage}`}
+            className="block text-[11px] font-bold uppercase tracking-[0.2em] text-ash"
           >
-            {fieldErrors.email}
-          </p>
+            {formCopy.emailLabel}{!isSeamless ? <span className="text-caramel"> *</span> : null}
+          </label>
+          <input
+            id={`email-${sourcePage}`}
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder={isSeamless ? "" : formCopy.emailPlaceholder}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? `email-err-${sourcePage}` : undefined}
+            className={`mt-2 w-full rounded-2xl border px-4 py-3.5 text-sm text-espresso placeholder:text-espresso/45 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-caramel sm:text-base ${
+              isSeamless
+                ? "border-espresso/10 bg-white shadow-[0_6px_22px_rgba(34,31,31,0.04)]"
+                : "border-espresso/15 bg-cream/65"
+            }`}
+          />
+          {fieldErrors.email ? (
+            <p
+              id={`email-err-${sourcePage}`}
+              role="alert"
+              className="mt-1.5 text-xs font-medium text-[#9A3107]"
+            >
+              {fieldErrors.email}
+            </p>
+          ) : null}
+        </div>
+
+        {showInterestSelect ? (
+          <div>
+            <label
+              htmlFor={`interest-${sourcePage}`}
+              className="block text-[11px] font-bold uppercase tracking-[0.2em] text-ash"
+            >
+              I&apos;m interested in
+            </label>
+            <select
+              id={`interest-${sourcePage}`}
+              name="interest"
+              value={interest}
+              onChange={(e) => setInterest(e.target.value)}
+              className={`mt-2 w-full rounded-2xl border px-4 py-3.5 text-sm text-espresso focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-caramel sm:text-base ${
+                isSeamless
+                  ? "border-espresso/10 bg-white shadow-[0_6px_22px_rgba(34,31,31,0.04)]"
+                  : "border-espresso/15 bg-cream/65"
+              }`}
+            >
+              <option value="">Select…</option>
+              <option value="Distribution">Distribution</option>
+              <option value="Retail Stockist">Retail Stockist</option>
+              <option value="Food Service">Food Service</option>
+              <option value="Territory Partner">Territory Partner</option>
+            </select>
+          </div>
         ) : null}
       </div>
 
@@ -295,7 +336,9 @@ export function EnquiryForm({
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span>
-            {status === "submitting" ? formCopy.submittingLabel : formCopy.submitLabel}
+            {status === "submitting"
+              ? formCopy.submittingLabel
+              : submitLabel || formCopy.submitLabel}
           </span>
         </Button>
       </div>

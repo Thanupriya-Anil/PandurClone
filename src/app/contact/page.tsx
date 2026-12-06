@@ -1,14 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { siteContent } from "@/data/content";
-import { Container } from "@/components/Container";
+import { BittenCookieDoodle } from "@/components/BittenCookieDoodle";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
-import { StaggerReveal } from "@/components/motion/StaggerReveal";
 
 export const metadata: Metadata = {
   title: siteContent.contactPage.metadata.title,
@@ -39,7 +38,14 @@ async function PrefilledEnquiryForm({
     ? `Hi ${siteContent.brand.name} team, we would like wholesale details and samples for ${flavour}.`
     : "";
 
-  return <EnquiryForm sourcePage="Contact" initialMessage={initialMessage} />;
+  return (
+    <EnquiryForm
+      sourcePage="Contact"
+      variant="seamless"
+      initialMessage={initialMessage}
+      submitLabel={siteContent.contactPage.formSubmitLabel}
+    />
+  );
 }
 
 export default function ContactPage({
@@ -47,156 +53,236 @@ export default function ContactPage({
 }: {
   searchParams: Promise<{ flavour?: string }>;
 }) {
-  const { contactPage, contact } = siteContent;
+  const { contactPage, contact, brand } = siteContent;
 
   return (
     <>
-      <section className="bg-coconut/50 py-16 sm:py-24">
-        <Container>
-          <div className="max-w-3xl">
-            <Reveal as="span" y={16} className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#9A3107]">
-              {contactPage.eyebrow}
-            </Reveal>
-            <SplitHeading
-              text={contactPage.heading}
-              as="h1"
-              immediate
-              delay={0.08}
-              className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-5xl lg:text-6xl"
-            />
-            <Reveal as="p" delay={0.18} className="mt-5 text-lg leading-relaxed text-espresso/85">
-              {contactPage.subheading}
-            </Reveal>
-          </div>
-        </Container>
+      {/* 0. Cream Hero with Cookie Doodles */}
+      <section className="relative overflow-hidden bg-cream px-6 pb-20 pt-36 md:pb-28 md:pt-48">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_85%_at_50%_0%,var(--color-cream-deep)_0%,transparent_62%)]"
+        />
+        <span
+          aria-hidden="true"
+          className="animate-footer-drift pointer-events-none absolute left-[4%] top-[30%] h-16 w-16 text-ink/10"
+          style={{ animationDelay: "0s" }}
+        >
+          <BittenCookieDoodle className="h-full w-full" />
+        </span>
+        <span
+          aria-hidden="true"
+          className="animate-footer-drift pointer-events-none absolute right-[8%] top-[24%] h-24 w-24 text-ink/10"
+          style={{ animationDelay: "-3.2s" }}
+        >
+          <BittenCookieDoodle className="h-full w-full" />
+        </span>
+        <span
+          aria-hidden="true"
+          className="animate-footer-drift pointer-events-none absolute bottom-[14%] right-[22%] h-12 w-12 text-ink/10"
+          style={{ animationDelay: "-5.6s" }}
+        >
+          <BittenCookieDoodle className="h-full w-full" />
+        </span>
+
+        <div className="relative z-10 mx-auto max-w-5xl text-center">
+          <SplitHeading
+            text={contactPage.heading}
+            as="h1"
+            immediate
+            className="text-display font-display font-black text-ink"
+          />
+          <Reveal as="p" y={18} delay={0.18} className="text-lead mx-auto mt-6 max-w-2xl text-ash">
+            {contactPage.subheading}
+          </Reveal>
+        </div>
       </section>
 
-      <section id="enquiry" className="bg-cream py-20 sm:py-24">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-            <StaggerReveal className="space-y-6 lg:col-span-5">
-              <div className="rounded-2xl border border-espresso/12 bg-white/80 p-6 shadow-soft sm:p-7">
-                <h2 className="font-display text-2xl font-semibold text-espresso">
+      {/* 1. Frosted Cards & Enquiry Grid */}
+      <section id="enquiry" className="relative overflow-hidden bg-cream px-6 pb-24 md:pb-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div
+            className="doodle-pattern doodle-drift absolute -inset-[6%]"
+            style={{ opacity: 0.09 }}
+          />
+        </div>
+
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+          {/* Left Column: Headquarters + Direct Message + We work with */}
+          <div className="flex flex-col gap-6">
+            <Reveal y={20}>
+              <SpotlightCard
+                rx={24}
+                className="flex h-full flex-col rounded-3xl border border-ink/10 bg-white/90 p-8 md:bg-white/60 md:p-10 md:backdrop-blur-md"
+              >
+                <h2 className="text-eyebrow mb-6 text-red-deep">
                   {contactPage.detailsHeading}
                 </h2>
+                <address className="flex-1 not-italic">
+                  <p className="font-display text-2xl font-black text-ink md:text-3xl">
+                    {brand.companyName}
+                  </p>
+                  <p className="text-lead mt-4 leading-relaxed text-ash">
+                    Khorfakkan, Sharjah
+                    <br />
+                    United Arab Emirates
+                  </p>
+                </address>
 
-                <dl className="mt-6 space-y-5 text-sm">
-                  <div className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-caramel" aria-hidden="true" />
-                    <div>
-                      <dt className="font-semibold text-espresso">{contactPage.phoneLabel}</dt>
-                      <dd className="mt-0.5 text-espresso/80">
-                        <a
-                          href={contact.phoneHref}
-                          className="rounded hover:text-caramel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel"
-                        >
-                          {contact.phone}
-                        </a>
-                      </dd>
+                <div className="mt-8 space-y-4 border-t border-ink/10 pt-8">
+                  <div className="group/link flex items-center gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream text-red-deep transition-transform group-hover/link:scale-110">
+                      <Mail className="h-5 w-5" aria-hidden="true" />
                     </div>
+                    <a
+                      href={`mailto:${contact.tradeEmail}`}
+                      className="truncate font-medium text-ink transition-colors hover:text-red-deep"
+                    >
+                      {contact.tradeEmail}
+                    </a>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-caramel" aria-hidden="true" />
-                    <div>
-                      <dt className="font-semibold text-espresso">{contactPage.emailLabel}</dt>
-                      <dd className="mt-0.5 text-espresso/80">
-                        <a
-                          href={`mailto:${contact.tradeEmail}`}
-                          className="rounded break-all hover:text-caramel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel"
-                        >
-                          {contact.tradeEmail}
-                        </a>
-                      </dd>
+                  <div className="group/link flex items-center gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream text-red-deep transition-transform group-hover/link:scale-110">
+                      <Phone className="h-5 w-5" aria-hidden="true" />
                     </div>
+                    <a
+                      href={contact.phoneHref}
+                      className="font-medium text-ink transition-colors hover:text-red-deep"
+                    >
+                      {contact.phone}
+                    </a>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-caramel" aria-hidden="true" />
-                    <div>
-                      <dt className="font-semibold text-espresso">{contactPage.addressLabel}</dt>
-                      <dd className="mt-0.5 text-espresso/80">
-                        {contact.addressLines.map((line) => (
-                          <span key={line} className="block">
-                            {line}
-                          </span>
-                        ))}
-                      </dd>
+                  <div className="group/link flex items-center gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream text-red-deep transition-transform group-hover/link:scale-110">
+                      <Phone className="h-5 w-5" aria-hidden="true" />
                     </div>
+                    <a
+                      href={contactPage.secondaryPhoneHref}
+                      className="font-medium text-ink transition-colors hover:text-red-deep"
+                    >
+                      {contactPage.secondaryPhone}
+                    </a>
                   </div>
-
-                  <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-5 w-5 shrink-0 text-caramel" aria-hidden="true" />
-                    <div>
-                      <dt className="font-semibold text-espresso">{contactPage.hoursLabel}</dt>
-                      <dd className="mt-0.5 text-espresso/80">{contact.hours}</dd>
-                    </div>
-                  </div>
-                </dl>
-
-                <div className="mt-6 border-t border-espresso/10 pt-5">
-                  <WhatsAppButton className="w-full" />
                 </div>
-              </div>
 
-              <div className="rounded-2xl border border-espresso/12 bg-white/80 p-6 shadow-soft sm:p-7">
-                <h2 className="font-display text-xl font-semibold text-espresso">
-                  {contactPage.socialsHeading}
-                </h2>
-                <ul className="mt-4 space-y-2.5 text-sm">
-                  {contact.socials.map((social) => (
-                    <li key={social.label}>
-                      <a
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-espresso/10 bg-cream px-4 py-2.5 text-espresso transition-colors hover:bg-coconut focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel"
-                      >
-                        <span className="font-semibold">{social.label}</span>
-                        <span className="text-espresso/75">{social.handle}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </StaggerReveal>
+                <div className="mt-8 flex items-center justify-start gap-4 border-t border-ink/10 pt-8">
+                  <a
+                    href={contactPage.instagramHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream text-red-deep transition-all hover:scale-110 hover:bg-red-deep hover:text-white"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-5 w-5"
+                      aria-hidden="true"
+                    >
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
+                  </a>
+                  <a
+                    href={contactPage.facebookHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream text-red-deep transition-all hover:scale-110 hover:bg-red-deep hover:text-white"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-5 w-5"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                    </svg>
+                  </a>
+                </div>
+              </SpotlightCard>
+            </Reveal>
 
-            <div className="space-y-8 lg:col-span-7">
-              <Reveal>
-                <SplitHeading
-                  text={contactPage.formHeading}
-                  as="h2"
-                  className="font-display text-3xl font-semibold text-espresso"
-                />
-                <p className="mt-2 text-base text-espresso/80">
-                  {contactPage.formSubheading}
+            <Reveal y={20} delay={0.08}>
+              <SpotlightCard
+                rx={24}
+                className="flex h-full flex-col rounded-3xl border border-ink/10 bg-white/90 p-8 md:bg-white/60 md:p-10 md:backdrop-blur-md"
+              >
+                <h3 className="text-eyebrow mb-4 text-red-deep">
+                  {contactPage.directMessageHeading}
+                </h3>
+                <p className="mb-8 text-sm leading-relaxed text-ash">
+                  {contactPage.directMessageBody}
                 </p>
-                <div className="mt-6">
-                  <Suspense fallback={<EnquiryForm sourcePage="Contact" />}>
-                    <PrefilledEnquiryForm searchParams={searchParams} />
-                  </Suspense>
-                </div>
-              </Reveal>
+                <WhatsAppButton
+                  variant="espresso"
+                  label={contactPage.directMessageButton}
+                  prefillText={contactPage.directMessageText}
+                  className="w-full !py-3.5 font-display text-sm font-bold"
+                />
+              </SpotlightCard>
+            </Reveal>
 
-              <Reveal delay={0.1} className="overflow-hidden rounded-2xl border border-espresso/12 bg-white/80 p-5 shadow-soft">
-                <h2 className="font-display text-xl font-semibold text-espresso">
-                  {contactPage.mapHeading}
-                </h2>
-                <p className="mt-1 text-sm text-espresso/75">{contactPage.mapCaption}</p>
-                <div className="mt-4 overflow-hidden rounded-xl border border-espresso/10">
-                  <Image
-                    src={contact.mapImage}
-                    alt={contact.mapImageAlt}
-                    width={800}
-                    height={450}
-                    loading="lazy"
-                    className="h-auto w-full object-cover"
-                  />
+            <Reveal y={20} delay={0.14}>
+              <div className="rounded-3xl border border-ink/5 bg-ink/5 p-8 text-center shadow-inner">
+                <h3 className="text-eyebrow mb-3 text-ash">
+                  {contactPage.workWithHeading}
+                </h3>
+                <div className="flex flex-wrap justify-center gap-x-2 gap-y-1 text-[11px] font-bold uppercase tracking-widest text-ink md:text-sm">
+                  {contactPage.workWithList.map((label, idx) => (
+                    <span key={label}>
+                      {label}
+                      {idx < contactPage.workWithList.length - 1 ? (
+                        <span className="mx-2 opacity-50">·</span>
+                      ) : null}
+                    </span>
+                  ))}
                 </div>
-              </Reveal>
-            </div>
+              </div>
+            </Reveal>
           </div>
-        </Container>
+
+          {/* Right Column: Send us a message form card */}
+          <div className="relative">
+            <Reveal y={24}>
+              <SpotlightCard
+                rx={24}
+                className="flex h-full flex-col justify-center rounded-3xl border border-ink/10 bg-white/90 p-8 md:bg-white/60 md:p-12 md:backdrop-blur-md"
+              >
+                <div className="mb-10">
+                  <SplitHeading
+                    text={contactPage.formHeading}
+                    as="h2"
+                    className="font-display text-3xl font-black text-ink md:text-5xl"
+                  />
+                  <p className="mt-4 font-medium text-ash">
+                    {contactPage.formSubheading}
+                  </p>
+                </div>
+
+                <Suspense fallback={null}>
+                  <PrefilledEnquiryForm searchParams={searchParams} />
+                </Suspense>
+              </SpotlightCard>
+            </Reveal>
+          </div>
+        </div>
       </section>
     </>
   );
