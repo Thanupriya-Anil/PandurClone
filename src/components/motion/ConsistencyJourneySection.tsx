@@ -45,12 +45,12 @@ const OVAL_RING_POSITIONS = [
 
 // 7 Emirates radial halo positions framing the centered Consistent, Every Batch. card
 const EMIRATE_HALO_POSITIONS = [
-  { x: 0, y: -155, labelX: 0, labelY: -44 },
+  { x: 0, y: -148, labelX: 0, labelY: -44 },
   { x: 112, y: -96, labelX: 48, labelY: -12 },
-  { x: 132, y: 12, labelX: 54, labelY: 10 },
-  { x: 68, y: 120, labelX: 44, labelY: 36 },
-  { x: -68, y: 120, labelX: -48, labelY: 36 },
-  { x: -132, y: 12, labelX: -56, labelY: 10 },
+  { x: 158, y: 8, labelX: 58, labelY: 12 },
+  { x: 72, y: 120, labelX: 44, labelY: 36 },
+  { x: -72, y: 120, labelX: -48, labelY: 36 },
+  { x: -158, y: 8, labelX: -62, labelY: 12 },
   { x: -112, y: -96, labelX: -48, labelY: -12 },
 ] as const;
 
@@ -302,7 +302,7 @@ export function ConsistencyJourneySection({
             0.515
           );
 
-        const haloScale = isMobile ? 0.85 : 1.15;
+        const haloScale = isMobile ? 0.78 : 1.36;
         emirateNodes.forEach((node, idx) => {
           const pos = EMIRATE_HALO_POSITIONS[idx] ?? { x: 0, y: 0, labelX: 0, labelY: 0 };
           tl.fromTo(
@@ -514,7 +514,7 @@ export function ConsistencyJourneySection({
               {/* 7 Emirates Halo Cookies + Floating Market Pills */}
               <div
                 ref={emirateClonesWrapRef}
-                className="relative z-20 flex items-center justify-center [--l-scale:0.42] md:[--l-scale:1]"
+                className="relative z-20 flex items-center justify-center [--l-scale:0.32] md:[--l-scale:1]"
               >
                 {clusterMarkets.map((market, idx) => {
                   const pos = EMIRATE_HALO_POSITIONS[idx] ?? {
@@ -527,7 +527,7 @@ export function ConsistencyJourneySection({
                     <div
                       key={market}
                       data-emirate-node
-                      className="absolute flex h-14 w-14 items-center justify-center md:h-20 md:w-20"
+                      className="absolute flex h-12 w-12 items-center justify-center md:h-20 md:w-20"
                     >
                       <Image
                         src={cookieImage}
@@ -542,7 +542,7 @@ export function ConsistencyJourneySection({
                         className="pointer-events-none absolute z-20 flex items-center justify-center"
                       >
                         <span
-                          className="w-max shrink-0 whitespace-nowrap rounded-full border border-espresso/10 bg-cream/92 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-cocoa shadow-xs md:px-3 md:py-1 md:text-xs"
+                          className="w-max shrink-0 whitespace-nowrap rounded-full border border-espresso/10 bg-cream/92 px-2 py-0.5 text-[8px] font-black uppercase tracking-wider text-cocoa shadow-xs md:px-3 md:py-1 md:text-xs md:tracking-widest"
                           style={
                             {
                               "--lx": `${pos.labelX}px`,
@@ -565,13 +565,13 @@ export function ConsistencyJourneySection({
                 ref={consistentCardRef}
                 className="absolute inset-0 z-50 flex flex-col items-center justify-center px-4 text-center md:px-6"
               >
-                <div className="max-w-lg rounded-3xl border border-white/50 bg-cream/70 px-6 py-4 shadow-[0_8px_32px_rgba(58,35,24,0.1)] backdrop-blur-md md:bg-cream/55 md:px-10 md:py-6">
-                  <h2 className="font-display text-2xl font-black uppercase tracking-tight text-cocoa md:text-5xl">
+                <div className="max-w-[215px] rounded-3xl border border-white/50 bg-cream/70 px-4 py-3.5 shadow-[0_8px_32px_rgba(58,35,24,0.1)] backdrop-blur-md md:max-w-[400px] md:bg-cream/55 md:px-8 md:py-5">
+                  <h2 className="font-display text-xl font-black uppercase tracking-tight text-cocoa md:text-5xl">
                     Consistent,
                     <br />
                     Every Batch.
                   </h2>
-                  <p className="mx-auto mt-2 max-w-md text-[10px] font-bold uppercase tracking-widest text-ash md:mt-3 md:text-sm">
+                  <p className="mx-auto mt-1.5 max-w-md text-[9px] font-bold uppercase tracking-widest text-ash md:mt-3 md:text-sm">
                     Controlled production, repeatable results.
                   </p>
                 </div>

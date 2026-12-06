@@ -66,8 +66,30 @@ export function HeroSection({
       return;
     }
 
+    let primed = false;
+
     const syncInitial = () => {
-      vid.pause();
+      if (!primed && vid.readyState >= 2) {
+        primed = true;
+        // Brief muted play/pause nudge unlocks hardware decoder on mobile/desktop cold load
+        vid
+          .play()
+          .then(() => {
+            vid.pause();
+            const target = targetVideoTimeRef.current;
+            try {
+              vid.currentTime = target;
+            } catch {
+              // Ignore seek errors before decode completes
+            }
+          })
+          .catch(() => {
+            vid.pause();
+          });
+      } else {
+        vid.pause();
+      }
+
       const target = targetVideoTimeRef.current;
       if (vid.readyState >= 1 && Math.abs(vid.currentTime - target) > 0.04) {
         try {
@@ -79,6 +101,7 @@ export function HeroSection({
     };
 
     vid.addEventListener("loadedmetadata", syncInitial);
+    vid.addEventListener("loadeddata", syncInitial);
     vid.addEventListener("canplay", syncInitial);
 
     if (vid.readyState >= 1) {
@@ -89,6 +112,7 @@ export function HeroSection({
 
     return () => {
       vid.removeEventListener("loadedmetadata", syncInitial);
+      vid.removeEventListener("loadeddata", syncInitial);
       vid.removeEventListener("canplay", syncInitial);
     };
   }, [reducedMotion, activeVideoSrc]);

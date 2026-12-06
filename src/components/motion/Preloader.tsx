@@ -12,20 +12,20 @@ export function Preloader() {
 
   useEffect(() => {
     if (reducedMotion || done) {
-      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
       return;
     }
 
-    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
     const fallbackTimer = window.setTimeout(() => {
-      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
       window.dispatchEvent(new Event("gc:preloader-complete"));
       setDone(true);
     }, 2600);
 
     return () => {
       window.clearTimeout(fallbackTimer);
-      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
     };
   }, [reducedMotion, done]);
 
@@ -49,7 +49,7 @@ export function Preloader() {
 
       const tl = gsap.timeline({
         onComplete: () => {
-          document.documentElement.style.overflow = "";
+          document.body.style.overflow = "";
           window.dispatchEvent(new Event("gc:preloader-complete"));
           setDone(true);
         },

@@ -72,19 +72,33 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
+    let resizeRaf = 0;
     const handleRefresh = () => {
-      lenis.resize();
-      ScrollTrigger.refresh();
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        lenis.resize();
+        ScrollTrigger.refresh(true);
+      });
     };
 
     if (document.fonts?.ready) {
       void document.fonts.ready.then(handleRefresh);
     }
 
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            handleRefresh();
+          })
+        : null;
+    resizeObserver?.observe(document.body);
+
     window.addEventListener("load", handleRefresh);
     window.addEventListener("gc:preloader-complete", handleRefresh);
 
     return () => {
+      cancelAnimationFrame(resizeRaf);
+      resizeObserver?.disconnect();
       window.removeEventListener("load", handleRefresh);
       window.removeEventListener("gc:preloader-complete", handleRefresh);
       gsap.ticker.remove(onTick);

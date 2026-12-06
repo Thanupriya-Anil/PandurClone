@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { siteContent } from "@/data/content";
 import { Container } from "@/components/Container";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -9,29 +8,12 @@ import { StatsBand } from "@/components/motion/StatsBand";
 import { Reveal } from "@/components/motion/Reveal";
 import { Marquee } from "@/components/motion/Marquee";
 import { MagneticButton } from "@/components/motion/MagneticButton";
-
-const FlavourShowcase = dynamic(() =>
-  import("@/components/FlavourShowcase").then((mod) => mod.FlavourShowcase)
-);
-const IngredientJourneySection = dynamic(() =>
-  import("@/components/motion/IngredientJourneySection").then(
-    (mod) => mod.IngredientJourneySection
-  )
-);
-const ConsistencyJourneySection = dynamic(() =>
-  import("@/components/motion/ConsistencyJourneySection").then(
-    (mod) => mod.ConsistencyJourneySection
-  )
-);
-const MarketsSection = dynamic(() =>
-  import("@/components/motion/MarketsSection").then((mod) => mod.MarketsSection)
-);
-const VisionSection = dynamic(() =>
-  import("@/components/motion/VisionSection").then((mod) => mod.VisionSection)
-);
-const EnquiryForm = dynamic(() =>
-  import("@/components/EnquiryForm").then((mod) => mod.EnquiryForm)
-);
+import { FlavourShowcase } from "@/components/FlavourShowcase";
+import { IngredientJourneySection } from "@/components/motion/IngredientJourneySection";
+import { ConsistencyJourneySection } from "@/components/motion/ConsistencyJourneySection";
+import { MarketsSection } from "@/components/motion/MarketsSection";
+import { VisionSection } from "@/components/motion/VisionSection";
+import { EnquiryForm } from "@/components/EnquiryForm";
 
 export const metadata: Metadata = {
   title: `${siteContent.brand.name} — ${siteContent.brand.tagline}`,
