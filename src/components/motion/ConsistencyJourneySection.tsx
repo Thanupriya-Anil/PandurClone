@@ -362,7 +362,7 @@ export function ConsistencyJourneySection({
           id="consistency-journey"
           ref={trackRef}
           aria-label="Pandur Production and Consistency Journey"
-          className="consistency-track relative block h-[520vh] bg-cream lg:h-[580vh]"
+          className="consistency-track relative block h-[1500vh] bg-cream"
         >
           <div
             ref={stickyRef}
@@ -463,10 +463,10 @@ export function ConsistencyJourneySection({
 
               <div
                 ref={ringCardRef}
-                className="absolute inset-x-0 top-16 z-50 flex flex-col items-center justify-center px-4 text-center md:top-32 md:px-6"
+                className="absolute inset-x-0 top-16 z-50 flex flex-col items-center justify-center px-4 text-center md:top-24 md:px-6"
               >
-                <div className="rounded-3xl border border-white/50 bg-cream/85 px-6 py-4 shadow-[0_8px_32px_rgba(58,35,24,0.1)] md:bg-cream/40 md:px-10 md:py-6 md:backdrop-blur-md">
-                  <h2 className="font-display text-2xl font-black uppercase tracking-tight text-cocoa md:text-5xl">
+                <div className="max-w-xl rounded-3xl border border-white/50 bg-cream/75 px-6 py-4 shadow-[0_8px_32px_rgba(58,35,24,0.1)] md:bg-cream/40 md:px-10 md:py-6 md:backdrop-blur-md">
+                  <h2 className="mx-auto max-w-lg font-display text-2xl font-black uppercase leading-[1.08] tracking-tight text-cocoa md:text-5xl">
                     {ringHeading}
                   </h2>
                   <p className="mx-auto mt-2 max-w-md text-[10px] font-bold uppercase tracking-widest text-ash md:mt-3 md:text-sm">

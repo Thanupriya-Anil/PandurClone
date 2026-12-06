@@ -19,6 +19,7 @@ export function Preloader() {
     document.documentElement.style.overflow = "hidden";
     const fallbackTimer = window.setTimeout(() => {
       document.documentElement.style.overflow = "";
+      window.dispatchEvent(new Event("gc:preloader-complete"));
       setDone(true);
     }, 2600);
 
@@ -39,15 +40,17 @@ export function Preloader() {
       }
 
       const progress = { value: 0 };
+      const totalLen = pathEl.getTotalLength() || 520;
 
       gsap.set(pathEl, {
-        strokeDasharray: "1 1",
-        strokeDashoffset: 1,
+        strokeDasharray: totalLen,
+        strokeDashoffset: totalLen,
       });
 
       const tl = gsap.timeline({
         onComplete: () => {
           document.documentElement.style.overflow = "";
+          window.dispatchEvent(new Event("gc:preloader-complete"));
           setDone(true);
         },
       });
@@ -65,7 +68,7 @@ export function Preloader() {
             duration: 1.45,
             ease: "power2.inOut",
           },
-          0.05
+          0.02
         )
         .to(
           progress,
@@ -77,7 +80,7 @@ export function Preloader() {
               counterEl.textContent = String(Math.round(progress.value));
             },
           },
-          0.05
+          0.02
         )
         .to(
           overlay,
@@ -86,10 +89,10 @@ export function Preloader() {
             duration: 0.72,
             ease: "power4.inOut",
           },
-          1.6
+          1.55
         );
     },
-    { scope: overlayRef, dependencies: [reducedMotion, done] }
+    { scope: overlayRef, dependencies: [reducedMotion] }
   );
 
   if (reducedMotion || done) {
@@ -115,9 +118,8 @@ export function Preloader() {
           strokeWidth="4"
           strokeLinecap="round"
           strokeLinejoin="round"
-          pathLength={1}
-          strokeDasharray="1 1"
-          strokeDashoffset="1"
+          strokeDasharray="600"
+          strokeDashoffset="600"
         />
       </svg>
       <span

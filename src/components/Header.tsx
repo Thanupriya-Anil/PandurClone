@@ -240,7 +240,11 @@ export function Header() {
 
             <div className="flex items-center gap-3">
               <div className="hidden sm:block">
-                <Button href={siteContent.header.ctaHref} size="sm">
+                <Button
+                  href={siteContent.header.ctaHref}
+                  size="sm"
+                  className="!bg-espresso !px-6 !py-2.5 !text-xs !font-extrabold !uppercase !tracking-[0.16em] !text-cream hover:!bg-espresso/85"
+                >
                   {siteContent.header.ctaLabel}
                 </Button>
               </div>

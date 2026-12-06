@@ -78,7 +78,9 @@ export default function HomePage() {
         mobileImage={hero.mobileImage}
         imageAlt={hero.imageAlt}
         video={hero.video}
+        mobileVideo={hero.mobileVideo}
         poster={hero.poster}
+        mobilePoster={hero.mobilePoster}
         scrollCueLabel={hero.scrollCueLabel}
       />
 

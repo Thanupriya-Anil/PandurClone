@@ -322,7 +322,7 @@ export function FlavourShowcase() {
           if (endX - startX >= 50) selectIndex(activeIndex - 1);
         }
       }}
-      className={`showcase-track relative ${reducedMotion ? "" : "h-[360vh] lg:h-[460vh]"}`}
+      className={`showcase-track relative ${reducedMotion ? "" : "h-[460vh] lg:h-[520vh]"}`}
     >
       <h2 id="flavour-showcase-title" className="sr-only">
         {flavourShowcase.heading}

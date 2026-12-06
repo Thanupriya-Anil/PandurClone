@@ -249,7 +249,9 @@ export const siteContent = {
     mobileImage: "/hero/hero-mobile-poster.webp",
     imageAlt: "Pandur signature cookies crafted in Khorfakkan, UAE",
     video: "/media/hero-desktop.mp4",
+    mobileVideo: "/hero/hero-mobile.mp4",
     poster: "/hero/hero-desktop-poster.webp",
+    mobilePoster: "/hero/hero-mobile-poster.webp",
     scrollCueLabel: "Scroll to unbox the experience",
     badge: "45+ Years of Bakery Craft",
     unboxing: {

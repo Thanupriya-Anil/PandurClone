@@ -229,7 +229,7 @@ export function MarketsSection({
       ref={trackRef}
       aria-label="Pandur UAE Shelf Presence"
       className={`relative bg-cream ${
-        reducedMotion ? "py-16 md:py-24" : "h-[580vh] py-0 lg:h-[620vh]"
+        reducedMotion ? "py-16 md:py-24" : "h-[740vh] py-0 md:h-[820vh]"
       }`}
     >
       {/* Continuous Sticky S-Curve Touchpoint Route (All Viewports) */}
@@ -320,10 +320,17 @@ export function MarketsSection({
                           <article
                             className={`relative rounded-3xl border bg-[#FFFDF9]/96 p-5 transition-all duration-300 lg:p-7 ${
                               isCurrent
-                                ? "border-espresso/20 shadow-[0_18px_42px_rgba(34,31,31,0.1)]"
-                                : "border-espresso/10 opacity-75 shadow-soft"
+                                ? "scale-100 border-espresso/20 opacity-100 shadow-[0_18px_42px_rgba(34,31,31,0.1)]"
+                                : "scale-[0.97] border-espresso/10 opacity-45 shadow-soft"
                             }`}
                           >
+                            {isCurrent ? (
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -right-5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 animate-ping rounded-full opacity-25"
+                                style={{ backgroundColor: cardDot }}
+                              />
+                            ) : null}
                             <span
                               aria-hidden="true"
                               className="absolute -right-3.5 top-1/2 z-30 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border transition-transform duration-300"
@@ -416,10 +423,17 @@ export function MarketsSection({
                           <article
                             className={`relative rounded-3xl border bg-[#FFFDF9]/96 p-5 transition-all duration-300 lg:p-7 ${
                               isCurrent
-                                ? "border-espresso/20 shadow-[0_18px_42px_rgba(34,31,31,0.1)]"
-                                : "border-espresso/10 opacity-75 shadow-soft"
+                                ? "scale-100 border-espresso/20 opacity-100 shadow-[0_18px_42px_rgba(34,31,31,0.1)]"
+                                : "scale-[0.97] border-espresso/10 opacity-45 shadow-soft"
                             }`}
                           >
+                            {isCurrent ? (
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -left-5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 animate-ping rounded-full opacity-25"
+                                style={{ backgroundColor: cardDot }}
+                              />
+                            ) : null}
                             <span
                               aria-hidden="true"
                               className="absolute -left-3.5 top-1/2 z-30 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border transition-transform duration-300"
@@ -543,14 +557,21 @@ export function MarketsSection({
                   strokeLinejoin="round"
                 />
                 {UAE_RADAR_POINTS.map((pt, idx) => (
-                  <circle
-                    key={`radar-${idx}`}
-                    cx={pt.x}
-                    cy={pt.y}
-                    r={idx === activeIndex ? 3.5 : 2}
-                    fill={idx === activeIndex ? activeColor : "#8A7E75"}
-                    opacity={idx === activeIndex ? 1 : 0.45}
-                  />
+                  <g key={`radar-${idx}`}>
+                    <circle
+                      cx={pt.x}
+                      cy={pt.y}
+                      r={idx === activeIndex ? 4 : 2.6}
+                      fill={idx <= activeIndex ? activeColor : "#9E938B"}
+                      opacity={idx <= activeIndex ? 1 : 0.65}
+                    />
+                    <circle
+                      cx={pt.x}
+                      cy={pt.y}
+                      r={idx === activeIndex ? 1.4 : 0.9}
+                      fill="#FFFFFF"
+                    />
+                  </g>
                 ))}
                 <circle
                   cx={activeRadarPt.x}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
@@ -18,7 +18,9 @@ interface HeroSectionProps {
   mobileImage: string;
   imageAlt: string;
   video: string;
+  mobileVideo?: string;
   poster: string;
+  mobilePoster?: string;
   scrollCueLabel: string;
 }
 
@@ -32,7 +34,9 @@ export function HeroSection({
   mobileImage,
   imageAlt,
   video,
+  mobileVideo,
   poster,
+  mobilePoster,
   scrollCueLabel,
 }: HeroSectionProps) {
   const trackRef = useRef<HTMLElement | null>(null);
@@ -43,37 +47,51 @@ export function HeroSection({
   const targetVideoTimeRef = useRef(0);
   const videoReadyRef = useRef(false);
   const reducedMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
 
-  // Warm-decode the hero video at time = 0 for instant scroll scrubbing on desktop & mobile
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const activeVideoSrc = isMobile && mobileVideo ? mobileVideo : video;
+  const activePoster = isMobile && mobilePoster ? mobilePoster : poster;
+
+  // Warm-decode the hero video at targetVideoTimeRef for instant scroll scrubbing on desktop & mobile
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid || reducedMotion) {
       return;
     }
 
+    videoReadyRef.current = false;
+
     const markReady = () => {
       vid.pause();
-      if (targetVideoTimeRef.current === 0 && vid.currentTime > 0.05) {
-        vid.currentTime = 0;
+      const target = targetVideoTimeRef.current;
+      if (Math.abs(vid.currentTime - target) > 0.05) {
+        vid.currentTime = target;
       }
       videoReadyRef.current = true;
     };
 
+    vid.addEventListener("loadedmetadata", markReady);
+    vid.addEventListener("canplay", markReady);
+
     if (vid.readyState >= 1) {
       markReady();
     } else {
-      vid.addEventListener("loadedmetadata", markReady, { once: true });
-      vid.addEventListener("canplay", markReady, { once: true });
+      vid.load();
     }
-
-    // Prime browser video pipeline
-    vid.load();
 
     return () => {
       vid.removeEventListener("loadedmetadata", markReady);
       vid.removeEventListener("canplay", markReady);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, activeVideoSrc]);
 
   useGSAP(
     () => {
@@ -221,16 +239,16 @@ export function HeroSection({
           </picture>
           {!reducedMotion ? (
             <video
+              key={activeVideoSrc}
               ref={videoRef}
+              src={activeVideoSrc}
               muted
               playsInline
               preload="auto"
-              poster={poster}
+              poster={activePoster}
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover object-center"
-            >
-              <source src={video} type="video/mp4" />
-            </video>
+            />
           ) : null}
         </div>
 
